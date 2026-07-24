@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
 import { 
   Sparkles, Check, X, Shield, Calendar, Clock, Smile, ChevronDown,
@@ -37,10 +38,11 @@ const FAQ_ITEMS = [
 ];
 
 export default function HomePage() {
+  const router = useRouter();
   const [activeFaq, setActiveFaq] = useState(null);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
-  const [activeCity, setActiveCity] = useState("Surat");
+  const [activeCity, setActiveCity] = useState("British");
 
   // Parallax scroll variables for the "What Defines Mopora" background image
   const whatDefinesRef = useRef(null);
@@ -60,21 +62,39 @@ export default function HomePage() {
     name: "",
     email: "",
     phone: "",
-    city: "Surat",
+    city: "London",
     service: "Residential Cleaning",
   });
+
+  // Lock body scroll when quote popup is open
+  useEffect(() => {
+    if (pageQuoteOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [pageQuoteOpen]);
 
   // Client-side synchronization
   useEffect(() => {
     if (typeof window !== "undefined") {
       const savedCity = localStorage.getItem("mopora_city");
-      if (savedCity) {
+      if (savedCity && savedCity !== "Cities") {
         setActiveCity(savedCity);
+      } else {
+        setActiveCity("British");
       }
     }
 
     const handleCityChange = (e) => {
-      setActiveCity(e.detail);
+      if (e.detail && e.detail !== "Cities") {
+        setActiveCity(e.detail);
+      } else {
+        setActiveCity("British");
+      }
     };
 
     window.addEventListener("mopora_city_changed", handleCityChange);
@@ -88,6 +108,8 @@ export default function HomePage() {
     setActiveCity(city);
     // Dispatch to Navbar
     window.dispatchEvent(new CustomEvent("mopora_city_changed", { detail: city }));
+    // Redirect to the city specific home page
+    router.push(`/${city.toLowerCase()}`);
   };
 
   const handlePageQuoteSubmit = (e) => {
@@ -100,7 +122,7 @@ export default function HomePage() {
         name: "",
         email: "",
         phone: "",
-        city: "Surat",
+        city: "London",
         service: "Residential Cleaning",
       });
     }, 2500);
@@ -185,7 +207,7 @@ export default function HomePage() {
               variants={fadeUpVariant} 
               className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-white"
             >
-              <span className="gradient-text">{activeCity}&apos;s</span> Most{' '}
+              <span className="gradient-text">UK&apos;s</span> Most{' '}
               <span className="relative inline-block pb-1.5 whitespace-nowrap">
                 <span>In Demand</span>
                 <svg className="absolute left-0 -bottom-1 w-full h-[8px] text-accent-amber overflow-visible pointer-events-none" viewBox="0 0 100 10" preserveAspectRatio="none">
@@ -236,8 +258,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* City Selector Section (Horizontal Bar below Hero) - Only shown if no city is chosen (activeCity === "Indian") */}
-      {activeCity === "Indian" && (
+      {/* City Selector Section (Horizontal Bar below Hero) - Only shown if no city is chosen */}
+      {(activeCity === "British" || activeCity === "Cities") && (
         <section className="bg-white py-6 border-b border-neutral-gray/10 shadow-sm relative z-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col lg:flex-row justify-between items-center gap-4">
@@ -248,7 +270,7 @@ export default function HomePage() {
                 </h4>
               </div>
               <div className="flex flex-wrap justify-center gap-2">
-                {["Surat", "Vadodara", "Ahmedabad", "Rajkot", "Gandhinagar"].map((city) => (
+                {["London", "Edinburgh", "Bristol", "York", "Manchester"].map((city) => (
                   <button
                     key={city}
                     onClick={() => handleCityChangeClick(city)}
@@ -447,10 +469,10 @@ export default function HomePage() {
                     />
                   </svg>
                 </span>
-                , <span className="gradient-text">{activeCity}&apos;s</span> Trusted Cleaning Service!
+                , <span className="gradient-text">{activeCity === "British" ? "UK" : activeCity}&apos;s</span> Trusted Cleaning Service!
               </h2>
               <p className="text-neutral-gray text-base leading-relaxed">
-                At Mopora, we understand the demands of your busy life in Surat, Vadodara, and Ahmedabad. That&apos;s why we offer comprehensive cleaning services to bring order back into your home, allowing you to rediscover the joy of living.
+                At Mopora, we understand the demands of your busy life in London, Edinburgh, and Manchester. That&apos;s why we offer comprehensive cleaning services to bring order back into your home, allowing you to rediscover the joy of living.
               </p>
               <p className="text-neutral-gray text-base leading-relaxed">
                 We handle the dust, sanitation, and grime using our highly vetted team, so you can claim back your weekends. Whether you need a standard home sweep, a seasonal deep clean, or an Airbnb guest turnover, Mopora ensures top-notch quality on every single call.
@@ -763,7 +785,7 @@ export default function HomePage() {
               </div>
               <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-lg border border-accent-terracotta/10 max-w-[200px] hidden sm:block">
                 <span className="text-accent-terracotta font-display font-bold text-3xl">98%</span>
-                <p className="text-neutral-gray text-xs mt-1">Client retention and satisfaction rate across Canada.</p>
+                <p className="text-neutral-gray text-xs mt-1">Client retention and satisfaction rate across the UK.</p>
               </div>
             </div>
 
@@ -950,6 +972,7 @@ export default function HomePage() {
           </motion.div>
         </div>
       </section>
+
 
       {/* 10. As Featured In Section */}
       <section className="bg-white py-16 border-t border-b border-neutral-gray/10">
@@ -1256,11 +1279,11 @@ export default function HomePage() {
                             onChange={(e) => setQuoteForm({...quoteForm, city: e.target.value})}
                             className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors cursor-pointer"
                           >
-                            <option>Surat</option>
-                            <option>Vadodara</option>
-                            <option>Ahmedabad</option>
-                            <option>Rajkot</option>
-                            <option>Gandhinagar</option>
+                            <option>London</option>
+                            <option>Edinburgh</option>
+                            <option>Bristol</option>
+                            <option>York</option>
+                            <option>Manchester</option>
                           </select>
                         </div>
                       </div>

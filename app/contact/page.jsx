@@ -1,0 +1,306 @@
+"use client";
+
+import PageHero from "@/components/PageHero";
+import CTASection from "@/components/CTASection";
+import { motion } from "framer-motion";
+import { Phone, Mail, Clock, MapPin, Send, CheckCircle } from "lucide-react";
+import { useState } from "react";
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15
+    }
+  }
+};
+
+const inputVariant = {
+  hidden: { opacity: 0, x: -20 },
+  visible: { 
+    opacity: 1, 
+    x: 0,
+    transition: { duration: 0.5, ease: "easeOut" }
+  }
+};
+
+const CONTACT_CITIES = [
+  {
+    name: "London",
+    phone: "+44 20 7946 0958",
+    email: "london@mopora.co.uk",
+    hours: "Monday–Sunday, 9 AM–9 PM GMT",
+    address: "Suite 12, 45 Fitzroy Square, London W1T 6EB",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158858.130022416!2d-0.24168146747441584!3d51.52855824147775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8a00baf21de75%3A0x52963a5addd52a99!2sLondon%2C%20UK!5e0!3m2!1sen!2sca!4v1700000000000!5m2!1sen!2sca"
+  },
+  {
+    name: "Edinburgh",
+    phone: "+44 131 496 0872",
+    email: "edinburgh@mopora.co.uk",
+    hours: "Monday–Sunday, 9 AM–9 PM GMT",
+    address: "10 Queensferry St, Edinburgh EH2 4PG",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d71597.55400262192!2d-3.2764121566854124!3d55.94073379207011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4887b800a5982623%3A0xff24d9e13d2c1524!2sEdinburgh%2C%20UK!5e0!3m2!1sen!2sca!4v1700000000000!5m2!1sen!2sca"
+  },
+  {
+    name: "Bristol",
+    phone: "+44 117 908 7215",
+    email: "bristol@mopora.co.uk",
+    hours: "Monday–Sunday, 9 AM–9 PM GMT",
+    address: "Harbourside House, 47 Welch Back, Bristol BS1 4SB",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d80362.43477121655!2d-2.650893308350106!3d51.45842880017163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4871836681b3d8fb%3A0x8de39e99eb664654!2sBristol%2C%20UK!5e0!3m2!1sen!2sca!4v1700000000000!5m2!1sen!2sca"
+  },
+  {
+    name: "York",
+    phone: "+44 1904 628 493",
+    email: "york@mopora.co.uk",
+    hours: "Monday–Sunday, 9 AM–9 PM GMT",
+    address: "24 St. Saviourgate, York YO1 8NN",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d37482.474671239845!2d-1.1219973215264354!3d53.9590554902341!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487930058b8f0cbb%3A0x67db2371b2d713c7!2sYork%2C%20UK!5e0!3m2!1sen!2sca!4v1700000000000!5m2!1sen!2sca"
+  },
+  {
+    name: "Manchester",
+    phone: "+44 161 832 9407",
+    email: "manchester@mopora.co.uk",
+    hours: "Monday–Sunday, 9 AM–9 PM GMT",
+    address: "Spinningfields, 3 Hardman St, Manchester M3 3HF",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d75225.10982563351!2d-2.3117462002167733!3d53.48075932599723!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487a4d4c5226f5db%3A0x1949c1a501162157!2sManchester%2C%20UK!5e0!3m2!1sen!2sca!4v1700000000000!5m2!1sen!2sca"
+  }
+];
+
+export default function ContactPage() {
+  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [activeCityIndex, setActiveCityIndex] = useState(0);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    message: ""
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setFormSubmitted(true);
+    setTimeout(() => {
+      setFormSubmitted(false);
+      setFormData({ firstName: "", lastName: "", email: "", phone: "", message: "" });
+    }, 3000);
+  };
+
+  const activeCity = CONTACT_CITIES[activeCityIndex];
+
+  return (
+    <div className="relative bg-[#FCFAF7]">
+      {/* 1. Page Hero */}
+      <PageHero 
+        title="Contact Mopora Support"
+        subtitle="Have special cleaning requests, schedule changes, or janitorial inquiries? Send us a message and our team will get back to you shortly."
+      />
+
+      {/* 2. Contact Details & Form Section */}
+      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          {/* Left Column: Contact Form */}
+          <div className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl border border-accent-terracotta/5 shadow-xl">
+            <h2 className="font-display font-bold text-2xl text-primary-charcoal mb-6">
+              Send Us a Message
+            </h2>
+
+            {formSubmitted ? (
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="text-center py-12 flex flex-col items-center justify-center space-y-4"
+              >
+                <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 animate-bounce">
+                  <CheckCircle className="w-10 h-10" />
+                </div>
+                <h3 className="font-display font-bold text-2xl text-primary-charcoal">Message Delivered!</h3>
+                <p className="text-neutral-gray text-sm max-w-sm">
+                  Thank you! Your message has been sent successfully. A Mopora representative will contact you shortly.
+                </p>
+              </motion.div>
+            ) : (
+              <motion.form 
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+                onSubmit={handleSubmit} 
+                className="space-y-5"
+              >
+                {/* Name fields */}
+                <motion.div variants={inputVariant} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
+                      First Name
+                    </label>
+                    <input 
+                      type="text" 
+                      required
+                      value={formData.firstName}
+                      onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                      placeholder="Leslie"
+                      className="w-full bg-mopora-cream/20 border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
+                      Last Name
+                    </label>
+                    <input 
+                      type="text" 
+                      required
+                      value={formData.lastName}
+                      onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                      placeholder="Knope"
+                      className="w-full bg-mopora-cream/20 border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors"
+                    />
+                  </div>
+                </motion.div>
+
+                {/* Email and Phone fields */}
+                <motion.div variants={inputVariant} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
+                      Email Address
+                    </label>
+                    <input 
+                      type="email" 
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="leslie@pawnee.gov"
+                      className="w-full bg-mopora-cream/20 border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
+                      Phone Number
+                    </label>
+                    <input 
+                      type="tel" 
+                      required
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="+44 7700 900077"
+                      className="w-full bg-mopora-cream/20 border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors"
+                    />
+                  </div>
+                </motion.div>
+
+                {/* Message field */}
+                <motion.div variants={inputVariant}>
+                  <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
+                    Your Message
+                  </label>
+                  <textarea 
+                    required
+                    rows="5"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Tell us about your cleaning needs or questions..."
+                    className="w-full bg-mopora-cream/20 border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors"
+                  ></textarea>
+                </motion.div>
+
+                {/* Submit button */}
+                <motion.div variants={inputVariant} className="pt-2">
+                  <button 
+                    type="submit"
+                    className="bg-gradient-to-r from-accent-terracotta to-accent-amber text-white font-semibold px-8 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all text-sm cursor-pointer flex items-center space-x-2 border-0"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>Send Message</span>
+                  </button>
+                </motion.div>
+              </motion.form>
+            )}
+          </div>
+
+          {/* Right Column: Contact Info Card & Maps Selector */}
+          <div className="lg:col-span-5 space-y-6 flex flex-col">
+            <div>
+              <span className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-3">
+                Select Your Nearest City Hub
+              </span>
+              <div className="flex flex-wrap gap-2 mb-4">
+                {CONTACT_CITIES.map((c, idx) => (
+                  <button
+                    key={c.name}
+                    type="button"
+                    onClick={() => setActiveCityIndex(idx)}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+                      activeCityIndex === idx
+                        ? "bg-accent-terracotta text-white border-accent-terracotta shadow-md shadow-accent-terracotta/20"
+                        : "bg-white text-neutral-gray border-neutral-gray/15 hover:border-accent-terracotta/40"
+                    }`}
+                  >
+                    {c.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Contact details for selected city */}
+            <div className="bg-primary-charcoal text-white p-7 sm:p-8 rounded-3xl space-y-5 shadow-xl relative overflow-hidden border border-neutral-gray/20">
+              <div className="absolute right-[-10%] top-[-10%] w-40 h-40 bg-white/5 rounded-full filter blur-xl"></div>
+              
+              <h3 className="font-display font-bold text-xl text-white">
+                Mopora {activeCity.name} Hub
+              </h3>
+              
+              <div className="space-y-4 text-sm text-mopora-cream/80">
+                <div className="flex items-center space-x-3.5">
+                  <Phone className="w-5 h-5 text-accent-amber flex-shrink-0" />
+                  <a href={`tel:${activeCity.phone.replace(/\s+/g, '')}`} className="hover:text-accent-amber transition-colors font-medium">
+                    {activeCity.phone}
+                  </a>
+                </div>
+                <div className="flex items-center space-x-3.5">
+                  <Mail className="w-5 h-5 text-accent-amber flex-shrink-0" />
+                  <a href={`mailto:${activeCity.email}`} className="hover:text-accent-amber transition-colors font-medium">
+                    {activeCity.email}
+                  </a>
+                </div>
+                <div className="flex items-center space-x-3.5">
+                  <Clock className="w-5 h-5 text-accent-amber flex-shrink-0" />
+                  <span>{activeCity.hours}</span>
+                </div>
+                <div className="flex items-center space-x-3.5">
+                  <MapPin className="w-5 h-5 text-accent-amber flex-shrink-0" />
+                  <span>{activeCity.address}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Real responsive Map Frame */}
+            <div className="rounded-3xl border border-neutral-gray/15 overflow-hidden aspect-[4/3] shadow-md relative bg-neutral-gray/10 min-h-[250px]">
+              <iframe
+                src={activeCity.mapEmbed}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title={`Mopora Service Map for ${activeCity.name}`}
+                className="w-full h-full"
+              ></iframe>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 3. Reused CTA */}
+      <CTASection 
+        title="Ready to Clean Your Space?"
+        description="Book your standard or deep home clean directly through our interactive visualizer in just three steps."
+        buttonText="Book Online Now"
+        buttonLink="/book-now"
+      />
+    </div>
+  );
+}

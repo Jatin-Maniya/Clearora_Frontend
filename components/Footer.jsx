@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Sparkles, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 
 // Custom Logo Icon (House + Shine Sweep)
@@ -63,6 +64,9 @@ const TwitterIcon = (props) => (
 );
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname === "/login") return null;
+
   return (
     <footer className="bg-primary-charcoal text-mopora-cream pt-16 pb-8 border-t border-neutral-gray/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -85,7 +89,7 @@ export default function Footer() {
             </p>
             <div>
               <Link 
-                href="/#services" 
+                href="/services" 
                 className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-accent-terracotta to-accent-amber hover:opacity-95 text-white px-5 py-3 rounded-full transition-all shadow-md hover:shadow-lg"
               >
                 <span>Book a Cleaner</span>
@@ -104,16 +108,16 @@ export default function Footer() {
                 <Link href="/about" className="hover:text-accent-amber transition-colors">About Us</Link>
               </li>
               <li>
-                <Link href="/#faq" className="hover:text-accent-amber transition-colors">Frequently Asked Questions</Link>
+                <Link href="/faq" className="hover:text-accent-amber transition-colors">Frequently Asked Questions</Link>
               </li>
               <li>
-                <Link href="#careers" className="hover:text-accent-amber transition-colors">Careers & Hiring</Link>
+                <Link href="/careers" className="hover:text-accent-amber transition-colors">Careers & Hiring</Link>
               </li>
               <li>
-                <Link href="#blog" className="hover:text-accent-amber transition-colors">Our Blog & Tips</Link>
+                <Link href="/blog" className="hover:text-accent-amber transition-colors">Our Blog & Tips</Link>
               </li>
               <li>
-                <Link href="#contact" className="hover:text-accent-amber transition-colors">Contact Our Team</Link>
+                <Link href="/contact" className="hover:text-accent-amber transition-colors">Contact Our Team</Link>
               </li>
             </ul>
           </div>
@@ -125,19 +129,19 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3.5 text-sm text-neutral-gray">
               <li>
-                <Link href="/#services" className="hover:text-accent-amber transition-colors">Residential Cleaning</Link>
+                <Link href="/services/residential-cleaning" className="hover:text-accent-amber transition-colors">Residential Cleaning</Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-accent-amber transition-colors">Deep Cleaning Packages</Link>
+                <Link href="/services/deep-cleaning" className="hover:text-accent-amber transition-colors">Deep Cleaning Packages</Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-accent-amber transition-colors">Move-In / Move-Out Service</Link>
+                <Link href="/services/move-in-move-out-cleaning" className="hover:text-accent-amber transition-colors">Move-In / Move-Out Service</Link>
               </li>
               <li>
-                <Link href="/#commercial" className="hover:text-accent-amber transition-colors">Airbnb Turnovers</Link>
+                <Link href="/services/airbnb-cleaning" className="hover:text-accent-amber transition-colors">Airbnb Turnovers</Link>
               </li>
               <li>
-                <Link href="/#commercial" className="hover:text-accent-amber transition-colors">Office & Commercial Cleaning</Link>
+                <Link href="/services/commercial-cleaning" className="hover:text-accent-amber transition-colors">Office & Commercial Cleaning</Link>
               </li>
             </ul>
           </div>
@@ -150,7 +154,7 @@ export default function Footer() {
             <ul className="space-y-4 text-sm text-neutral-gray">
               <li className="flex items-start space-x-3">
                 <MapPin className="w-4 h-4 text-accent-terracotta mt-0.5 flex-shrink-0" />
-                <span>401, Premium Business Hub, Dumas Road, Surat, Gujarat 395007</span>
+                <span>Office 401, Premium Business Hub, London, EC1A 1BB, UK</span>
               </li>
               <li className="flex items-center space-x-3">
                 <Phone className="w-4 h-4 text-accent-terracotta flex-shrink-0" />
@@ -158,7 +162,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center space-x-3">
                 <Mail className="w-4 h-4 text-accent-terracotta flex-shrink-0" />
-                <a href="mailto:support@mopora.com" className="hover:text-accent-amber transition-colors">support@mopora.com</a>
+                <a href="mailto:support@mopora.ca" className="hover:text-accent-amber transition-colors">support@mopora.ca</a>
               </li>
             </ul>
             <div className="pt-4 border-t border-neutral-gray/10 flex items-center space-x-4">
@@ -183,9 +187,9 @@ export default function Footer() {
         <div className="pt-8 border-t border-neutral-gray/10 flex flex-col sm:flex-row justify-between items-center text-xs text-neutral-gray">
           <p>© {new Date().getFullYear()} Mopora Cleaning Services Inc. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 sm:mt-0">
-            <Link href="#privacy" className="hover:text-accent-amber transition-colors">Privacy Policy</Link>
-            <Link href="#terms" className="hover:text-accent-amber transition-colors">Terms of Service</Link>
-            <Link href="#sitemap" className="hover:text-accent-amber transition-colors">Sitemap</Link>
+            <Link href="/gift-certificate" className="hover:text-accent-amber transition-colors">Gift Certificates</Link>
+            <Link href="/terms" className="hover:text-accent-amber transition-colors">Terms of Service</Link>
+            <Link href="/faq" className="hover:text-accent-amber transition-colors">Help Center</Link>
           </div>
         </div>
 

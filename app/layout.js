@@ -16,9 +16,9 @@ const outfit = Outfit({
 });
 
 export const metadata = {
-  title: "Mopora | Premium Professional Cleaning Services Canada",
-  description: "Canada's most reliable and detail-oriented professional cleaning service. Serving Toronto, Vancouver, Calgary, Ottawa, and Montreal. Book online in 60 seconds!",
-  keywords: ["cleaning service", "house cleaning", "maid service", "commercial cleaning", "deep cleaning", "Toronto cleaning", "Vancouver cleaning", "Calgary cleaning"],
+  title: "Mopora | Premium Professional Cleaning Services UK",
+  description: "UK's most reliable and detail-oriented professional cleaning service. Serving London, Edinburgh, Bristol, York, and Manchester. Book online in 60 seconds!",
+  keywords: ["cleaning service", "house cleaning", "maid service", "commercial cleaning", "deep cleaning", "London cleaning", "Edinburgh cleaning", "Bristol cleaning", "Manchester cleaning"],
   authors: [{ name: "Mopora Team" }],
 };
 

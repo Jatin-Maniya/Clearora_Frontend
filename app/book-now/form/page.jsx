@@ -1,0 +1,398 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { 
+  ChevronDown, Star, Plus, Minus, CheckCircle2, Check, MapPin
+} from "lucide-react";
+
+export default function BookNowFormPage() {
+  const router = useRouter();
+
+  // Form states matching screenshot
+  const [bedrooms, setBedrooms] = useState("3");
+  const [bathrooms, setBathrooms] = useState("2");
+  const [halfBathrooms, setHalfBathrooms] = useState("Select the number of half bathrooms");
+  const [frequency, setFrequency] = useState("One time");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [city, setCity] = useState("Cities");
+
+  // Submitted state
+  const [submitted, setSubmitted] = useState(false);
+
+  // Accordion toggle states
+  const [openAccordions, setOpenAccordions] = useState([]);
+
+  const toggleAccordion = (key) => {
+    if (openAccordions.includes(key)) {
+      setOpenAccordions(openAccordions.filter(k => k !== key));
+    } else {
+      setOpenAccordions([...openAccordions, key]);
+    }
+  };
+
+  const reviewsData = [
+    { name: "Sarah L.", text: "My cleaner, Jean, was absolutely outstanding! He was at my house for more than 11 hours to clean up after a renovation project and he went above and beyond to make sure the place was immaculate. Highly recommend this service to anyone looking for a deep clean!", time: "17h ago" },
+    { name: "James P.", text: "I had Mohsen clean my home yesterday to get it move in ready and he was amazing! He was punctual, paid attention to every detail, and left the place smelling fresh. Extremely satisfied with Mopora!", time: "21h ago" },
+    { name: "Charlotte W.", text: "Carlo was super friendly, did a thorough job cleaning our unit and was super fast! Would absolutely hire him again for our regular cleaning schedules. Outstanding work!", time: "a day ago" },
+    { name: "Oliver H.", text: "Mopora did an excellent job cleaning our home. The team was professional, thorough, and very respectful of our space. They made sure all high-traffic areas were fully sanitized. Will definitely use them again.", time: "2 days ago" },
+    { name: "Emily B.", text: "The booking process was so simple and they accommodated my last-minute request. The cleaner arrived right on time and did an incredible job. Very impressive work.", time: "3 days ago" },
+    { name: "William T.", text: "Mopora is the best maid service I've used. I signed up for their bi-weekly package and it's been a game-changer. Consistent quality and great customer service.", time: "4 days ago" },
+    { name: "Harry J.", text: "Highly professional team. They cleaned inside my oven, fridge, and cabinets as part of the move-out package. Got my full security deposit back! Thank you!", time: "5 days ago" },
+    { name: "Sophie M.", text: "Great attention to detail. Our carpets look brand new after their steam extraction. Prompt, friendly, and very reasonably priced.", time: "6 days ago" },
+    { name: "George D.", text: "Friendly staff and excellent service. My home looks and smells amazing. I appreciate the eco-friendly products they used, safe for my toddler and dogs.", time: "a week ago" },
+    { name: "Amelia C.", text: "Reliable, thorough, and efficient. I have tried several local cleaning services but Mopora stands out for their professionalism and customer support.", time: "1 week ago" },
+    { name: "Jack K.", text: "Excellent office cleaning. They are flexible with after-hours schedules and maintain a high standard of hygiene. Very reliable service.", time: "1 week ago" },
+    { name: "Isabella G.", text: "Same-day turnover for my Airbnb was flawless. The clean coordinator was super helpful, restocked the toiletries, and did excellent staging. Highly recommend.", time: "2 weeks ago" },
+    { name: "Muhammad A.", text: "Tidy, polite, and very fast. Cleaned all baseboards, light switches, and cupboards. Excellent service from start to finish.", time: "2 weeks ago" },
+    { name: "Mia F.", text: "Outstanding regular clean. They always send the same cleaner, who knows exactly how I like things done. Consistent and highly professional.", time: "3 weeks ago" },
+    { name: "Thomas R.", text: "Very impressed with their deep cleaning service. They got rid of tough stains in the bathroom that I thought were permanent. Five stars!", time: "3 weeks ago" }
+  ];
+
+  const [reviewPage, setReviewPage] = useState(0);
+  const [expandedReviews, setExpandedReviews] = useState({});
+
+  const toggleExpandReview = (idx) => {
+    setExpandedReviews(prev => ({
+      ...prev,
+      [idx]: !prev[idx]
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!email || !phone || city === "Cities") {
+      alert("Please fill in your Email, Phone and select a City.");
+      return;
+    }
+    setSubmitted(true);
+    setTimeout(() => {
+      router.push("/book-now/thank-you");
+    }, 2000);
+  };
+
+  return (
+    <div className="relative bg-[#FCFAF7] min-h-screen py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+      <div className="max-w-6xl w-full bg-white rounded-[24px] shadow-xl overflow-hidden border border-neutral-gray/10 flex flex-col md:flex-row">
+        
+        {/* LEFT COLUMN: THE BOOKING WIZARD FORM */}
+        <div className="md:col-span-7 bg-[#FCFAF7] p-6 sm:p-10 pb-16 sm:pb-24 flex flex-col justify-between min-h-[500px] w-full md:w-[58%] h-full">
+          
+          {/* Step Indicators */}
+          <div className="flex items-center space-x-2 sm:space-x-4 mb-8 pb-6 border-b border-neutral-gray/10">
+            {[
+              { num: 1, label: "SERVICE" },
+              { num: 2, label: "DATE AND EXTRAS" },
+              { num: 3, label: "PAYMENT" }
+            ].map(s => (
+              <div key={s.num} className="flex items-center space-x-1.5 sm:space-x-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${
+                  s.num === 1 
+                    ? "bg-accent-terracotta text-white" 
+                    : "bg-white border border-neutral-gray/20 text-neutral-gray"
+                }`}>
+                  {s.num}
+                </div>
+                <span className={`text-[10px] font-bold tracking-wider ${
+                  s.num === 1 ? "text-accent-terracotta" : "text-neutral-gray"
+                }`}>
+                  {s.label}
+                </span>
+                {s.num < 3 && <div className="w-6 sm:w-10 h-px bg-neutral-gray/20"></div>}
+              </div>
+            ))}
+          </div>
+
+          {/* Form Content */}
+          <div className="flex-grow space-y-6">
+            {submitted ? (
+              <div className="text-center py-12 flex flex-col items-center justify-center h-full">
+                <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-6">
+                  <CheckCircle2 className="w-10 h-10 text-emerald-600 animate-bounce" />
+                </div>
+                <h3 className="font-display font-bold text-2xl text-primary-charcoal mb-2">Quote Request Received!</h3>
+                <p className="text-neutral-gray text-sm max-w-sm">
+                  Thank you! Redirecting you to our confirmation page...
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6 text-left">
+                <div>
+                  <h3 className="font-display font-black text-2xl text-primary-charcoal mb-4">
+                    Step 1: How many bedroom and bathrooms do you have?
+                  </h3>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">BEDROOMS:</label>
+                      <div className="relative">
+                        <select 
+                          value={bedrooms}
+                          onChange={(e) => setBedrooms(e.target.value)}
+                          className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                        >
+                          {["1", "2", "3", "4", "5+"].map(n => <option key={n} value={n}>{n}</option>)}
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-primary-charcoal absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">BATHROOMS:</label>
+                      <div className="relative">
+                        <select 
+                          value={bathrooms}
+                          onChange={(e) => setBathrooms(e.target.value)}
+                          className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                        >
+                          {["1", "2", "3", "4+"].map(n => <option key={n} value={n}>{n}</option>)}
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-primary-charcoal absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">HALF BATHROOMS:</label>
+                      <div className="relative">
+                        <select 
+                          value={halfBathrooms}
+                          onChange={(e) => setHalfBathrooms(e.target.value)}
+                          className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                        >
+                          <option>Select the number of half bathrooms</option>
+                          {["0", "1", "2", "3+"].map(n => <option key={n} value={n}>{n}</option>)}
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-primary-charcoal absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">FREQUENCY:</label>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 border border-accent-terracotta/20 rounded-xl overflow-hidden shadow-sm">
+                        {[
+                          { id: "One time", label: "One time" },
+                          { id: "Monthly", label: "Monthly - 5% off" },
+                          { id: "Biweekly", label: "Biweekly - 10% off" },
+                          { id: "Weekly", label: "Weekly - 15% off" }
+                        ].map(f => {
+                          const isSelected = frequency === f.id;
+                          return (
+                            <button
+                              key={f.id}
+                              type="button"
+                              onClick={() => setFrequency(f.id)}
+                              className={`px-3 py-4 text-xs font-semibold cursor-pointer border-r border-accent-terracotta/15 last:border-0 transition-colors ${
+                                isSelected 
+                                  ? "bg-gradient-to-r from-accent-terracotta to-accent-amber text-white" 
+                                  : "bg-white text-primary-charcoal hover:bg-neutral-gray/5"
+                              }`}
+                            >
+                              {f.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Who You Are Section */}
+                <div className="border-t border-neutral-gray/10 pt-6 space-y-4">
+                  <div>
+                    <h3 className="font-display font-black text-2xl text-primary-charcoal">
+                      Who You Are
+                    </h3>
+                    <p className="text-neutral-gray text-xs sm:text-sm">
+                      This information will be used to contact you about your service
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input 
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Email*"
+                      className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta shadow-sm font-semibold placeholder-neutral-gray/50"
+                    />
+                    <input 
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="Phone*"
+                      className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta shadow-sm font-semibold placeholder-neutral-gray/50"
+                    />
+                  </div>
+
+                  <div className="relative">
+                    <select 
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta cursor-pointer appearance-none shadow-sm font-semibold"
+                    >
+                      <option value="Cities" disabled>Please select a city</option>
+                      {["London", "Edinburgh", "Bristol", "York", "Manchester"].map(c => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-primary-charcoal absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  </div>
+                </div>
+
+                {/* Submit Button (Aligned to the Left) */}
+                <div className="flex justify-start pt-4">
+                  <button
+                    type="submit"
+                    className="bg-gradient-to-r from-accent-terracotta to-accent-amber hover:from-primary-charcoal hover:to-primary-charcoal text-white font-bold px-8 py-4 rounded-full text-sm shadow-md shadow-accent-terracotta/20 hover:shadow-none transition-all cursor-pointer border-0 outline-none flex items-center space-x-2"
+                  >
+                    <span>Get Your Quote Now</span>
+                    <span>&rarr;</span>
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+
+        {/* RIGHT COLUMN: SIDEBAR REVIEWS & FAQS (5 cols) */}
+        <div className="md:col-span-5 bg-white p-6 sm:p-8 flex flex-col space-y-6 md:border-l border-neutral-gray/10 w-full md:w-[42%] overflow-y-auto h-full">
+          
+          {/* Reviews Banner */}
+          <div className="flex items-center space-x-3.5 pb-4 border-b border-neutral-gray/10 text-left">
+            <div className="w-11 h-11 rounded-full bg-primary-charcoal flex items-center justify-center text-white font-bold text-lg select-none">
+              M
+            </div>
+            <div>
+              <h4 className="font-display font-black text-sm text-primary-charcoal">
+                Mopora - Cleaning Services {city === "Cities" ? "UK" : city}
+              </h4>
+              <div className="flex items-center space-x-1.5 mt-0.5">
+                <span className="font-bold text-xs text-primary-charcoal">4.8</span>
+                <div className="flex text-accent-amber">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-3 h-3 fill-current" />
+                  ))}
+                </div>
+                <span className="text-[10px] text-neutral-gray">Based on 775 reviews</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Inline Google Reviews */}
+          <div className="space-y-4 text-left">
+            {reviewsData.slice(reviewPage * 3, (reviewPage + 1) * 3).map((rev, idx) => {
+              const globalIdx = reviewPage * 3 + idx;
+              const isExpanded = expandedReviews[globalIdx];
+              const shouldTruncate = rev.text.length > 100;
+              const displayText = shouldTruncate && !isExpanded 
+                ? rev.text.substring(0, 100) + "..." 
+                : rev.text;
+
+              return (
+                <div key={globalIdx} className="bg-white border border-neutral-gray/10 rounded-xl p-3.5 space-y-2 relative shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-xs text-primary-charcoal">{rev.name}</span>
+                    <span className="text-neutral-gray text-[9px]">{rev.time}</span>
+                  </div>
+                  <div className="flex text-accent-amber">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-2.5 h-2.5 fill-current" />
+                    ))}
+                  </div>
+                  <p className="text-neutral-gray text-[11px] leading-relaxed">
+                    {displayText}{" "}
+                    {shouldTruncate && (
+                      <button
+                        type="button"
+                        onClick={() => toggleExpandReview(globalIdx)}
+                        className="text-accent-terracotta cursor-pointer font-semibold inline-block focus:outline-none border-0 bg-transparent p-0 text-[11px]"
+                      >
+                        {isExpanded ? "read less" : "read more"}
+                      </button>
+                    )}
+                  </p>
+                </div>
+              );
+            })}
+            
+            {/* Pagination Button */}
+            <div className="flex justify-start">
+              <button
+                type="button"
+                onClick={() => setReviewPage(prev => (prev + 1) % 5)}
+                className="text-xs text-accent-terracotta hover:text-accent-amber font-bold flex items-center space-x-1 cursor-pointer border-0 bg-transparent pt-1 focus:outline-none"
+              >
+                <span>Next Reviews</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Collapsible Info Accordion Stack */}
+          <div className="border-t border-neutral-gray/10 pt-4 text-left space-y-3">
+            {[
+              {
+                key: "regular",
+                title: "What is included in a Regular Cleaning?",
+                desc: "Kitchen (sink, countertops, cabinet fronts, stovetop), vacuum and mop all floors, bathroom scrub (toilet, shower, tub, sink), dust bedroom shelving, tidy up beds."
+              },
+              {
+                key: "deep",
+                title: "What is included in a Deep Cleaning?",
+                desc: "Everything in a Regular Cleaning, plus hand-washing of baseboards, detail dusting of vents/light fixtures, deep scrubbing of tile grout, and thorough sanitization of all high-touch areas."
+              },
+              {
+                key: "moveInOut",
+                title: "What is included in a Move-in/Move-out Cleaning?",
+                desc: "Top-to-bottom clean of an empty home. Includes cleaning inside all cabinets and drawers, cleaning inside the oven and fridge, baseboards, window sills, and complete sanitation for the next occupant."
+              },
+              {
+                key: "cleanerBring",
+                title: "What will my cleaner bring to the service?",
+                desc: "Our cleaners arrive fully equipped with commercial-grade cleaning agents, vacuums, mops, microfibres, and sanitizers. If you have specific preferred products, just let us know!"
+              },
+              {
+                key: "cancelReschedule",
+                title: "Can I cancel or reschedule?",
+                desc: "Yes! You can reschedule or cancel your clean free of charge up to 24 hours before your appointment. Cancellations within 24 hours may incur a small late fee."
+              }
+            ].map(acc => {
+              const isOpen = openAccordions.includes(acc.key);
+              return (
+                <div key={acc.key} className="bg-[#FCFAF7] border border-neutral-gray/10 rounded-xl p-3.5 space-y-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleAccordion(acc.key)}
+                    className="w-full flex items-center justify-between text-xs font-bold text-primary-charcoal hover:text-accent-terracotta transition-colors focus:outline-none cursor-pointer text-left border-0 bg-transparent"
+                  >
+                    <span>{acc.title}</span>
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 text-accent-terracotta flex-shrink-0" />
+                    ) : (
+                      <Plus className="w-4 h-4 text-accent-terracotta flex-shrink-0" />
+                    )}
+                  </button>
+                  <motion.div
+                    initial={false}
+                    animate={{ height: isOpen ? "auto" : 0 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="text-[11px] text-neutral-gray leading-relaxed pt-2 border-t border-neutral-gray/5 mt-2">
+                      {acc.desc}
+                    </div>
+                  </motion.div>
+                </div>
+              );
+            })}
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  );
+}

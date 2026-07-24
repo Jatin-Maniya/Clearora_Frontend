@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -15,7 +15,7 @@ export default function AboutPage() {
     name: "",
     email: "",
     phone: "",
-    city: "Surat",
+    city: "London",
     service: "Residential Cleaning",
   });
 
@@ -29,11 +29,23 @@ export default function AboutPage() {
         name: "",
         email: "",
         phone: "",
-        city: "Surat",
+        city: "London",
         service: "Residential Cleaning",
       });
     }, 2500);
   };
+
+  // Lock body scroll when quote popup is open
+  useEffect(() => {
+    if (aboutQuoteOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [aboutQuoteOpen]);
 
   // Animation variants
   const fadeUpVariant = {
@@ -147,7 +159,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="font-display font-bold text-xl text-primary-charcoal">Living Wage Certified</h3>
-                  <p className="text-accent-terracotta text-xs font-bold uppercase tracking-wider mt-1">Ontario & Canada</p>
+                  <p className="text-accent-terracotta text-xs font-bold uppercase tracking-wider mt-1">London &amp; The UK</p>
                 </div>
                 <p className="text-neutral-gray text-xs sm:text-sm leading-relaxed">
                   We proudly guarantee that every cleaner receives a certified living wage. Happy, secure staff do better work and respect your space.
@@ -495,11 +507,11 @@ export default function AboutPage() {
                             onChange={(e) => setQuoteForm({...quoteForm, city: e.target.value})}
                             className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors cursor-pointer"
                           >
-                            <option>Surat</option>
-                            <option>Vadodara</option>
-                            <option>Ahmedabad</option>
-                            <option>Rajkot</option>
-                            <option>Gandhinagar</option>
+                            <option>London</option>
+                            <option>Edinburgh</option>
+                            <option>Bristol</option>
+                            <option>York</option>
+                            <option>Manchester</option>
                           </select>
                         </div>
                       </div>

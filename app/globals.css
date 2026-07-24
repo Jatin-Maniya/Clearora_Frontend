@@ -26,20 +26,7 @@ html {
   font-size: 17px;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #FAF7F2;
-}
-::-webkit-scrollbar-thumb {
-  background: #D97757;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #F2A65A;
-}
+
 
 /* Custom transitions and glassmorphism */
 .glass-header {
@@ -56,4 +43,18 @@ html {
   background: linear-gradient(135deg, #D97757 0%, #F2A65A 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Logo marquee animation for client carousel */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 22s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
