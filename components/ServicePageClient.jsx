@@ -46,7 +46,7 @@ const CALLOUT_SECTIONS = {
     {
       title: "What Do Our Deep Cleaning Services Include?",
       paragraph: "There are several ways that we are happy to assist. Our deep cleaning routine is a top-to-bottom scrub designed to fully reset your living spaces. We allocate additional hours and bring specialized tools to scrub baseboards, remove grout scaling, clean inside oven/fridge appliances, and sanitize touchpoint details.",
-      image: "https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&q=80&w=800",
+      image: "https://images.unsplash.com/photo-1583947581924-860bda6a26df?auto=format&fit=crop&q=80&w=800",
       layout: "left",
       icon: "Check"
     }
