@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  ChevronDown, Star, Plus, Minus, CheckCircle2, Check, MapPin
+  ChevronDown, Star, Plus, Minus, CheckCircle2
 } from "lucide-react";
 
 export default function BookNowFormPage() {
@@ -74,11 +74,14 @@ export default function BookNowFormPage() {
   };
 
   return (
-    <div className="relative bg-[#FCFAF7] min-h-screen py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-      <div className="max-w-6xl w-full bg-white rounded-[24px] shadow-xl overflow-hidden border border-neutral-gray/10 flex flex-col md:flex-row">
+    <div className="relative bg-[#FCFAF7] min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+      <div
+        className="max-w-6xl w-full bg-white rounded-[24px] shadow-xl border border-neutral-gray/10 mx-auto flex flex-col md:flex-row items-start"
+        style={{ background: 'linear-gradient(to right, #FCFAF7 58%, #ffffff 58%)' }}
+      >
         
-        {/* LEFT COLUMN: THE BOOKING WIZARD FORM */}
-        <div className="md:col-span-7 bg-[#FCFAF7] p-6 sm:p-10 pb-16 sm:pb-24 flex flex-col justify-between min-h-[500px] w-full md:w-[58%] h-full">
+        {/* LEFT COLUMN: scrolls with the page */}
+        <div className="bg-[#FCFAF7] p-6 sm:p-10 pb-16 flex flex-col w-full md:w-[58%]">
           
           {/* Step Indicators */}
           <div className="flex items-center space-x-2 sm:space-x-4 mb-8 pb-6 border-b border-neutral-gray/10">
@@ -258,8 +261,8 @@ export default function BookNowFormPage() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: SIDEBAR REVIEWS & FAQS (5 cols) */}
-        <div className="md:col-span-5 bg-white p-6 sm:p-8 flex flex-col space-y-6 md:border-l border-neutral-gray/10 w-full md:w-[42%] overflow-y-auto h-full">
+        {/* RIGHT COLUMN: SIDEBAR REVIEWS & FAQS — scrolls with the page */}
+        <div className="bg-white p-6 sm:p-8 flex flex-col space-y-6 md:border-l border-neutral-gray/10 w-full md:w-[42%]">
           
           {/* Reviews Banner */}
           <div className="flex items-center space-x-3.5 pb-4 border-b border-neutral-gray/10 text-left">
@@ -303,18 +306,19 @@ export default function BookNowFormPage() {
                       <Star key={i} className="w-2.5 h-2.5 fill-current" />
                     ))}
                   </div>
-                  <p className="text-neutral-gray text-[11px] leading-relaxed">
-                    {displayText}{" "}
-                    {shouldTruncate && (
-                      <button
-                        type="button"
-                        onClick={() => toggleExpandReview(globalIdx)}
-                        className="text-accent-terracotta cursor-pointer font-semibold inline-block focus:outline-none border-0 bg-transparent p-0 text-[11px]"
-                      >
-                        {isExpanded ? "read less" : "read more"}
-                      </button>
-                    )}
+                  {/* Preview — line-clamp only when text is long */}
+                  <p className={`text-neutral-gray text-[11px] leading-relaxed ${shouldTruncate && !isExpanded ? 'line-clamp-2' : ''}`}>
+                    {rev.text}
                   </p>
+                  {shouldTruncate && (
+                    <button
+                      type="button"
+                      onClick={() => toggleExpandReview(globalIdx)}
+                      className="text-accent-terracotta cursor-pointer font-semibold focus:outline-none border-0 bg-transparent p-0 text-[11px] block"
+                    >
+                      {isExpanded ? "read less ↑" : "read more ↓"}
+                    </button>
+                  )}
                 </div>
               );
             })}

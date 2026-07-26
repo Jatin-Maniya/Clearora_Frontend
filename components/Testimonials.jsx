@@ -103,10 +103,6 @@ const TOTAL_PAGES = Math.ceil(REVIEWS_DATA.length / PAGE_SIZE);
 function ReviewCard({ review, index }) {
   const [expanded, setExpanded] = useState(false);
   const isLong = review.text.length > 100;
-  
-  const displayedText = isLong && !expanded 
-    ? review.text.slice(0, 100) + "..." 
-    : review.text;
 
   return (
     <motion.div 
@@ -114,7 +110,7 @@ function ReviewCard({ review, index }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
       transition={{ duration: 0.35, delay: (index % 3) * 0.08 }}
-      className="bg-white border border-neutral-gray/10 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative group min-h-[175px] h-full"
+      className="bg-white border border-neutral-gray/10 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col relative group"
     >
       {/* Google Logo Icon watermark on top-right */}
       <div className="absolute top-6 right-6 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
@@ -143,17 +139,19 @@ function ReviewCard({ review, index }) {
         </div>
 
         {/* Review Paragraph */}
-        <p className="text-neutral-gray text-xs leading-relaxed text-left">
-          {displayedText}
-          {isLong && !expanded && (
-            <button 
-              onClick={() => setExpanded(true)}
-              className="text-accent-terracotta hover:text-accent-amber font-semibold cursor-pointer ml-1 select-none whitespace-nowrap bg-transparent border-0 p-0 text-xs outline-none"
-            >
-              read more
-            </button>
-          )}
+        <p className={`text-neutral-gray text-xs leading-relaxed text-left ${isLong && !expanded ? 'line-clamp-3' : ''}`}>
+          {review.text}
         </p>
+
+        {isLong && (
+          <button 
+            type="button"
+            onClick={() => setExpanded(!expanded)}
+            className="text-accent-terracotta hover:text-accent-amber font-semibold cursor-pointer select-none whitespace-nowrap bg-transparent border-0 p-0 text-xs outline-none text-left w-fit block"
+          >
+            {expanded ? "read less ↑" : "read more ↓"}
+          </button>
+        )}
       </div>
     </motion.div>
   );
@@ -232,15 +230,20 @@ export default function Testimonials({ cityName = "UK" }) {
 
           {/* Right Column: Reviews Grid */}
           <div className="lg:col-span-8 flex flex-col justify-between min-h-[420px]">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentPage}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start"
+              >
                 {activeReviews.map((review, index) => (
-                  <div key={startIndex + index}>
-                    <ReviewCard review={review} index={index} />
-                  </div>
+                  <ReviewCard key={startIndex + index} review={review} index={index} />
                 ))}
-              </AnimatePresence>
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
         </div>

@@ -713,7 +713,7 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setQuoteModalOpen(false)}
-              className="fixed inset-0 bg-primary-charcoal/70 backdrop-blur-sm"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
             ></motion.div>
 
             {/* Modal Dialog */}
@@ -722,7 +722,7 @@ export default function Navbar() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: "spring", duration: 0.45 }}
-              className="relative bg-white max-w-6xl w-full rounded-[24px] shadow-2xl overflow-hidden z-10 border border-neutral-gray/10 flex flex-col md:flex-row max-h-[92vh] md:max-h-[88vh]"
+              className="relative bg-white max-w-6xl w-full rounded-[24px] shadow-2xl z-10 border border-neutral-gray/10 overflow-hidden"
             >
               {/* Close Button */}
               <button 
@@ -732,11 +732,14 @@ export default function Navbar() {
                 <X className="w-5 h-5" />
               </button>
 
-              {/* GRID CONTAINER */}
-              <div className="grid grid-cols-1 md:grid-cols-12 w-full max-h-[92vh] md:max-h-[88vh] overflow-y-auto bg-white">
-                
-                {/* LEFT COLUMN: WIZARD FORM (7 cols) */}
-                <div className="md:col-span-7 bg-[#FCFAF7] p-6 sm:p-10 pb-16 sm:pb-24 flex flex-col justify-between min-h-[500px] h-full">
+              {/* Single scroll wrapper — both columns scroll together */}
+              <div
+                className="flex flex-col md:flex-row max-h-[88vh] overflow-y-auto"
+                style={{ background: 'linear-gradient(to right, #FCFAF7 58%, #ffffff 58%)' }}
+              >
+
+              {/* LEFT COLUMN: WIZARD FORM */}
+              <div className="bg-[#FCFAF7] p-6 sm:p-10 pb-16 flex flex-col w-full md:w-[58%] md:min-h-full">
                   
                   {/* Step Indicators */}
                   <div className="flex items-center space-x-2 sm:space-x-4 mb-8 pb-6 border-b border-neutral-gray/10">
@@ -938,8 +941,8 @@ export default function Navbar() {
                   </div>
                 </div>
 
-                {/* RIGHT COLUMN: SIDEBAR REVIEWS & FAQS (5 cols) */}
-                <div className="md:col-span-5 bg-white p-6 sm:p-8 flex flex-col space-y-6 md:border-l border-neutral-gray/10 max-h-[400px] md:max-h-none overflow-y-auto h-full">
+                {/* RIGHT COLUMN: SIDEBAR REVIEWS & FAQS */}
+                <div className="bg-white p-6 sm:p-8 flex flex-col space-y-6 md:border-l border-neutral-gray/10 w-full md:w-[42%]">
                   
                   {/* Reviews Banner */}
                   <div className="flex items-center space-x-3.5 pb-4 border-b border-neutral-gray/10 text-left">
@@ -983,18 +986,19 @@ export default function Navbar() {
                               <Star key={i} className="w-2.5 h-2.5 fill-current" />
                             ))}
                           </div>
-                          <p className="text-neutral-gray text-[11px] leading-relaxed">
-                            {displayText}{" "}
-                            {shouldTruncate && (
-                              <button
-                                type="button"
-                                onClick={() => toggleExpandReview(globalIdx)}
-                                className="text-accent-terracotta cursor-pointer font-semibold inline-block focus:outline-none border-0 bg-transparent p-0 text-[11px]"
-                              >
-                                {isExpanded ? "read less" : "read more"}
-                              </button>
-                            )}
+                          {/* Preview — line-clamp only when text is long */}
+                          <p className={`text-neutral-gray text-[11px] leading-relaxed ${shouldTruncate && !isExpanded ? 'line-clamp-2' : ''}`}>
+                            {rev.text}
                           </p>
+                          {shouldTruncate && (
+                            <button
+                              type="button"
+                              onClick={() => toggleExpandReview(globalIdx)}
+                              className="text-accent-terracotta cursor-pointer font-semibold focus:outline-none border-0 bg-transparent p-0 text-[11px] block"
+                            >
+                              {isExpanded ? "read less ↑" : "read more ↓"}
+                            </button>
+                          )}
                         </div>
                       );
                     })}
@@ -1075,7 +1079,9 @@ export default function Navbar() {
 
                 </div>
 
+              {/* End single scroll wrapper */}
               </div>
+
             </motion.div>
           </div>
         )}
@@ -1090,7 +1096,7 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={handleCloseFirstVisitModal}
-              className="fixed inset-0 bg-primary-charcoal/80 backdrop-blur-md cursor-pointer"
+              className="fixed inset-0 bg-black/80 backdrop-blur-md cursor-pointer"
             ></motion.div>
 
             <div 

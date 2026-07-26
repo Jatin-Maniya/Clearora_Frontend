@@ -327,7 +327,7 @@ export default function CityLocationPage({ params }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setQuoteModalOpen(false)}
-              className="fixed inset-0 bg-primary-charcoal/70 backdrop-blur-sm"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
             ></motion.div>
 
             <div className="flex items-center justify-center min-h-screen p-4">

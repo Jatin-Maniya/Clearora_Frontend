@@ -62,7 +62,7 @@ const CALLOUT_SECTIONS = {
     {
       title: "Convenient Cleaning Services for Homeowners, Tenants, and Landlords",
       paragraph: "You only need a minute of your day to book an appointment with our team of professional cleaners. Whether you need a meticulous deep cleaning for tough stains or a regular cleaning job to ensure your property has been properly sanitized, we have you covered. We guarantee that our team of experienced cleaners will give your home the love it needs! Our move-in cleaning services thoroughly clean all areas, including carpets and floors, windows, doors, walls, bathrooms, kitchens, living spaces, and more. We use modern vacuum cleaners with HEPA filters to ensure your property is well-ventilated and free from dust mites. Our move-out cleaning services focus on ensuring that the property looks pristine for the next tenants. Mopora provides a professional move-in and move-out cleaning service that is tailored to your unique cleaning needs. You can count on us to deliver quality results at an affordable price.",
-      image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=800",
+      image: "https://images.unsplash.com/photo-1583947581924-860bda6a26df?auto=format&fit=crop&q=80&w=800",
       layout: "left",
       icon: "Clock"
     }
