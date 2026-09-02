@@ -43,7 +43,7 @@ const FULL_FAQ = [
   },
   {
     q: "How do I contact the office regarding my service?",
-    a: "You can contact the office via phone or email. Our office hours are 9am – 9pm. Phone: +1 (800) 555-0199. Email: info@mopora.com."
+    a: "You can contact the office via phone or email. Our office hours are 9am – 9pm. Phone: +1 (800) 555-0199. Email: info@clearora.com."
   },
   {
     q: "What if I am not happy with my service?",
@@ -103,10 +103,10 @@ export default function FAQPage() {
       {/* 2. FAQ Accordion Grid */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta bg-accent-terracotta/5 px-3 py-1 rounded-full border border-accent-terracotta/10">
-            Mopora FAQ
+          <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/5 px-3 py-1 rounded-full border border-accent-teal/10">
+            Clearora FAQ
           </span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
             Detailed Inquiries
           </h2>
           <p className="text-neutral-gray text-sm sm:text-base">

@@ -38,7 +38,7 @@ const CALLOUT_SECTIONS = {
   "deep-cleaning": [
     {
       title: "We Use Family-Friendly Solutions",
-      paragraph: "Mopora is proud to service homes of all shapes and sizes, and with that responsibility comes an absolute necessity to be good to those occupying these properties. To help look after yourself and the rest of your household, we focus on the use of environmentally friendly, less abrasive cleaning solutions that are more than capable of getting the job done. These are less harsh for animals, children, seniors, and quite literally everyone else, which is good news for folks with allergies or sensitivities. Of course, if you require us to use a specific cleaning solution or otherwise, feel free to let us know and we’ll be glad to accommodate for it.",
+      paragraph: "Clearora is proud to service homes of all shapes and sizes, and with that responsibility comes an absolute necessity to be good to those occupying these properties. To help look after yourself and the rest of your household, we focus on the use of environmentally friendly, less abrasive cleaning solutions that are more than capable of getting the job done. These are less harsh for animals, children, seniors, and quite literally everyone else, which is good news for folks with allergies or sensitivities. Of course, if you require us to use a specific cleaning solution or otherwise, feel free to let us know and we’ll be glad to accommodate for it.",
       image: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&q=80&w=800",
       layout: "right",
       icon: "Heart"
@@ -54,14 +54,14 @@ const CALLOUT_SECTIONS = {
   "move-in-move-out-cleaning": [
     {
       title: "Move-in & Move-out Cleaning",
-      paragraph: "Cleaning is a tedious and time-intensive task, yet it’s necessary to ensure the safety and sanitation of a home. Busy homeowners and landlords tend to put aside cleaning until the last minute. When the day comes, they don’t have enough time to properly clean their property for the new tenants, which could lead to problems and disputes with the other involved parties. Mopora can help make everything easier. We offer professional move-in and move-out cleaning services for homeowners, landlords, and tenants with busy schedules. Our experienced team of cleaners will do the hard work for you to make the transition easier and hassle-free. Book an appointment with our professional home cleaners today and save yourself the trouble of cleaning.",
+      paragraph: "Cleaning is a tedious and time-intensive task, yet it’s necessary to ensure the safety and sanitation of a home. Busy homeowners and landlords tend to put aside cleaning until the last minute. When the day comes, they don’t have enough time to properly clean their property for the new tenants, which could lead to problems and disputes with the other involved parties. Clearora can help make everything easier. We offer professional move-in and move-out cleaning services for homeowners, landlords, and tenants with busy schedules. Our experienced team of cleaners will do the hard work for you to make the transition easier and hassle-free. Book an appointment with our professional home cleaners today and save yourself the trouble of cleaning.",
       image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=800",
       layout: "right",
       icon: "Sparkles"
     },
     {
       title: "Convenient Cleaning Services for Homeowners, Tenants, and Landlords",
-      paragraph: "You only need a minute of your day to book an appointment with our team of professional cleaners. Whether you need a meticulous deep cleaning for tough stains or a regular cleaning job to ensure your property has been properly sanitized, we have you covered. We guarantee that our team of experienced cleaners will give your home the love it needs! Our move-in cleaning services thoroughly clean all areas, including carpets and floors, windows, doors, walls, bathrooms, kitchens, living spaces, and more. We use modern vacuum cleaners with HEPA filters to ensure your property is well-ventilated and free from dust mites. Our move-out cleaning services focus on ensuring that the property looks pristine for the next tenants. Mopora provides a professional move-in and move-out cleaning service that is tailored to your unique cleaning needs. You can count on us to deliver quality results at an affordable price.",
+      paragraph: "You only need a minute of your day to book an appointment with our team of professional cleaners. Whether you need a meticulous deep cleaning for tough stains or a regular cleaning job to ensure your property has been properly sanitized, we have you covered. We guarantee that our team of experienced cleaners will give your home the love it needs! Our move-in cleaning services thoroughly clean all areas, including carpets and floors, windows, doors, walls, bathrooms, kitchens, living spaces, and more. We use modern vacuum cleaners with HEPA filters to ensure your property is well-ventilated and free from dust mites. Our move-out cleaning services focus on ensuring that the property looks pristine for the next tenants. Clearora provides a professional move-in and move-out cleaning service that is tailored to your unique cleaning needs. You can count on us to deliver quality results at an affordable price.",
       image: "https://images.unsplash.com/photo-1583947581924-860bda6a26df?auto=format&fit=crop&q=80&w=800",
       layout: "left",
       icon: "Clock"
@@ -70,7 +70,7 @@ const CALLOUT_SECTIONS = {
   "carpet-cleaning": [
     {
       title: "Restore Your Carpet's Original Beauty",
-      paragraph: "Over time, carpets gather heavy dust, dirt, and stains that regular vacuuming cannot lift. Mopora's deep hot water extraction penetrates deep into fibers to break down ground-in grime, restoring the soft pile texture and color of your carpets.",
+      paragraph: "Over time, carpets gather heavy dust, dirt, and stains that regular vacuuming cannot lift. Clearora's deep hot water extraction penetrates deep into fibers to break down ground-in grime, restoring the soft pile texture and color of your carpets.",
       image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800",
       layout: "left",
       icon: "Sparkles"
@@ -93,7 +93,7 @@ const CALLOUT_SECTIONS = {
     },
     {
       title: "Flexible Schedules that Match Your Business Hours",
-      paragraph: "We understand that clean office services shouldn't interrupt your business operations. Mopora offers flexible scheduling, including early morning, late evening, or weekend packages to suit your team's routine.",
+      paragraph: "We understand that clean office services shouldn't interrupt your business operations. Clearora offers flexible scheduling, including early morning, late evening, or weekend packages to suit your team's routine.",
       image: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=800",
       layout: "right",
       icon: "Clock"
@@ -197,10 +197,10 @@ function AnimatedStat({ targetNum, suffix, label }) {
 
   return (
     <div ref={setElementRef} className="text-center space-y-3 p-10 bg-white rounded-3xl border border-neutral-gray/10 shadow-lg flex-1">
-      <span className="font-display font-black text-6xl sm:text-7xl text-accent-terracotta block">
+      <span className="font-display font-black text-6xl sm:text-7xl text-accent-teal block">
         {count}{suffix}
       </span>
-      <p className="text-xs font-bold uppercase tracking-wider text-primary-charcoal max-w-xs mx-auto leading-relaxed">
+      <p className="text-xs font-bold uppercase tracking-wider text-primary-navy max-w-xs mx-auto leading-relaxed">
         {label}
       </p>
     </div>
@@ -214,11 +214,11 @@ function FaqItem({ question, answer }) {
     <div className="border border-neutral-gray/15 rounded-2xl overflow-hidden">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-5 text-left bg-white hover:bg-mopora-cream/40 transition-colors cursor-pointer"
+        className="w-full flex items-center justify-between px-6 py-5 text-left bg-white hover:bg-clearora-bg/40 transition-colors cursor-pointer"
       >
-        <span className="font-semibold text-sm sm:text-base text-primary-charcoal pr-4">{question}</span>
+        <span className="font-semibold text-sm sm:text-base text-primary-navy pr-4">{question}</span>
         {open
-          ? <ChevronUp className="w-5 h-5 text-accent-terracotta flex-shrink-0" />
+          ? <ChevronUp className="w-5 h-5 text-accent-teal flex-shrink-0" />
           : <ChevronDown className="w-5 h-5 text-neutral-gray flex-shrink-0" />
         }
       </button>
@@ -229,7 +229,7 @@ function FaqItem({ question, answer }) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden bg-mopora-cream/20"
+            className="overflow-hidden bg-clearora-bg/20"
           >
             <p className="px-6 py-5 text-sm text-neutral-gray leading-relaxed border-t border-neutral-gray/10">
               {answer}
@@ -333,7 +333,7 @@ function ClientLogoCarousel() {
 
           {/* Left: heading */}
           <div className="flex-shrink-0 md:w-52 text-left">
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-primary-charcoal leading-tight">
+            <h2 className="font-display font-black text-2xl sm:text-3xl text-primary-navy leading-tight">
               Our Awesome Clients
             </h2>
             <p className="text-neutral-gray text-xs mt-1.5">Clients that have trusted us!</p>
@@ -483,14 +483,14 @@ export default function ServicePageClient({ service }) {
   const [selectedPkgTab, setSelectedPkgTab] = useState(0);
 
   const renderQuoteForm = () => {
-    const inputClasses = "w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta transition-colors";
+    const inputClasses = "w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors";
     const labelClasses = "block text-[10px] font-bold uppercase text-neutral-gray tracking-wider mb-1";
 
     if (service.slug === "carpet-cleaning") {
       return (
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <div className="text-center pb-3 border-b border-neutral-gray/10">
-            <h3 className="font-display font-bold text-lg text-primary-charcoal">Get a Free Carpet Clean Estimate</h3>
+            <h3 className="font-display font-bold text-lg text-primary-navy">Get a Free Carpet Clean Estimate</h3>
             <p className="text-neutral-gray text-xs mt-1">Fill in details for an instant quote callback</p>
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -527,7 +527,7 @@ export default function ServicePageClient({ service }) {
               </select>
             </div>
           </div>
-          <button type="submit" className="w-full bg-primary-charcoal text-white font-semibold py-3 rounded-lg hover:bg-accent-terracotta transition-colors cursor-pointer text-sm">
+          <button type="submit" className="w-full bg-primary-navy text-white font-semibold py-3 rounded-lg hover:bg-accent-teal transition-colors cursor-pointer text-sm">
             Submit Estimate Request
           </button>
         </form>
@@ -538,7 +538,7 @@ export default function ServicePageClient({ service }) {
       return (
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <div className="text-center pb-3 border-b border-neutral-gray/10">
-            <h3 className="font-display font-bold text-lg text-primary-charcoal">Let&apos;s Get Introduced</h3>
+            <h3 className="font-display font-bold text-lg text-primary-navy">Let&apos;s Get Introduced</h3>
             <p className="text-neutral-gray text-xs mt-1">Connect with our homemaking team</p>
           </div>
           <input type="text" name="organization" value={formData.organization} onChange={handleInputChange} placeholder="Organization Name (Optional)" className={inputClasses} />
@@ -564,7 +564,7 @@ export default function ServicePageClient({ service }) {
             <div className="flex flex-wrap gap-1.5 mt-1">
               {["Mon","Tue","Wed","Thu","Fri"].map(day => (
                 <button type="button" key={day} onClick={() => handleCheckboxChange("availableDays", day)}
-                  className={`px-3 py-1.5 rounded-lg text-xs border font-semibold cursor-pointer transition-colors ${formData.availableDays.includes(day) ? "bg-accent-terracotta text-white border-accent-terracotta" : "bg-white text-neutral-gray border-neutral-gray/20 hover:border-accent-terracotta/50"}`}>
+                  className={`px-3 py-1.5 rounded-lg text-xs border font-semibold cursor-pointer transition-colors ${formData.availableDays.includes(day) ? "bg-accent-teal text-white border-accent-teal" : "bg-white text-neutral-gray border-neutral-gray/20 hover:border-accent-teal/50"}`}>
                   {day}
                 </button>
               ))}
@@ -575,13 +575,13 @@ export default function ServicePageClient({ service }) {
             <div className="flex gap-1.5 mt-1">
               {["Morning","Afternoon","Evening"].map(time => (
                 <button type="button" key={time} onClick={() => handleCheckboxChange("availableTime", time)}
-                  className={`px-2 py-1.5 rounded-lg text-[11px] border font-semibold flex-1 cursor-pointer transition-colors ${formData.availableTime.includes(time) ? "bg-accent-terracotta text-white border-accent-terracotta" : "bg-white text-neutral-gray border-neutral-gray/20 hover:border-accent-terracotta/50"}`}>
+                  className={`px-2 py-1.5 rounded-lg text-[11px] border font-semibold flex-1 cursor-pointer transition-colors ${formData.availableTime.includes(time) ? "bg-accent-teal text-white border-accent-teal" : "bg-white text-neutral-gray border-neutral-gray/20 hover:border-accent-teal/50"}`}>
                   {time}
                 </button>
               ))}
             </div>
           </div>
-          <button type="submit" className="w-full bg-primary-charcoal text-white font-semibold py-3 rounded-lg hover:bg-accent-terracotta transition-colors cursor-pointer text-sm">
+          <button type="submit" className="w-full bg-primary-navy text-white font-semibold py-3 rounded-lg hover:bg-accent-teal transition-colors cursor-pointer text-sm">
             Submit Intake Form
           </button>
         </form>
@@ -592,7 +592,7 @@ export default function ServicePageClient({ service }) {
     return (
       <form onSubmit={handleSubmit} className="space-y-3.5">
         <div className="text-center pb-3 border-b border-neutral-gray/10">
-          <h3 className="font-display font-bold text-lg text-primary-charcoal">Get a Quote Now</h3>
+          <h3 className="font-display font-bold text-lg text-primary-navy">Get a Quote Now</h3>
           <p className="text-neutral-gray text-xs mt-1">Request a quote for your next clean</p>
         </div>
         <input type="email" name="email" required value={formData.email} onChange={handleInputChange} placeholder="example@mail.com" className={inputClasses} />
@@ -626,7 +626,7 @@ export default function ServicePageClient({ service }) {
             <option value="One-Time">One-Time (Standard)</option>
           </select>
         </div>
-        <button type="submit" className="w-full bg-primary-charcoal text-white font-semibold py-3 rounded-lg hover:bg-accent-terracotta transition-colors cursor-pointer text-sm">
+        <button type="submit" className="w-full bg-primary-navy text-white font-semibold py-3 rounded-lg hover:bg-accent-teal transition-colors cursor-pointer text-sm">
           Submit
         </button>
       </form>
@@ -670,13 +670,13 @@ export default function ServicePageClient({ service }) {
               className="lg:col-span-7 space-y-7"
             >
               <motion.span variants={fadeInUp}
-                className="text-xs font-bold uppercase tracking-wider text-accent-terracotta bg-accent-terracotta/10 px-3.5 py-1.5 rounded-full border border-accent-terracotta/20 inline-block"
+                className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/10 px-3.5 py-1.5 rounded-full border border-accent-teal/20 inline-block"
               >
-                Mopora Professional Cleaning
+                Clearora Professional Cleaning
               </motion.span>
 
               <motion.h1 variants={fadeInUp}
-                className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-primary-charcoal leading-[1.08]"
+                className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-primary-navy leading-[1.08]"
               >
                 {service.title}
               </motion.h1>
@@ -693,11 +693,11 @@ export default function ServicePageClient({ service }) {
                   const BoxIcon = box.icon;
                   return (
                     <div key={idx} className="flex items-start space-x-4">
-                      <div className="w-12 h-12 rounded-2xl bg-accent-terracotta flex items-center justify-center flex-shrink-0 shadow-md">
+                      <div className="w-12 h-12 rounded-2xl bg-accent-teal flex items-center justify-center flex-shrink-0 shadow-md">
                         <BoxIcon className="w-6 h-6 text-white" />
                       </div>
                       <div>
-                        <h3 className="font-display font-bold text-sm text-primary-charcoal">{box.title}</h3>
+                        <h3 className="font-display font-bold text-sm text-primary-navy">{box.title}</h3>
                         <p className="text-neutral-gray text-xs leading-relaxed mt-0.5">{box.desc}</p>
                       </div>
                     </div>
@@ -742,7 +742,7 @@ export default function ServicePageClient({ service }) {
                           }
                         }
                       }}
-                      className="inline-flex items-center space-x-2 bg-accent-terracotta text-white font-semibold px-7 py-3.5 rounded-full shadow-md hover:bg-primary-charcoal transition-colors text-sm cursor-pointer"
+                      className="inline-flex items-center space-x-2 bg-accent-teal text-white font-semibold px-7 py-3.5 rounded-full shadow-md hover:bg-primary-navy transition-colors text-sm cursor-pointer"
                     >
                       <span>{ctaText}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -783,7 +783,7 @@ export default function ServicePageClient({ service }) {
         <section id="packages" className="py-20 bg-white border-b border-neutral-gray/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center space-y-4 mb-10">
-              <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-charcoal">
+              <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">
                 Our Residential Cleaning Packages
               </h2>
               <p className="text-neutral-gray text-sm max-w-lg mx-auto">
@@ -804,31 +804,31 @@ export default function ServicePageClient({ service }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {[
                 { label: "Weekly", discount: "15% Off", price: Math.round(activeBasePrice * 0.85), popular: false, desc: "Maximum savings with professional staff every 7 days. Best for families with children or pets.", btnColor: "bg-[#7fa3ae]" },
-                { label: "Biweekly", discount: "10% Off", price: Math.round(activeBasePrice * 0.9), popular: true, desc: "The perfect balance. Regular coverage every 2 weeks with our most popular schedule.", btnColor: "bg-accent-terracotta" },
+                { label: "Biweekly", discount: "10% Off", price: Math.round(activeBasePrice * 0.9), popular: true, desc: "The perfect balance. Regular coverage every 2 weeks with our most popular schedule.", btnColor: "bg-accent-teal" },
                 { label: "Monthly", discount: "5% Off", price: Math.round(activeBasePrice * 0.95), popular: false, desc: "Monthly touch-up visit once every 4 weeks. Easy flexible scheduling.", btnColor: "bg-[#7fa3ae]" },
                 { label: "One Time", discount: null, price: activeBasePrice, popular: false, desc: "No contracts. Ideal for move preparation, post-renovation, or a one-off deep clean.", btnColor: "bg-[#7fa3ae]" },
               ].map((pkg, idx) => (
                 <motion.div key={idx}
                   initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-                  className={`bg-white rounded-3xl p-6 border shadow-sm flex flex-col justify-between space-y-5 relative ${pkg.popular ? "border-2 border-accent-terracotta shadow-md lg:-translate-y-2" : "border-neutral-gray/15"}`}
+                  className={`bg-white rounded-3xl p-6 border shadow-sm flex flex-col justify-between space-y-5 relative ${pkg.popular ? "border-2 border-accent-teal shadow-md lg:-translate-y-2" : "border-neutral-gray/15"}`}
                 >
                   {pkg.popular && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent-terracotta text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent-teal text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
                       Popular
                     </div>
                   )}
                   <div className="space-y-3 pt-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-accent-terracotta bg-accent-terracotta/8 px-2.5 py-1 rounded-full">{pkg.label}</span>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/8 px-2.5 py-1 rounded-full">{pkg.label}</span>
                       {pkg.discount && <span className="text-xs font-bold text-emerald-600">{pkg.discount}</span>}
                     </div>
                     <div>
-                      <span className="font-display font-black text-3xl text-primary-charcoal">${pkg.price}</span>
+                      <span className="font-display font-black text-3xl text-primary-navy">${pkg.price}</span>
                       <span className="text-xs text-neutral-gray ml-1">/ visit</span>
                     </div>
                     <p className="text-xs text-neutral-gray leading-relaxed">{pkg.desc}</p>
                   </div>
-                  <button onClick={handleSubmit} className={`w-full ${pkg.btnColor} hover:bg-primary-charcoal text-white font-semibold py-2.5 rounded-xl transition-colors text-xs cursor-pointer`}>
+                  <button onClick={handleSubmit} className={`w-full ${pkg.btnColor} hover:bg-primary-navy text-white font-semibold py-2.5 rounded-xl transition-colors text-xs cursor-pointer`}>
                     Book Now
                   </button>
                 </motion.div>
@@ -844,12 +844,12 @@ export default function ServicePageClient({ service }) {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-7 space-y-5">
-                <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-charcoal">Our Moving Cleaning Package</h2>
+                <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">Our Moving Cleaning Package</h2>
                 <p className="text-neutral-gray text-base leading-relaxed">Moving is stressful enough. Our move cleaning package is designed to handle the deepest scrub of your property so you can focus on settling in or handing over the keys.</p>
                 <ul className="space-y-3">
                   {["Deep scrubbing of baseboards, window sills, and outlets","Complete sanitization of all kitchen appliances inside and out","Detailed inside-cabinet and closet dusting","Bathroom scrubbing including behind toilet and under sinks","Available same-day or on short notice"].map((t, i) => (
                     <li key={i} className="flex items-start space-x-3 text-sm text-neutral-gray">
-                      <Check className="w-4 h-4 text-accent-terracotta flex-shrink-0 mt-0.5 stroke-[3]" />
+                      <Check className="w-4 h-4 text-accent-teal flex-shrink-0 mt-0.5 stroke-[3]" />
                       <span>{t}</span>
                     </li>
                   ))}
@@ -859,22 +859,22 @@ export default function ServicePageClient({ service }) {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  className="bg-[#FCFAF7] rounded-3xl p-8 border-2 border-accent-terracotta shadow-xl max-w-sm w-full space-y-5"
+                  className="bg-[#FCFAF7] rounded-3xl p-8 border-2 border-accent-teal shadow-xl max-w-sm w-full space-y-5"
                 >
                   <div className="text-center space-y-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta bg-accent-terracotta/8 px-3 py-1 rounded-full border border-accent-terracotta/15">Moving Cleaning</span>
-                    <h3 className="font-display font-black text-4xl text-primary-charcoal mt-2">$50 <span className="text-base font-semibold text-neutral-gray">/ per hour</span></h3>
+                    <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/8 px-3 py-1 rounded-full border border-accent-teal/15">Moving Cleaning</span>
+                    <h3 className="font-display font-black text-4xl text-primary-navy mt-2">$50 <span className="text-base font-semibold text-neutral-gray">/ per hour</span></h3>
                     <p className="text-xs text-neutral-gray">Minimum 2 hours. Our most complete checklist.</p>
                   </div>
                   <ul className="space-y-3 border-t border-b border-neutral-gray/10 py-5">
                     {["Full clean including all appliances","Inside cabinet cleaning included","Most extensive checklist package"].map((t, i) => (
                       <li key={i} className="flex items-start space-x-2.5 text-xs text-neutral-gray">
-                        <Check className="w-4 h-4 text-accent-terracotta flex-shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-accent-teal flex-shrink-0 mt-0.5" />
                         <span>{t}</span>
                       </li>
                     ))}
                   </ul>
-                  <button onClick={handleSubmit} className="w-full bg-accent-terracotta hover:bg-primary-charcoal text-white font-semibold py-3.5 rounded-xl transition-colors cursor-pointer text-sm shadow">
+                  <button onClick={handleSubmit} className="w-full bg-accent-teal hover:bg-primary-navy text-white font-semibold py-3.5 rounded-xl transition-colors cursor-pointer text-sm shadow">
                     Book Move Clean
                   </button>
                 </motion.div>
@@ -889,7 +889,7 @@ export default function ServicePageClient({ service }) {
         <section id="airbnb-process" className="py-20 bg-white border-b border-neutral-gray/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center space-y-3 max-w-xl mx-auto">
-              <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-charcoal">What&apos;s Our Process?</h2>
+              <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">What&apos;s Our Process?</h2>
               <p className="text-neutral-gray text-sm leading-relaxed">Three simple steps to 5-star turnovers on every guest check-out:</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -902,8 +902,8 @@ export default function ServicePageClient({ service }) {
                   initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
                   className="bg-[#FCFAF7] rounded-3xl p-8 border border-neutral-gray/15 space-y-4 relative"
                 >
-                  <span className="font-display font-black text-6xl text-accent-terracotta/15 absolute top-4 right-6">{proc.step}</span>
-                  <h3 className="font-display font-bold text-lg text-primary-charcoal pt-6">{proc.title}</h3>
+                  <span className="font-display font-black text-6xl text-accent-teal/15 absolute top-4 right-6">{proc.step}</span>
+                  <h3 className="font-display font-bold text-lg text-primary-navy pt-6">{proc.title}</h3>
                   <p className="text-sm text-neutral-gray leading-relaxed">{proc.text}</p>
                 </motion.div>
               ))}
@@ -917,8 +917,8 @@ export default function ServicePageClient({ service }) {
         <section id="commercial-stats" className="py-20 bg-[#FCFAF7] border-t border-b border-neutral-gray/10">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta">Office Germ Statistics</span>
-              <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-charcoal">Did You Know That?</h2>
+              <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Office Germ Statistics</span>
+              <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">Did You Know That?</h2>
               <p className="text-neutral-gray text-sm sm:text-base max-w-lg mx-auto">Office hygiene directly impacts employee wellness, attendance, and corporate productivity:</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-6">
@@ -949,7 +949,7 @@ export default function ServicePageClient({ service }) {
                         <div className="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-md shadow-emerald-500/20">
                           <IconComp className="w-6 h-6 stroke-[2]" />
                         </div>
-                        <h2 className="font-display font-black text-2xl sm:text-3xl lg:text-4xl text-primary-charcoal leading-tight">{sec.title}</h2>
+                        <h2 className="font-display font-black text-2xl sm:text-3xl lg:text-4xl text-primary-navy leading-tight">{sec.title}</h2>
                         <p className="text-neutral-gray text-sm sm:text-base leading-relaxed">{sec.paragraph}</p>
                       </div>
                     </>
@@ -965,7 +965,7 @@ export default function ServicePageClient({ service }) {
                         <div className="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-md shadow-emerald-500/20">
                           <IconComp className="w-6 h-6 stroke-[2]" />
                         </div>
-                        <h2 className="font-display font-black text-2xl sm:text-3xl lg:text-4xl text-primary-charcoal leading-tight">{sec.title}</h2>
+                        <h2 className="font-display font-black text-2xl sm:text-3xl lg:text-4xl text-primary-navy leading-tight">{sec.title}</h2>
                         <p className="text-neutral-gray text-sm sm:text-base leading-relaxed">{sec.paragraph}</p>
                       </div>
                     </>
@@ -982,7 +982,7 @@ export default function ServicePageClient({ service }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-7 space-y-6">
-              <h2 className="font-display font-black text-2xl sm:text-3xl text-primary-charcoal">
+              <h2 className="font-display font-black text-2xl sm:text-3xl text-primary-navy">
                 What&apos;s Included in {service.title}
               </h2>
               <p className="text-neutral-gray text-base leading-relaxed">
@@ -991,7 +991,7 @@ export default function ServicePageClient({ service }) {
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {service.included.map((item, idx) => (
                   <li key={idx} className="flex items-start space-x-3 text-sm text-neutral-gray">
-                    <div className="w-5 h-5 rounded-full bg-accent-terracotta/15 flex items-center justify-center text-accent-terracotta flex-shrink-0 mt-0.5">
+                    <div className="w-5 h-5 rounded-full bg-accent-teal/15 flex items-center justify-center text-accent-teal flex-shrink-0 mt-0.5">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </div>
                     <span>{item}</span>
@@ -1012,8 +1012,8 @@ export default function ServicePageClient({ service }) {
       <section className="py-20 bg-[#FCFAF7] border-t border-neutral-gray/10">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta">FAQ</span>
-            <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-charcoal">
+            <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">FAQ</span>
+            <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">
               Got a Few Questions?
             </h2>
             <p className="text-neutral-gray text-sm sm:text-base">
@@ -1038,14 +1038,14 @@ export default function ServicePageClient({ service }) {
       {/* ===== TESTIMONIAL Strip ===== */}
       <section className="py-16 bg-white border-t border-neutral-gray/8">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="flex justify-center space-x-1 text-accent-amber">
+          <div className="flex justify-center space-x-1 text-accent-teal-light">
             {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-current" />)}
           </div>
-          <blockquote className="font-display font-medium text-lg sm:text-xl text-primary-charcoal italic leading-relaxed max-w-2xl mx-auto">
+          <blockquote className="font-display font-medium text-lg sm:text-xl text-primary-navy italic leading-relaxed max-w-2xl mx-auto">
             &ldquo;Exceptional clean schedules! The team was on-time, polite, and left our 3-bedroom home looking spotless. The estimate was accurate to the penny!&rdquo;
           </blockquote>
           <div>
-            <cite className="font-semibold text-accent-terracotta not-italic text-sm">Maya Patel</cite>
+            <cite className="font-semibold text-accent-teal not-italic text-sm">Maya Patel</cite>
             <span className="text-neutral-gray text-xs block mt-0.5">Verified London Customer</span>
           </div>
         </div>

@@ -15,7 +15,7 @@ const FAQ_SUBSET = [
   },
   {
     q: "Do you supply all the cleaning agents and equipment?",
-    a: "Yes, our Mopora cleaning crews arrive fully equipped with clean vacuums, mops, microfibers, and non-toxic sanitizing solutions. If you require specialized treatment for certain surfaces, we are happy to use products provided by you."
+    a: "Yes, our Clearora cleaning crews arrive fully equipped with clean vacuums, mops, microfibers, and non-toxic sanitizing solutions. If you require specialized treatment for certain surfaces, we are happy to use products provided by you."
   },
   {
     q: "Can I customize the items on my cleaning checklist?",
@@ -25,7 +25,7 @@ const FAQ_SUBSET = [
 
 export default function ServicesHubPage() {
   return (
-    <div className="relative bg-mopora-cream/40">
+    <div className="relative bg-clearora-bg/40">
       {/* 1. Hero */}
       <PageHero 
         title="Our Professional Cleaning Services"
@@ -35,10 +35,10 @@ export default function ServicesHubPage() {
       {/* 2. Services Grid */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta bg-accent-terracotta/5 px-3.5 py-1.5 rounded-full border border-accent-terracotta/10">
+          <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/5 px-3.5 py-1.5 rounded-full border border-accent-teal/10">
             Care Catalog
           </span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
             Find the Perfect Treatment
           </h2>
           <p className="text-neutral-gray text-sm sm:text-base leading-relaxed">
@@ -53,9 +53,9 @@ export default function ServicesHubPage() {
       <section className="bg-white py-20 border-t border-b border-neutral-gray/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta">Simple Process</span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
-              How Mopora Works
+            <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Simple Process</span>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
+              How Clearora Works
             </h2>
             <p className="text-neutral-gray text-sm sm:text-base">
               A seamless, three-step journey to a healthier and more inviting home.
@@ -64,8 +64,8 @@ export default function ServicesHubPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Step 1 */}
-            <div className="bg-mopora-cream/30 rounded-3xl p-6 border border-accent-terracotta/5 text-center relative group">
-              <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gradient-to-tr from-accent-terracotta to-accent-amber text-white font-display font-bold text-lg flex items-center justify-center shadow-md">
+            <div className="bg-clearora-bg/30 rounded-3xl p-6 border border-accent-teal/5 text-center relative group">
+              <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gradient-to-tr from-accent-teal to-accent-teal-light text-white font-display font-bold text-lg flex items-center justify-center shadow-md">
                 1
               </div>
               <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 shadow-inner">
@@ -75,7 +75,7 @@ export default function ServicesHubPage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <h3 className="font-display font-bold text-xl text-primary-charcoal mb-3">
+              <h3 className="font-display font-bold text-xl text-primary-navy mb-3">
                 Book Online or Call
               </h3>
               <p className="text-neutral-gray text-sm leading-relaxed">
@@ -84,8 +84,8 @@ export default function ServicesHubPage() {
             </div>
 
             {/* Step 2 */}
-            <div className="bg-mopora-cream/30 rounded-3xl p-6 border border-accent-terracotta/5 text-center relative group">
-              <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gradient-to-tr from-accent-terracotta to-accent-amber text-white font-display font-bold text-lg flex items-center justify-center shadow-md">
+            <div className="bg-clearora-bg/30 rounded-3xl p-6 border border-accent-teal/5 text-center relative group">
+              <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gradient-to-tr from-accent-teal to-accent-teal-light text-white font-display font-bold text-lg flex items-center justify-center shadow-md">
                 2
               </div>
               <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 shadow-inner">
@@ -95,7 +95,7 @@ export default function ServicesHubPage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <h3 className="font-display font-bold text-xl text-primary-charcoal mb-3">
+              <h3 className="font-display font-bold text-xl text-primary-navy mb-3">
                 We Handle the Cleaning
               </h3>
               <p className="text-neutral-gray text-sm leading-relaxed">
@@ -104,8 +104,8 @@ export default function ServicesHubPage() {
             </div>
 
             {/* Step 3 */}
-            <div className="bg-mopora-cream/30 rounded-3xl p-6 border border-accent-terracotta/5 text-center relative group">
-              <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gradient-to-tr from-accent-terracotta to-accent-amber text-white font-display font-bold text-lg flex items-center justify-center shadow-md">
+            <div className="bg-clearora-bg/30 rounded-3xl p-6 border border-accent-teal/5 text-center relative group">
+              <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gradient-to-tr from-accent-teal to-accent-teal-light text-white font-display font-bold text-lg flex items-center justify-center shadow-md">
                 3
               </div>
               <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 shadow-inner">
@@ -115,7 +115,7 @@ export default function ServicesHubPage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <h3 className="font-display font-bold text-xl text-primary-charcoal mb-3">
+              <h3 className="font-display font-bold text-xl text-primary-navy mb-3">
                 Enjoy Your Spotless Home
               </h3>
               <p className="text-neutral-gray text-sm leading-relaxed">
@@ -127,13 +127,13 @@ export default function ServicesHubPage() {
       </section>
 
       {/* 4. FAQ Teaser Accordion */}
-      <section className="py-20 bg-mopora-cream/20">
+      <section className="py-20 bg-clearora-bg/20">
         <div className="max-w-4xl mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta bg-accent-terracotta/5 px-3 py-1 rounded-full border border-accent-terracotta/10">
+            <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/5 px-3 py-1 rounded-full border border-accent-teal/10">
               Common Inquiries
             </span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
               Services FAQ
             </h2>
             <p className="text-neutral-gray text-sm sm:text-base">
@@ -147,7 +147,7 @@ export default function ServicesHubPage() {
 
       {/* 5. CTA Section */}
       <CTASection 
-        title="Ready to Experience the Mopora Difference?"
+        title="Ready to Experience the Clearora Difference?"
         description="Book your standard, deep, or custom turnover cleaning today. Backed by our 100% satisfaction guarantee."
         buttonText="Book Your Estimate"
         buttonLink="/book-now"

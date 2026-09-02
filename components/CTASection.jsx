@@ -4,13 +4,13 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 
 export default function CTASection({
-  title = "Ready to Experience Mopora?",
+  title = "Ready to Experience Clearora?",
   description = "Book your customized deep or recurring cleaning session today and discover the warm, cozy feel of a professionally refreshed home.",
-  buttonText = "Get Your Instant Estimate",
-  buttonLink = "/book-now"
+  buttonText = "Get a Free Quote",
+  buttonLink = "#"
 }) {
   return (
-    <section className="bg-gradient-to-r from-accent-terracotta to-accent-amber py-16 text-white text-center relative overflow-hidden">
+    <section className="bg-gradient-to-r from-accent-teal to-accent-teal-light py-16 text-white text-center relative overflow-hidden">
       <div className="absolute right-0 bottom-0 w-80 h-80 bg-white/5 rounded-full filter blur-2xl pointer-events-none"></div>
       <div className="absolute left-[-10%] top-[-10%] w-80 h-80 bg-white/5 rounded-full filter blur-2xl pointer-events-none"></div>
 
@@ -40,12 +40,12 @@ export default function CTASection({
           transition={{ duration: 0.6, delay: 0.2 }}
           className="pt-2"
         >
-          <Link
-            href={buttonLink}
-            className="inline-block bg-primary-charcoal text-white hover:bg-neutral-gray font-semibold px-8 py-4 rounded-full transition-colors shadow-lg text-sm cursor-pointer"
+          <button
+            onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
+            className="premium-button inline-block bg-primary-navy text-white hover:bg-neutral-gray font-semibold px-8 py-4 rounded-full transition-colors shadow-premium text-sm cursor-pointer border-0 outline-none"
           >
             {buttonText}
-          </Link>
+          </button>
         </motion.div>
       </div>
     </section>

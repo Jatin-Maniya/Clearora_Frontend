@@ -8,44 +8,7 @@ import {
 } from "lucide-react";
 
 export default function AboutPage() {
-  // Local Quote Modal state
-  const [aboutQuoteOpen, setAboutQuoteOpen] = useState(false);
-  const [aboutQuoteSubmitted, setAboutQuoteSubmitted] = useState(false);
-  const [quoteForm, setQuoteForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    city: "London",
-    service: "Residential Cleaning",
-  });
-
-  const handleAboutQuoteSubmit = (e) => {
-    e.preventDefault();
-    setAboutQuoteSubmitted(true);
-    setTimeout(() => {
-      setAboutQuoteSubmitted(false);
-      setAboutQuoteOpen(false);
-      setQuoteForm({
-        name: "",
-        email: "",
-        phone: "",
-        city: "London",
-        service: "Residential Cleaning",
-      });
-    }, 2500);
-  };
-
-  // Lock body scroll when quote popup is open
-  useEffect(() => {
-    if (aboutQuoteOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [aboutQuoteOpen]);
+  // Animation variants
 
   // Animation variants
   const fadeUpVariant = {
@@ -71,8 +34,8 @@ export default function AboutPage() {
     <div className="relative">
       
       {/* 1. Page Hero */}
-      <section className="relative bg-mopora-cream py-16 md:py-24 overflow-hidden border-b border-accent-terracotta/5">
-        <div className="absolute right-0 top-0 w-80 h-80 bg-accent-terracotta/5 rounded-full filter blur-3xl pointer-events-none"></div>
+      <section className="relative bg-clearora-bg py-16 md:py-24 overflow-hidden border-b border-accent-teal/5">
+        <div className="absolute right-0 top-0 w-80 h-80 bg-accent-teal/5 rounded-full filter blur-3xl pointer-events-none"></div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -91,31 +54,31 @@ export default function AboutPage() {
               }}
               className="lg:col-span-7 space-y-6"
             >
-              <motion.div variants={fadeUpVariant} className="inline-flex items-center space-x-2 bg-accent-terracotta/10 text-accent-terracotta px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+              <motion.div variants={fadeUpVariant} className="inline-flex items-center space-x-2 bg-accent-teal/10 text-accent-teal px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                 <Users className="w-3.5 h-3.5" />
                 <span>Our Story</span>
               </motion.div>
 
               <motion.h1 
                 variants={fadeUpVariant}
-                className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-primary-charcoal leading-[1.1]"
+                className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-primary-navy leading-[1.1]"
               >
-                About <span className="gradient-text">Mopora</span>
+                About <span className="gradient-text">Clearora</span>
               </motion.h1>
 
               <motion.p 
                 variants={fadeUpVariant}
                 className="text-neutral-gray text-base sm:text-lg max-w-xl leading-relaxed"
               >
-                We are more than just a home cleaning crew. Mopora was built to elevate industry benchmarks, provide ethical living wages to professionals, and return precious free hours back to Canadian families.
+                We are more than just a home cleaning crew. Clearora was built to elevate industry benchmarks, provide ethical living wages to professionals, and return precious free hours back to Canadian families.
               </motion.p>
 
               <motion.div variants={fadeUpVariant} className="pt-2">
                 <button 
-                  onClick={() => setAboutQuoteOpen(true)}
-                  className="bg-gradient-to-r from-accent-terracotta to-accent-amber text-white font-semibold px-8 py-4 rounded-full shadow-md shadow-accent-terracotta/20 hover:shadow-lg transition-all text-sm cursor-pointer"
+                  onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
+                  className="premium-button bg-gradient-to-r from-accent-teal to-accent-teal-light text-white font-semibold px-8 py-4 rounded-full shadow-premium text-sm cursor-pointer"
                 >
-                  Book an Appointment
+                  Get a Free Quote
                 </button>
               </motion.div>
             </motion.div>
@@ -131,7 +94,7 @@ export default function AboutPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img 
                   src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=800" 
-                  alt="Mopora professional team workspace design showcase"
+                  alt="Clearora professional team workspace design showcase"
                   className="object-cover w-full h-full"
                 />
               </div>
@@ -152,14 +115,14 @@ export default function AboutPage() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="bg-white p-8 rounded-3xl shadow-xl border border-accent-terracotta/10 text-center max-w-sm space-y-6"
+                className="bg-white p-8 rounded-3xl shadow-xl border border-accent-teal/10 text-center max-w-sm space-y-6"
               >
                 <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto text-emerald-600">
                   <Heart className="w-8 h-8 fill-current" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl text-primary-charcoal">Living Wage Certified</h3>
-                  <p className="text-accent-terracotta text-xs font-bold uppercase tracking-wider mt-1">London &amp; The UK</p>
+                  <h3 className="font-display font-bold text-xl text-primary-navy">Living Wage Certified</h3>
+                  <p className="text-accent-teal text-xs font-bold uppercase tracking-wider mt-1">London &amp; The UK</p>
                 </div>
                 <p className="text-neutral-gray text-xs sm:text-sm leading-relaxed">
                   We proudly guarantee that every cleaner receives a certified living wage. Happy, secure staff do better work and respect your space.
@@ -174,12 +137,12 @@ export default function AboutPage() {
 
             {/* Right Column: Copy */}
             <div className="lg:col-span-7 space-y-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta">How We Started</span>
-              <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
+              <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">How We Started</span>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
                 Our Vision
               </h2>
               <p className="text-neutral-gray text-sm sm:text-base leading-relaxed">
-                Founded by Leila and Daniel in 2020, Mopora was built on a simple vision: to make high-quality professional cleaning accessible while elevating employment standards. We recognized that the domestic cleaning industry was plagued by low wages, high turnover, and inconsistent service. We set out to change that by certifying as a Living Wage Employer from day one.
+                Founded by Leila and Daniel in 2020, Clearora was built on a simple vision: to make high-quality professional cleaning accessible while elevating employment standards. We recognized that the domestic cleaning industry was plagued by low wages, high turnover, and inconsistent service. We set out to change that by certifying as a Living Wage Employer from day one.
               </p>
               <p className="text-neutral-gray text-sm sm:text-base leading-relaxed">
                 By investing in our cleaning professionals through thorough training, fair compensation, and health protections, we create a workplace culture of respect and pride. This directly translates to the service you receive: a higher standard of care, complete consistency, and a team you can welcome into your home with confidence.
@@ -191,14 +154,14 @@ export default function AboutPage() {
       </section>
 
       {/* 3. Our Mission Section */}
-      <section className="bg-mopora-cream py-20 border-t border-b border-accent-terracotta/5">
+      <section className="bg-clearora-bg py-20 border-t border-b border-accent-teal/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             
             {/* Left: Copy */}
             <div className="space-y-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta">Our Core Mission</span>
-              <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
+              <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Our Core Mission</span>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
                 Our Mission
               </h2>
               <p className="text-neutral-gray text-sm sm:text-base leading-relaxed">
@@ -212,7 +175,7 @@ export default function AboutPage() {
                   "Support our community through giving initiatives"
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-center space-x-3 text-sm text-neutral-gray font-medium">
-                    <div className="w-5 h-5 rounded-full bg-accent-terracotta/10 flex items-center justify-center text-accent-terracotta flex-shrink-0">
+                    <div className="w-5 h-5 rounded-full bg-accent-teal/10 flex items-center justify-center text-accent-teal flex-shrink-0">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                     </div>
                     <span>{item}</span>
@@ -227,7 +190,7 @@ export default function AboutPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img 
                   src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&q=80&w=500" 
-                  alt="Mopora worker wiping down table"
+                  alt="Clearora worker wiping down table"
                   className="object-cover w-full h-full"
                 />
               </div>
@@ -248,17 +211,17 @@ export default function AboutPage() {
       {/* 4. Our Commitment to Care */}
       <section className="bg-[#FCFAF7] py-20">
         <div className="max-w-4xl mx-auto px-4 text-center space-y-6">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta">Community Action</span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
+          <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Community Action</span>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
             Our Commitment to Care
           </h2>
           <p className="text-neutral-gray text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            At Mopora, care is not just in our name—it is our guiding practice. We believe a strong community is built when we support our most vulnerable. That is why we partner with local senior centers, offering discounted and sponsored cleaning hours to elderly community members who need assistance maintaining a safe, sanitary home environment. We also contribute regularly to local shelters and community housing developments.
+            At Clearora, care is not just in our name—it is our guiding practice. We believe a strong community is built when we support our most vulnerable. That is why we partner with local senior centers, offering discounted and sponsored cleaning hours to elderly community members who need assistance maintaining a safe, sanitary home environment. We also contribute regularly to local shelters and community housing developments.
           </p>
           <div className="pt-2">
             <Link 
               href="#contact" 
-              className="inline-flex items-center space-x-2 text-sm font-semibold text-accent-terracotta hover:text-accent-amber transition-colors group"
+              className="inline-flex items-center space-x-2 text-sm font-semibold text-accent-teal hover:text-accent-teal-light transition-colors group"
             >
               <span>Get in touch to recommend a community partner</span>
               <ChevronRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
@@ -268,12 +231,12 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Our Core Values (3-Column background image cards) */}
-      <section className="bg-mopora-cream py-20 border-t border-accent-terracotta/5">
+      <section className="bg-clearora-bg py-20 border-t border-accent-teal/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta">Pillars of Integrity</span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
+            <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Pillars of Integrity</span>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
               Our Core Values
             </h2>
             <p className="text-neutral-gray text-sm sm:text-base">
@@ -292,7 +255,7 @@ export default function AboutPage() {
             {/* Value 1: Customer Focused */}
             <motion.div 
               variants={fadeUpVariant}
-              className="relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[3/4] shadow-xl group border border-accent-terracotta/10"
+              className="relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[3/4] shadow-xl group border border-accent-teal/10"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
@@ -300,9 +263,9 @@ export default function AboutPage() {
                 alt="Client relations focus"
                 className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary-charcoal via-primary-charcoal/70 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary-navy via-primary-navy/70 to-transparent"></div>
               <div className="absolute bottom-0 left-0 p-6 space-y-2 text-white">
-                <div className="w-10 h-10 rounded-lg bg-accent-terracotta flex items-center justify-center mb-2">
+                <div className="w-10 h-10 rounded-lg bg-accent-teal flex items-center justify-center mb-2">
                   <Heart className="w-5 h-5 text-white" />
                 </div>
                 <h3 className="font-display font-bold text-lg text-white">Customer Focused</h3>
@@ -315,7 +278,7 @@ export default function AboutPage() {
             {/* Value 2: Quality & Reliability */}
             <motion.div 
               variants={fadeUpVariant}
-              className="relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[3/4] shadow-xl group border border-accent-terracotta/10"
+              className="relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[3/4] shadow-xl group border border-accent-teal/10"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
@@ -323,9 +286,9 @@ export default function AboutPage() {
                 alt="Quality equipment standards"
                 className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary-charcoal via-primary-charcoal/70 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary-navy via-primary-navy/70 to-transparent"></div>
               <div className="absolute bottom-0 left-0 p-6 space-y-2 text-white">
-                <div className="w-10 h-10 rounded-lg bg-accent-terracotta flex items-center justify-center mb-2">
+                <div className="w-10 h-10 rounded-lg bg-accent-teal flex items-center justify-center mb-2">
                   <Shield className="w-5 h-5 text-white" />
                 </div>
                 <h3 className="font-display font-bold text-lg text-white">Quality & Reliability</h3>
@@ -338,7 +301,7 @@ export default function AboutPage() {
             {/* Value 3: Efficiency */}
             <motion.div 
               variants={fadeUpVariant}
-              className="relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[3/4] shadow-xl group border border-accent-terracotta/10"
+              className="relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[3/4] shadow-xl group border border-accent-teal/10"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
@@ -346,9 +309,9 @@ export default function AboutPage() {
                 alt="Quick easy online booking platforms"
                 className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary-charcoal via-primary-charcoal/70 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary-navy via-primary-navy/70 to-transparent"></div>
               <div className="absolute bottom-0 left-0 p-6 space-y-2 text-white">
-                <div className="w-10 h-10 rounded-lg bg-accent-terracotta flex items-center justify-center mb-2">
+                <div className="w-10 h-10 rounded-lg bg-accent-teal flex items-center justify-center mb-2">
                   <Zap className="w-5 h-5 text-white" />
                 </div>
                 <h3 className="font-display font-bold text-lg text-white">Efficiency</h3>
@@ -363,175 +326,28 @@ export default function AboutPage() {
       </section>
 
       {/* 6. Closing CTA Band */}
-      <section className="bg-gradient-to-r from-accent-terracotta to-accent-amber py-16 text-white text-center relative overflow-hidden">
+      <section className="bg-gradient-to-r from-accent-teal to-accent-teal-light py-16 text-white text-center relative overflow-hidden">
         <div className="absolute right-0 bottom-0 w-80 h-80 bg-white/5 rounded-full filter blur-2xl pointer-events-none"></div>
 
         <div className="max-w-3xl mx-auto px-4 relative z-10 space-y-6">
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
-            Ready to Experience Mopora?
+            Ready to Experience Clearora?
           </h2>
           <p className="text-white/80 text-sm sm:text-base max-w-lg mx-auto">
             Book your customized deep or recurring cleaning session today and discover the warm, cozy feel of a professionally refreshed home.
           </p>
           <div className="pt-2">
             <button 
-              onClick={() => setAboutQuoteOpen(true)}
-              className="bg-primary-charcoal text-white hover:bg-neutral-gray font-semibold px-8 py-4 rounded-full transition-colors shadow-lg text-sm cursor-pointer"
+              onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
+              className="premium-button bg-primary-navy text-white hover:bg-neutral-gray font-semibold px-8 py-4 rounded-full transition-colors shadow-premium text-sm cursor-pointer"
             >
-              Get Your Instant Estimate
+              Get a Free Quote
             </button>
           </div>
         </div>
       </section>
 
-      {/* About Quote Modal */}
-      <AnimatePresence>
-        {aboutQuoteOpen && (
-          <div className="fixed inset-0 z-50 overflow-y-auto">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setAboutQuoteOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
-            ></motion.div>
 
-            <div className="flex items-center justify-center min-h-screen p-4">
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                className="relative bg-mopora-cream max-w-lg w-full rounded-2xl shadow-2xl p-6 sm:p-8 border border-accent-terracotta/20 z-10"
-              >
-                <button 
-                  onClick={() => setAboutQuoteOpen(false)}
-                  className="absolute top-4 right-4 p-1.5 text-neutral-gray hover:text-primary-charcoal hover:bg-neutral-gray/10 rounded-full transition-colors focus:outline-none"
-                >
-                  <X className="w-5.5 h-5.5" />
-                </button>
-
-                {aboutQuoteSubmitted ? (
-                  <motion.div 
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-10 flex flex-col items-center justify-center"
-                  >
-                    <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-6">
-                      <CheckCircle2 className="w-10 h-10 text-emerald-600 animate-bounce" />
-                    </div>
-                    <h3 className="font-display font-bold text-2xl text-primary-charcoal mb-2">Quote Request Received!</h3>
-                    <p className="text-neutral-gray text-sm max-w-sm">
-                      Thank you! One of Mopora&apos;s friendly cleaning coordinators will reach out to you within the next 30 minutes with your customized cleaning estimate.
-                    </p>
-                  </motion.div>
-                ) : (
-                  <div>
-                    <div className="flex items-center space-x-2 text-accent-terracotta mb-2">
-                      <Sparkles className="w-5 h-5" />
-                      <span className="text-xs font-bold uppercase tracking-wider">Fast & Free Estimate</span>
-                    </div>
-                    <h3 className="font-display font-bold text-2xl text-primary-charcoal mb-1">
-                      Request Your Mopora Quote
-                    </h3>
-                    <p className="text-neutral-gray text-sm mb-6">
-                      Tell us a little about your place and receive a detailed cleaning estimate instantly.
-                    </p>
-
-                    <form onSubmit={handleAboutQuoteSubmit} className="space-y-4">
-                      <div>
-                        <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
-                          Full Name
-                        </label>
-                        <input 
-                          type="text" 
-                          required
-                          value={quoteForm.name}
-                          onChange={(e) => setQuoteForm({...quoteForm, name: e.target.value})}
-                          placeholder="Leslie Knope"
-                          className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors"
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
-                            Email Address
-                          </label>
-                          <input 
-                            type="email" 
-                            required
-                            value={quoteForm.email}
-                            onChange={(e) => setQuoteForm({...quoteForm, email: e.target.value})}
-                            placeholder="leslie@pawnee.gov"
-                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
-                            Phone Number
-                          </label>
-                          <input 
-                            type="tel" 
-                            required
-                            value={quoteForm.phone}
-                            onChange={(e) => setQuoteForm({...quoteForm, phone: e.target.value})}
-                            placeholder="(555) 019-9234"
-                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
-                            Select Service
-                          </label>
-                          <select 
-                            value={quoteForm.service}
-                            onChange={(e) => setQuoteForm({...quoteForm, service: e.target.value})}
-                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors cursor-pointer"
-                          >
-                            <option>Residential Cleaning</option>
-                            <option>Deep Cleaning</option>
-                            <option>Move-In / Move-Out</option>
-                            <option>Airbnb Cleaning</option>
-                            <option>Commercial Cleaning</option>
-                          </select>
-                        </div>
-                        <div>
-                          <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
-                            Your City
-                          </label>
-                          <select 
-                            value={quoteForm.city}
-                            onChange={(e) => setQuoteForm({...quoteForm, city: e.target.value})}
-                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors cursor-pointer"
-                          >
-                            <option>London</option>
-                            <option>Edinburgh</option>
-                            <option>Bristol</option>
-                            <option>York</option>
-                            <option>Manchester</option>
-                          </select>
-                        </div>
-                      </div>
-
-                      <div className="pt-2">
-                        <button 
-                          type="submit"
-                          className="w-full bg-gradient-to-r from-accent-terracotta to-accent-amber text-white font-semibold py-3 rounded-lg shadow-md hover:shadow-lg transition-all text-sm cursor-pointer"
-                        >
-                          Submit Estimate Request
-                        </button>
-                      </div>
-                    </form>
-                  </div>
-                )}
-              </motion.div>
-            </div>
-          </div>
-        )}
-      </AnimatePresence>
 
     </div>
   );

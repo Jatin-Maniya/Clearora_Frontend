@@ -36,11 +36,11 @@ const REQUIREMENTS = [
 const FAQS = [
   {
     q: "What will I do on a daily basis?",
-    a: "Mopora has been a leader in residential cleaning for years and we are seeking qualified professionals to join our team. Cleaning technicians are to establish rapport with our clients and perform cleaning duties within our residential clients' residence. This will include surface cleaning, vacuuming, mopping, bathroom cleaning etc."
+    a: "Clearora has been a leader in residential cleaning for years and we are seeking qualified professionals to join our team. Cleaning technicians are to establish rapport with our clients and perform cleaning duties within our residential clients' residence. This will include surface cleaning, vacuuming, mopping, bathroom cleaning etc."
   },
   {
     q: "Will I have to drive to the client's house?",
-    a: "Yes, that is correct. Mopora's service area covers major UK cities including London, Edinburgh, Bristol, York, and Manchester. The expectation is that you will be able to accommodate the travel. We provide a convenient working system by letting you work anywhere in our service area though — you can choose to work in areas close to you, so you can travel less and enjoy the convenience that working in your neighbourhood brings."
+    a: "Yes, that is correct. Clearora's service area covers major UK cities including London, Edinburgh, Bristol, York, and Manchester. The expectation is that you will be able to accommodate the travel. We provide a convenient working system by letting you work anywhere in our service area though — you can choose to work in areas close to you, so you can travel less and enjoy the convenience that working in your neighbourhood brings."
   },
   {
     q: "How many hours will I work?",
@@ -59,11 +59,11 @@ function FaqItem({ q, a }) {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-5 text-left bg-white hover:bg-mopora-cream/40 transition-colors cursor-pointer"
+        className="w-full flex items-center justify-between px-6 py-5 text-left bg-white hover:bg-clearora-bg/40 transition-colors cursor-pointer"
       >
-        <span className="font-semibold text-sm sm:text-base text-primary-charcoal pr-4">{q}</span>
+        <span className="font-semibold text-sm sm:text-base text-primary-navy pr-4">{q}</span>
         {open
-          ? <ChevronUp className="w-5 h-5 text-accent-terracotta flex-shrink-0" />
+          ? <ChevronUp className="w-5 h-5 text-accent-teal flex-shrink-0" />
           : <ChevronDown className="w-5 h-5 text-neutral-gray flex-shrink-0" />
         }
       </button>
@@ -74,7 +74,7 @@ function FaqItem({ q, a }) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden bg-mopora-cream/20"
+            className="overflow-hidden bg-clearora-bg/20"
           >
             <p className="px-6 py-5 text-sm text-neutral-gray leading-relaxed border-t border-neutral-gray/10">
               {a}
@@ -96,7 +96,7 @@ function VideoThumbnail() {
       {playing ? (
         <iframe
           src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`}
-          title="Mopora Professional Cleaning"
+          title="Clearora Professional Cleaning"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
           className="w-full h-full"
@@ -110,7 +110,7 @@ function VideoThumbnail() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`}
-            alt="Watch Mopora cleaning video"
+            alt="Watch Clearora cleaning video"
             className="object-cover w-full h-full"
           />
           {/* Dark overlay */}
@@ -118,7 +118,7 @@ function VideoThumbnail() {
           {/* Play button */}
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/90 group-hover:bg-white flex items-center justify-center shadow-xl transition-all group-hover:scale-110">
-              <Play className="w-7 h-7 sm:w-9 sm:h-9 text-accent-terracotta fill-accent-terracotta ml-1" />
+              <Play className="w-7 h-7 sm:w-9 sm:h-9 text-accent-teal fill-accent-teal ml-1" />
             </div>
           </div>
         </div>
@@ -132,10 +132,10 @@ export default function CareersPage() {
     <div className="relative bg-[#FCFAF7]">
 
       {/* ===== HERO — Two Columns: text left, video right ===== */}
-      <section className="relative min-h-[520px] flex items-center py-20 md:py-28 bg-primary-charcoal overflow-hidden">
+      <section className="relative min-h-[520px] flex items-center py-20 md:py-28 bg-primary-navy overflow-hidden">
         {/* Background decorative shapes */}
-        <div className="absolute right-0 top-0 w-96 h-96 bg-accent-terracotta/10 rounded-full filter blur-3xl pointer-events-none" />
-        <div className="absolute left-[-10%] bottom-0 w-80 h-80 bg-accent-amber/5 rounded-full filter blur-3xl pointer-events-none" />
+        <div className="absolute right-0 top-0 w-96 h-96 bg-accent-teal/10 rounded-full filter blur-3xl pointer-events-none" />
+        <div className="absolute left-[-10%] bottom-0 w-80 h-80 bg-accent-teal-light/5 rounded-full filter blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -147,7 +147,7 @@ export default function CareersPage() {
               transition={{ duration: 0.6 }}
               className="space-y-6"
             >
-              <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta bg-accent-terracotta/10 px-3.5 py-1.5 rounded-full border border-accent-terracotta/20 inline-block">
+              <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/10 px-3.5 py-1.5 rounded-full border border-accent-teal/20 inline-block">
                 Careers
               </span>
               <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.08]">
@@ -158,7 +158,7 @@ export default function CareersPage() {
               </p>
               <a
                 href="#careers"
-                className="inline-flex items-center space-x-2 bg-accent-terracotta text-white font-semibold px-7 py-3.5 rounded-full shadow-md hover:bg-accent-amber transition-colors text-sm"
+                className="inline-flex items-center space-x-2 bg-accent-teal text-white font-semibold px-7 py-3.5 rounded-full shadow-md hover:bg-accent-teal-light transition-colors text-sm"
               >
                 <span>Read More</span>
               </a>
@@ -181,7 +181,7 @@ export default function CareersPage() {
       <section id="careers" className="py-20 bg-white border-b border-neutral-gray/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-4 mb-14">
-            <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-charcoal">
+            <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">
               Here&apos;s Why You&apos;ll Love Working For Us!
             </h2>
             <p className="text-neutral-gray text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
@@ -199,12 +199,12 @@ export default function CareersPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: idx * 0.1 }}
-                  className="space-y-5 bg-[#FCFAF7] p-8 rounded-3xl border border-neutral-gray/10 hover:border-accent-terracotta/20 hover:shadow-lg transition-all duration-300 group"
+                  className="space-y-5 bg-[#FCFAF7] p-8 rounded-3xl border border-neutral-gray/10 hover:border-accent-teal/20 hover:shadow-lg transition-all duration-300 group"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-accent-terracotta/10 flex items-center justify-center text-accent-terracotta group-hover:bg-accent-terracotta group-hover:text-white transition-colors">
+                  <div className="w-14 h-14 rounded-2xl bg-accent-teal/10 flex items-center justify-center text-accent-teal group-hover:bg-accent-teal group-hover:text-white transition-colors">
                     <IconComp className="w-7 h-7" />
                   </div>
-                  <h3 className="font-display font-bold text-xl text-primary-charcoal">{benefit.title}</h3>
+                  <h3 className="font-display font-bold text-xl text-primary-navy">{benefit.title}</h3>
                   <p className="text-neutral-gray text-sm leading-relaxed">{benefit.desc}</p>
                 </motion.div>
               );
@@ -214,8 +214,8 @@ export default function CareersPage() {
           {/* Apply Now button */}
           <div className="text-center mt-12">
             <a
-              href="mailto:careers@mopora.co.uk"
-              className="inline-flex items-center space-x-2 bg-accent-terracotta text-white font-semibold px-8 py-4 rounded-full shadow-md hover:bg-primary-charcoal transition-colors text-sm"
+              href="mailto:careers@clearora.co.uk"
+              className="inline-flex items-center space-x-2 bg-accent-teal text-white font-semibold px-8 py-4 rounded-full shadow-md hover:bg-primary-navy transition-colors text-sm"
             >
               <span>Apply Now</span>
             </a>
@@ -227,7 +227,7 @@ export default function CareersPage() {
       <section className="py-20 bg-[#FCFAF7] border-b border-neutral-gray/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center space-y-3">
-            <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-charcoal">
+            <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">
               Applicant Requirements
             </h2>
           </div>
@@ -243,7 +243,7 @@ export default function CareersPage() {
                   transition={{ duration: 0.35, delay: idx * 0.06 }}
                   className="flex items-start space-x-3.5 text-sm text-neutral-gray font-medium"
                 >
-                  <div className="w-5 h-5 rounded-full bg-accent-terracotta/15 flex items-center justify-center text-accent-terracotta flex-shrink-0 mt-0.5">
+                  <div className="w-5 h-5 rounded-full bg-accent-teal/15 flex items-center justify-center text-accent-teal flex-shrink-0 mt-0.5">
                     <Check className="w-3 h-3 stroke-[3]" />
                   </div>
                   <span>{req}</span>
@@ -258,8 +258,8 @@ export default function CareersPage() {
       <section className="py-20 bg-white border-t border-neutral-gray/8">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta">FAQ</span>
-            <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-charcoal">
+            <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">FAQ</span>
+            <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">
               Got A Few Questions?
             </h2>
           </div>
@@ -280,7 +280,7 @@ export default function CareersPage() {
 
           <p className="text-sm text-neutral-gray text-center">
             Have more questions? Or ready to apply?{" "}
-            <a href="mailto:careers@mopora.co.uk" className="text-accent-terracotta font-semibold hover:underline">
+            <a href="mailto:careers@clearora.co.uk" className="text-accent-teal font-semibold hover:underline">
               Contact Us
             </a>.
           </p>
@@ -292,7 +292,7 @@ export default function CareersPage() {
         title="Ready to Apply?"
         description="Submit your application to our hiring department. Let us know your prior background and availability."
         buttonText="Apply Now via Email"
-        buttonLink="mailto:careers@mopora.co.uk?subject=Application%20for%20Cleaning%20Position"
+        buttonLink="mailto:careers@clearora.co.uk?subject=Application%20for%20Cleaning%20Position"
       />
     </div>
   );

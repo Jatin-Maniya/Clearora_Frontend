@@ -11,7 +11,7 @@ export default function BookNowLanding() {
         
         {/* Page Title */}
         <div className="text-center">
-          <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-primary-charcoal">
+          <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-primary-navy">
             Book Now
           </h1>
         </div>
@@ -28,12 +28,12 @@ export default function BookNowLanding() {
           >
             <div className="space-y-6 flex flex-col items-center">
               {/* Rounded Green Square Icon */}
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-accent-terracotta to-accent-amber flex items-center justify-center text-white shadow-lg shadow-accent-terracotta/20">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-accent-teal to-accent-teal-light flex items-center justify-center text-white shadow-lg shadow-accent-teal/20">
                 <Smartphone className="w-8 h-8" />
               </div>
               
               <div className="space-y-3">
-                <h3 className="font-display font-black text-2xl text-primary-charcoal">
+                <h3 className="font-display font-black text-2xl text-primary-navy">
                   Call Us or Request A Price
                 </h3>
                 <p className="text-neutral-gray text-sm leading-relaxed max-w-sm">
@@ -46,16 +46,16 @@ export default function BookNowLanding() {
             <div className="flex flex-col sm:flex-row items-center gap-4 w-full justify-center pt-8">
               <a
                 href="tel:+18005550199"
-                className="inline-flex items-center justify-center space-x-2 bg-white hover:bg-neutral-gray/5 text-primary-charcoal font-bold px-6 py-3.5 rounded-full border border-neutral-gray/25 shadow-sm text-sm transition-all w-full sm:w-auto"
+                className="inline-flex items-center justify-center space-x-2 bg-white hover:bg-neutral-gray/5 text-primary-navy font-bold px-6 py-3.5 rounded-full border border-neutral-gray/25 shadow-sm text-sm transition-all w-full sm:w-auto"
               >
-                <Phone className="w-4 h-4 text-accent-terracotta fill-current" />
+                <Phone className="w-4 h-4 text-accent-teal fill-current" />
                 <span>+1 (800) 555-0199</span>
               </a>
               <button
                 onClick={() => {
-                  window.dispatchEvent(new CustomEvent("mopora_open_quote_modal"));
+                  window.dispatchEvent(new CustomEvent("clearora_open_quote_modal"));
                 }}
-                className="inline-flex items-center justify-center bg-accent-terracotta hover:bg-primary-charcoal text-white font-bold px-7 py-3.5 rounded-full shadow-md transition-all text-sm w-full sm:w-auto cursor-pointer border-0 outline-none"
+                className="inline-flex items-center justify-center bg-accent-teal hover:bg-primary-navy text-white font-bold px-7 py-3.5 rounded-full shadow-md transition-all text-sm w-full sm:w-auto cursor-pointer border-0 outline-none"
               >
                 Get A Price
               </button>
@@ -71,12 +71,12 @@ export default function BookNowLanding() {
           >
             <div className="space-y-6 flex flex-col items-center">
               {/* Rounded Green Square Icon */}
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-accent-terracotta to-accent-amber flex items-center justify-center text-white shadow-lg shadow-accent-terracotta/20">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-accent-teal to-accent-teal-light flex items-center justify-center text-white shadow-lg shadow-accent-teal/20">
                 <Monitor className="w-8 h-8" />
               </div>
               
               <div className="space-y-3">
-                <h3 className="font-display font-black text-2xl text-primary-charcoal">
+                <h3 className="font-display font-black text-2xl text-primary-navy">
                   Book Online
                 </h3>
                 <p className="text-neutral-gray text-sm leading-relaxed max-w-sm">
@@ -89,7 +89,7 @@ export default function BookNowLanding() {
             <div className="w-full flex justify-center pt-8">
               <Link
                 href="/book-now/form"
-                className="inline-flex items-center justify-center bg-accent-terracotta hover:bg-primary-charcoal text-white font-bold px-8 py-4 rounded-full shadow-md transition-all text-sm w-full sm:w-auto cursor-pointer"
+                className="inline-flex items-center justify-center bg-accent-teal hover:bg-primary-navy text-white font-bold px-8 py-4 rounded-full shadow-md transition-all text-sm w-full sm:w-auto cursor-pointer"
               >
                 <span>Book And Pay Online</span>
                 <ArrowRight className="w-4 h-4 ml-2" />

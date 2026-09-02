@@ -23,7 +23,7 @@ const LOCAL_FAQ = [
   },
   {
     q: "Are the cleaning professionals fully background-checked in my area?",
-    a: "Every cleaning professional on the Mopora team undergoes a national criminal background search, reference validation checks, and detailed hands-on training to guarantee safety and premium quality."
+    a: "Every cleaning professional on the Clearora team undergoes a national criminal background search, reference validation checks, and detailed hands-on training to guarantee safety and premium quality."
   }
 ];
 
@@ -107,7 +107,7 @@ export default function CityLocationPage({ params }) {
     <div className="relative bg-[#FCFAF7]">
       
       {/* 1. Hero Section (Centered Full-Width Image Layout matching homepage style) */}
-      <section className="relative min-h-[70vh] flex items-center bg-primary-charcoal py-24 overflow-hidden">
+      <section className="relative min-h-[70vh] flex items-center bg-primary-navy py-24 overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -116,7 +116,7 @@ export default function CityLocationPage({ params }) {
             alt={`Pristine cleaned home interior in ${city.name}`} 
             className="w-full h-full object-cover object-center opacity-45"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary-charcoal via-primary-charcoal/80 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-primary-navy via-primary-navy/80 to-transparent"></div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
@@ -133,7 +133,7 @@ export default function CityLocationPage({ params }) {
             }}
             className="max-w-2xl space-y-6 text-white"
           >
-            <motion.div variants={fadeUpVariant} className="inline-flex items-center space-x-2 bg-gradient-to-r from-accent-terracotta to-accent-amber text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md">
+            <motion.div variants={fadeUpVariant} className="inline-flex items-center space-x-2 bg-gradient-to-r from-accent-teal to-accent-teal-light text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Premium Quality Cleaning</span>
             </motion.div>
@@ -145,7 +145,7 @@ export default function CityLocationPage({ params }) {
               <span className="gradient-text">{city.name}&apos;s</span> Most{' '}
               <span className="relative inline-block pb-1.5 whitespace-nowrap">
                 <span>In Demand</span>
-                <svg className="absolute left-0 -bottom-1 w-full h-[8px] text-accent-amber overflow-visible pointer-events-none" viewBox="0 0 100 10" preserveAspectRatio="none">
+                <svg className="absolute left-0 -bottom-1 w-full h-[8px] text-accent-teal-light overflow-visible pointer-events-none" viewBox="0 0 100 10" preserveAspectRatio="none">
                   <motion.path
                     d="M2,8 C30,4 70,4 98,6"
                     stroke="currentColor"
@@ -167,9 +167,9 @@ export default function CityLocationPage({ params }) {
 
             <motion.p 
               variants={fadeUpVariant} 
-              className="text-mopora-cream/90 text-base sm:text-lg leading-relaxed max-w-xl"
+              className="text-clearora-bg/90 text-base sm:text-lg leading-relaxed max-w-xl"
             >
-              {city.flavorText} Trust Mopora to deliver consistent, certified 5-star home sanitization.
+              {city.flavorText} Trust Clearora to deliver consistent, certified 5-star home sanitization.
             </motion.p>
 
             {/* CTA & Trust Badges */}
@@ -178,13 +178,13 @@ export default function CityLocationPage({ params }) {
                 whileHover={{ scale: 1.03, boxShadow: "0 10px 20px -5px rgba(217, 119, 87, 0.4)" }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setQuoteModalOpen(true)}
-                className="bg-gradient-to-r from-accent-terracotta to-accent-amber text-white font-semibold px-8 py-4 rounded-full transition-all shadow-md shadow-accent-terracotta/20 text-center cursor-pointer"
+                className="bg-gradient-to-r from-accent-teal to-accent-teal-light text-white font-semibold px-8 py-4 rounded-full transition-all shadow-md shadow-accent-teal/20 text-center cursor-pointer"
               >
                 Request a Quote
               </motion.button>
               <Link 
                 href="/about" 
-                className="inline-flex justify-center items-center font-semibold text-white hover:text-accent-amber transition-colors px-6 py-4 border border-white/20 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20"
+                className="inline-flex justify-center items-center font-semibold text-white hover:text-accent-teal-light transition-colors px-6 py-4 border border-white/20 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20"
               >
                 Learn More About Us
               </Link>
@@ -196,8 +196,8 @@ export default function CityLocationPage({ params }) {
       {/* 2. Focused Service Grid */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta">Popular Packages</span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
+          <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Popular Packages</span>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
             Our Services in {city.name}
           </h2>
           <p className="text-neutral-gray text-sm sm:text-base leading-relaxed">
@@ -211,11 +211,11 @@ export default function CityLocationPage({ params }) {
       {/* 3. Local Trust copy section */}
       <section className="py-20 bg-white border-t border-b border-neutral-gray/5">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta bg-accent-terracotta/5 px-3 py-1 rounded-full border border-accent-terracotta/10">
+          <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/5 px-3 py-1 rounded-full border border-accent-teal/10">
             Trusted Regionally
           </span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
-            Why {city.name} Trusts Mopora
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
+            Why {city.name} Trusts Clearora
           </h2>
           <p className="text-neutral-gray text-base sm:text-lg leading-relaxed text-left sm:text-center">
             {city.whyTrust}
@@ -228,30 +228,30 @@ export default function CityLocationPage({ params }) {
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta">Compare Providers</span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
-              Mopora vs. Others in {city.name}
+            <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Compare Providers</span>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
+              Clearora vs. Others in {city.name}
             </h2>
             <p className="text-neutral-gray text-sm sm:text-base">
               See how we stack up against independent options and standard agencies.
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl border border-accent-terracotta/5 shadow-xl overflow-hidden">
+          <div className="bg-white rounded-3xl border border-accent-teal/5 shadow-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-primary-charcoal text-white text-xs sm:text-sm font-semibold uppercase tracking-wider">
+                  <tr className="bg-primary-navy text-white text-xs sm:text-sm font-semibold uppercase tracking-wider">
                     <th className="p-4 sm:p-5">Service Standard</th>
                     <th className="p-4 sm:p-5 text-center">Independent Cleaners</th>
                     <th className="p-4 sm:p-5 text-center">Standard Agencies</th>
-                    <th className="p-4 sm:p-5 text-center bg-primary-charcoal/80">Mopora Team</th>
+                    <th className="p-4 sm:p-5 text-center bg-primary-navy/80">Clearora Team</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-neutral-gray/10 text-xs sm:text-sm">
                   {COMPARISON_FEATURES.map((feature, fIndex) => (
-                    <tr key={fIndex} className="hover:bg-mopora-cream/10 transition-colors">
-                      <td className="p-4 font-medium text-primary-charcoal">{feature.name}</td>
+                    <tr key={fIndex} className="hover:bg-clearora-bg/10 transition-colors">
+                      <td className="p-4 font-medium text-primary-navy">{feature.name}</td>
                       
                       {/* Indy Cleaners */}
                       <td className="p-4 text-center text-neutral-gray">
@@ -275,8 +275,8 @@ export default function CityLocationPage({ params }) {
                         )}
                       </td>
                       
-                      {/* Mopora */}
-                      <td className="p-4 text-center bg-neutral-gray/5 font-semibold text-primary-charcoal">
+                      {/* Clearora */}
+                      <td className="p-4 text-center bg-neutral-gray/5 font-semibold text-primary-navy">
                         <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mx-auto">
                           <Check className="w-4 h-4 stroke-[3]" />
                         </div>
@@ -297,8 +297,8 @@ export default function CityLocationPage({ params }) {
       <section className="py-20 bg-white border-t border-b border-neutral-gray/5">
         <div className="max-w-4xl mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta">Location Help</span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
+            <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Location Help</span>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
               Location FAQ
             </h2>
             <p className="text-neutral-gray text-sm sm:text-base">
@@ -335,11 +335,11 @@ export default function CityLocationPage({ params }) {
                 initial={{ opacity: 0, scale: 0.9, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                className="relative bg-mopora-cream max-w-lg w-full rounded-2xl shadow-2xl p-6 sm:p-8 border border-accent-terracotta/20 z-10"
+                className="relative bg-clearora-bg max-w-lg w-full rounded-2xl shadow-2xl p-6 sm:p-8 border border-accent-teal/20 z-10"
               >
                 <button 
                   onClick={() => setQuoteModalOpen(false)}
-                  className="absolute top-4 right-4 p-1.5 text-neutral-gray hover:text-primary-charcoal hover:bg-neutral-gray/10 rounded-full transition-colors focus:outline-none"
+                  className="absolute top-4 right-4 p-1.5 text-neutral-gray hover:text-primary-navy hover:bg-neutral-gray/10 rounded-full transition-colors focus:outline-none"
                 >
                   <X className="w-5.5 h-5.5" />
                 </button>
@@ -353,19 +353,19 @@ export default function CityLocationPage({ params }) {
                     <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-6">
                       <CheckCircle2 className="w-10 h-10 text-emerald-600" />
                     </div>
-                    <h3 className="font-display font-bold text-2xl text-primary-charcoal mb-2">Quote Request Received!</h3>
+                    <h3 className="font-display font-bold text-2xl text-primary-navy mb-2">Quote Request Received!</h3>
                     <p className="text-neutral-gray text-sm max-w-sm">
-                      Thank you! One of Mopora&apos;s friendly cleaning coordinators will reach out to you within the next 30 minutes with your customized cleaning estimate.
+                      Thank you! One of Clearora&apos;s friendly cleaning coordinators will reach out to you within the next 30 minutes with your customized cleaning estimate.
                     </p>
                   </motion.div>
                 ) : (
                   <div>
-                    <div className="flex items-center space-x-2 text-accent-terracotta mb-2">
+                    <div className="flex items-center space-x-2 text-accent-teal mb-2">
                       <Sparkles className="w-5 h-5" />
                       <span className="text-xs font-bold uppercase tracking-wider">Fast & Free Estimate</span>
                     </div>
-                    <h3 className="font-display font-bold text-2xl text-primary-charcoal mb-1">
-                      Request Your Mopora Quote
+                    <h3 className="font-display font-bold text-2xl text-primary-navy mb-1">
+                      Request Your Clearora Quote
                     </h3>
                     <p className="text-neutral-gray text-sm mb-6">
                       Tell us a little about your place in {city.name} and receive a detailed cleaning estimate instantly.
@@ -382,7 +382,7 @@ export default function CityLocationPage({ params }) {
                           value={quoteForm.name}
                           onChange={(e) => setQuoteForm({...quoteForm, name: e.target.value})}
                           placeholder="Leslie Knope"
-                          className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta transition-colors"
+                          className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors"
                         />
                       </div>
 
@@ -397,7 +397,7 @@ export default function CityLocationPage({ params }) {
                             value={quoteForm.email}
                             onChange={(e) => setQuoteForm({...quoteForm, email: e.target.value})}
                             placeholder="leslie@pawnee.gov"
-                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta transition-colors"
+                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors"
                           />
                         </div>
                         <div>
@@ -410,7 +410,7 @@ export default function CityLocationPage({ params }) {
                             value={quoteForm.phone}
                             onChange={(e) => setQuoteForm({...quoteForm, phone: e.target.value})}
                             placeholder="(555) 019-9234"
-                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta transition-colors"
+                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors"
                           />
                         </div>
                       </div>
@@ -423,7 +423,7 @@ export default function CityLocationPage({ params }) {
                           <select 
                             value={quoteForm.service}
                             onChange={(e) => setQuoteForm({...quoteForm, service: e.target.value})}
-                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta transition-colors cursor-pointer"
+                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer"
                           >
                             <option>Residential Cleaning</option>
                             <option>Deep Cleaning</option>
@@ -439,7 +439,7 @@ export default function CityLocationPage({ params }) {
                           <select 
                             value={quoteForm.city}
                             onChange={(e) => setQuoteForm({...quoteForm, city: e.target.value})}
-                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta transition-colors cursor-pointer"
+                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer"
                           >
                             {CITIES.map((c) => (
                               <option key={c.slug} value={c.name}>{c.name}</option>
@@ -451,7 +451,7 @@ export default function CityLocationPage({ params }) {
                       <div className="pt-2">
                         <button 
                           type="submit"
-                          className="w-full bg-gradient-to-r from-accent-terracotta to-accent-amber text-white font-semibold py-3 rounded-lg shadow-md hover:shadow-lg transition-all text-sm cursor-pointer"
+                          className="w-full bg-gradient-to-r from-accent-teal to-accent-teal-light text-white font-semibold py-3 rounded-lg shadow-md hover:shadow-lg transition-all text-sm cursor-pointer"
                         >
                           Submit Estimate Request
                         </button>

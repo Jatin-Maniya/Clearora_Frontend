@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Sparkles, ArrowLeft, Mail, Lock } from "lucide-react";
 
 // Custom Logo Icon (House + Shine Sweep)
-const MoporaLogoIcon = (props) => (
+const ClearoraLogoIcon = (props) => (
   <svg 
     viewBox="0 0 100 100" 
     fill="none" 
@@ -42,16 +42,16 @@ export default function LoginPage() {
       {/* Header */}
       <header className="bg-white border-b border-neutral-gray/10 py-4 px-6 sm:px-12 flex justify-between items-center shadow-sm">
         <Link href="/" className="flex items-center space-x-2 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-accent-terracotta to-accent-amber flex items-center justify-center shadow-md p-1.5 text-white group-hover:scale-105 transition-transform">
-            <MoporaLogoIcon className="w-full h-full text-white" />
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-accent-teal to-accent-teal-light flex items-center justify-center shadow-md p-1.5 text-white group-hover:scale-105 transition-transform">
+            <ClearoraLogoIcon className="w-full h-full text-white" />
           </div>
-          <span className="font-display font-bold text-xl tracking-tight text-primary-charcoal">
-            Mopora
+          <span className="font-display font-bold text-xl tracking-tight text-primary-navy">
+            Clearora
           </span>
         </Link>
         <Link 
           href="/login" 
-          className="text-sm font-semibold text-accent-terracotta hover:text-accent-amber transition-colors"
+          className="text-sm font-semibold text-accent-teal hover:text-accent-teal-light transition-colors"
         >
           Sign In
         </Link>
@@ -64,7 +64,7 @@ export default function LoginPage() {
             
             {/* Title / Info */}
             <div className="space-y-2">
-              <h2 className="font-display font-bold text-3xl text-primary-charcoal text-left">
+              <h2 className="font-display font-bold text-3xl text-primary-navy text-left">
                 Sign In
               </h2>
               <p className="text-neutral-gray text-xs sm:text-sm leading-relaxed text-left">
@@ -88,7 +88,7 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your Email"
-                    className="w-full bg-white border border-neutral-gray/20 rounded-lg pl-10 pr-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors"
+                    className="w-full bg-white border border-neutral-gray/20 rounded-lg pl-10 pr-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal transition-colors"
                   />
                 </div>
               </div>
@@ -107,7 +107,7 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your Password"
-                    className="w-full bg-white border border-neutral-gray/20 rounded-lg pl-10 pr-4 py-2.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta focus:ring-1 focus:ring-accent-terracotta transition-colors"
+                    className="w-full bg-white border border-neutral-gray/20 rounded-lg pl-10 pr-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal transition-colors"
                   />
                 </div>
               </div>
@@ -115,7 +115,7 @@ export default function LoginPage() {
               <button 
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-accent-terracotta to-accent-amber text-white font-semibold py-3 rounded-lg shadow-md hover:shadow-lg transition-all text-sm cursor-pointer disabled:opacity-50 flex items-center justify-center space-x-2"
+                className="w-full bg-gradient-to-r from-accent-teal to-accent-teal-light text-white font-semibold py-3 rounded-lg shadow-md hover:shadow-lg transition-all text-sm cursor-pointer disabled:opacity-50 flex items-center justify-center space-x-2"
               >
                 {loading ? (
                   <span>Signing In...</span>
@@ -134,7 +134,7 @@ export default function LoginPage() {
               Don&apos;t have an account?{" "}
               <Link 
                 href="/book-now" 
-                className="text-accent-terracotta hover:text-accent-amber font-semibold transition-colors underline"
+                className="text-accent-teal hover:text-accent-teal-light font-semibold transition-colors underline"
               >
                 Sign Up now
               </Link>
@@ -142,7 +142,7 @@ export default function LoginPage() {
             </p>
             <Link 
               href="#forgot-password" 
-              className="block text-xs sm:text-sm text-accent-terracotta hover:text-accent-amber transition-colors font-medium hover:underline"
+              className="block text-xs sm:text-sm text-accent-teal hover:text-accent-teal-light transition-colors font-medium hover:underline"
             >
               Forgot your password?
             </Link>
@@ -153,7 +153,7 @@ export default function LoginPage() {
 
       {/* Footer */}
       <footer className="py-6 border-t border-neutral-gray/10 text-center text-xs text-neutral-gray">
-        &copy; {new Date().getFullYear()} Mopora
+        &copy; {new Date().getFullYear()} Clearora
       </footer>
 
     </div>

@@ -20,17 +20,17 @@ export default function FAQAccordion({ items }) {
         return (
           <div
             key={index}
-            className="bg-white rounded-xl border border-accent-terracotta/5 overflow-hidden shadow-sm hover:shadow transition-shadow duration-300"
+            className="bg-white rounded-xl border border-accent-teal/5 overflow-hidden shadow-sm hover:shadow transition-shadow duration-300"
           >
             <button
               onClick={() => toggleIndex(index)}
               className="w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none cursor-pointer"
             >
-              <span className="font-display font-semibold text-base sm:text-lg text-primary-charcoal pr-4">
+              <span className="font-display font-semibold text-base sm:text-lg text-primary-navy pr-4">
                 {item.q}
               </span>
               <ChevronDown
-                className={`w-5 h-5 text-accent-terracotta flex-shrink-0 transition-transform duration-300 ${
+                className={`w-5 h-5 text-accent-teal flex-shrink-0 transition-transform duration-300 ${
                   isOpen ? "transform rotate-180" : ""
                 }`}
               />

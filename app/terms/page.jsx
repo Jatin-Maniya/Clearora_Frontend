@@ -10,7 +10,7 @@ export default function TermsPage() {
         <div>
           <Link 
             href="/"
-            className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-neutral-gray hover:text-primary-charcoal transition-colors cursor-pointer"
+            className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-neutral-gray hover:text-primary-navy transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Back to Home</span>
@@ -19,15 +19,15 @@ export default function TermsPage() {
 
         {/* Header Block */}
         <div className="space-y-4 border-b border-neutral-gray/10 pb-8">
-          <div className="flex items-center space-x-2.5 text-accent-terracotta">
+          <div className="flex items-center space-x-2.5 text-accent-teal">
             <ShieldCheck className="w-6 h-6" />
-            <span className="text-xs font-bold uppercase tracking-wider">Mopora Guidelines</span>
+            <span className="text-xs font-bold uppercase tracking-wider">Clearora Guidelines</span>
           </div>
-          <h1 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
+          <h1 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
             Terms of Service & Policies
           </h1>
           <p className="text-neutral-gray text-xs sm:text-sm leading-relaxed">
-            Last Updated: July 2026. Please read these terms carefully before scheduling services with Mopora.
+            Last Updated: July 2026. Please read these terms carefully before scheduling services with Clearora.
           </p>
         </div>
 
@@ -35,16 +35,16 @@ export default function TermsPage() {
         <div className="space-y-8 text-neutral-gray text-sm sm:text-base leading-relaxed">
           
           <section className="space-y-3">
-            <h2 className="font-display font-bold text-lg sm:text-xl text-primary-charcoal">
+            <h2 className="font-display font-bold text-lg sm:text-xl text-primary-navy">
               1. Booking & Estimate Policy
             </h2>
             <p>
-              When scheduling a service with Mopora, you agree to provide accurate details regarding the size and condition of your property. Our flat-rate estimates are calculated based on normal living conditions. If a property is found to have extreme dirt buildup, hoarded materials, or hazardous conditions, Mopora reserves the right to adjust the final cleaning quote or cancel the booking.
+              When scheduling a service with Clearora, you agree to provide accurate details regarding the size and condition of your property. Our flat-rate estimates are calculated based on normal living conditions. If a property is found to have extreme dirt buildup, hoarded materials, or hazardous conditions, Clearora reserves the right to adjust the final cleaning quote or cancel the booking.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display font-bold text-lg sm:text-xl text-primary-charcoal">
+            <h2 className="font-display font-bold text-lg sm:text-xl text-primary-navy">
               2. Cancellation & Rescheduling
             </h2>
             <p>
@@ -53,29 +53,29 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display font-bold text-lg sm:text-xl text-primary-charcoal">
+            <h2 className="font-display font-bold text-lg sm:text-xl text-primary-navy">
               3. Payment Terms & Cashless Billing
             </h2>
             <p>
-              Mopora operates a secure, cashless online billing system. A credit card is required to hold your booking reservation. We authorize your credit card for the estimated amount 24 hours prior to the service, but we do not charge the card until after the cleaning has been completed to your satisfaction. All transaction records are kept confidential under secure processing guidelines.
+              Clearora operates a secure, cashless online billing system. A credit card is required to hold your booking reservation. We authorize your credit card for the estimated amount 24 hours prior to the service, but we do not charge the card until after the cleaning has been completed to your satisfaction. All transaction records are kept confidential under secure processing guidelines.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display font-bold text-lg sm:text-xl text-primary-charcoal">
+            <h2 className="font-display font-bold text-lg sm:text-xl text-primary-navy">
               4. Limitation of Liability & Damage Claims
             </h2>
             <p>
-              Our cleaning professionals undergo training and handle your items with the utmost respect. However, accidents can occur. Mopora carries full general liability insurance coverage. If any item is damaged or broken during a visit, claims must be submitted to Mopora support with photos within 24 hours of the cleaning session. Our maximum liability for any single damaged property item is capped at the total cost of the scheduled clean service.
+              Our cleaning professionals undergo training and handle your items with the utmost respect. However, accidents can occur. Clearora carries full general liability insurance coverage. If any item is damaged or broken during a visit, claims must be submitted to Clearora support with photos within 24 hours of the cleaning session. Our maximum liability for any single damaged property item is capped at the total cost of the scheduled clean service.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display font-bold text-lg sm:text-xl text-primary-charcoal">
+            <h2 className="font-display font-bold text-lg sm:text-xl text-primary-navy">
               5. Privacy Policy & Personal Safety
             </h2>
             <p>
-              We value your privacy. Mopora collects only the details necessary to schedule and invoice your cleaning services (Name, Address, Email, Phone). We never share, sell, or rent your personal details to third-party marketing companies. Our staff will never take photos inside your home that expose private personal identifiers, sensitive belongings, or client likenesses.
+              We value your privacy. Clearora collects only the details necessary to schedule and invoice your cleaning services (Name, Address, Email, Phone). We never share, sell, or rent your personal details to third-party marketing companies. Our staff will never take photos inside your home that expose private personal identifiers, sensitive belongings, or client likenesses.
             </p>
           </section>
 
@@ -84,8 +84,8 @@ export default function TermsPage() {
         {/* Footer info */}
         <div className="border-t border-neutral-gray/10 pt-8 text-center text-xs text-neutral-gray/70">
           Got specific questions about our terms? Contact our support staff at{" "}
-          <a href="mailto:support@mopora.ca" className="text-accent-terracotta hover:underline">
-            support@mopora.ca
+          <a href="mailto:support@clearora.ca" className="text-accent-teal hover:underline">
+            support@clearora.ca
           </a>
         </div>
 

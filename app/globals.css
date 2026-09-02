@@ -1,22 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-charcoal: #1C1C1E;
-  --color-accent-terracotta: #D97757;
-  --color-accent-amber: #F2A65A;
-  --color-mopora-cream: #FAF7F2;
-  --color-neutral-gray: #4B4B4F;
-  --color-card-bg: #FCFAF7;
-  --color-background: #FAF7F2;
-  --color-foreground: #1C1C1E;
+  --color-primary-navy: #0f172a;
+  --color-accent-teal: #0d9488;
+  --color-accent-teal-light: #14b8a6;
+  --color-secondary-mint: #ccfbf1;
+  --color-clearora-bg: #ffffff;
+  --color-neutral-gray: #475569;
+  --color-card-bg: #f8fafc;
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+
+  --shadow-premium: 0 10px 40px -10px rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 20px 40px -10px rgba(15, 23, 42, 0.12);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-outfit), ui-serif, Georgia, Cambria, serif;
+  --font-display: var(--font-poppins), ui-serif, Georgia, Cambria, serif;
 }
 
 body {
-  background-color: #FAF7F2;
-  color: #1C1C1E;
+  background-color: #ffffff;
+  color: #0f172a;
   overflow-x: hidden;
 }
 
@@ -30,17 +34,17 @@ html {
 
 /* Custom transitions and glassmorphism */
 .glass-header {
-  background-color: rgba(250, 247, 242, 0.85);
+  background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .gradient-bg {
-  background: linear-gradient(135deg, #D97757 0%, #F2A65A 100%);
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #D97757 0%, #F2A65A 100%);
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -57,4 +61,22 @@ html {
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* Premium interactions */
+.premium-card {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-premium);
+}
+.premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.premium-button {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.premium-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -6px rgba(13, 148, 136, 0.4);
 }

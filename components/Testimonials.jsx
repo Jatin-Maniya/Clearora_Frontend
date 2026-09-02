@@ -14,7 +14,7 @@ const REVIEWS_DATA = [
   {
     name: "Radwa",
     time: "21h ago",
-    text: "I had Mohsen clean my home yesterday to get it move in ready and he was amazing! He was punctual, paid attention to every detail, and left the place smelling fresh. Extremely satisfied with Mopora!",
+    text: "I had Mohsen clean my home yesterday to get it move in ready and he was amazing! He was punctual, paid attention to every detail, and left the place smelling fresh. Extremely satisfied with Clearora!",
     color: "bg-[#d97757]/20 text-[#b55839]"
   },
   {
@@ -38,7 +38,7 @@ const REVIEWS_DATA = [
   {
     name: "Robert G.",
     time: "4 days ago",
-    text: "Mopora did an excellent job cleaning our home. The team was professional, thorough, and very respectful of our space. They made sure all high-traffic areas were fully sanitized. Will definitely use them again.",
+    text: "Clearora did an excellent job cleaning our home. The team was professional, thorough, and very respectful of our space. They made sure all high-traffic areas were fully sanitized. Will definitely use them again.",
     color: "bg-[#d97757]/20 text-[#b55839]"
   },
   {
@@ -50,7 +50,7 @@ const REVIEWS_DATA = [
   {
     name: "John D.",
     time: "6 days ago",
-    text: "Mopora is the best maid service I've used. I signed up for their bi-weekly package and it's been a game-changer. Consistent quality and great customer service.",
+    text: "Clearora is the best maid service I've used. I signed up for their bi-weekly package and it's been a game-changer. Consistent quality and great customer service.",
     color: "bg-[#58e5a7]/20 text-[#2fa874]"
   },
   {
@@ -74,7 +74,7 @@ const REVIEWS_DATA = [
   {
     name: "David L.",
     time: "2 weeks ago",
-    text: "Reliable, thorough, and efficient. I have tried several local cleaning services but Mopora stands out for their professionalism and customer support.",
+    text: "Reliable, thorough, and efficient. I have tried several local cleaning services but Clearora stands out for their professionalism and customer support.",
     color: "bg-[#58e5a7]/20 text-[#2fa874]"
   },
   {
@@ -126,13 +126,13 @@ function ReviewCard({ review, index }) {
             {review.name.charAt(0)}
           </div>
           <div className="flex flex-col text-left">
-            <span className="font-bold text-xs sm:text-sm text-primary-charcoal leading-none">{review.name}</span>
+            <span className="font-bold text-xs sm:text-sm text-primary-navy leading-none">{review.name}</span>
             <span className="text-neutral-gray text-[9px] mt-1">{review.time}</span>
           </div>
         </div>
 
         {/* Rating Stars */}
-        <div className="flex text-accent-amber">
+        <div className="flex text-accent-teal-light">
           {[...Array(5)].map((_, i) => (
             <Star key={i} className="w-3.5 h-3.5 fill-current" />
           ))}
@@ -147,7 +147,7 @@ function ReviewCard({ review, index }) {
           <button 
             type="button"
             onClick={() => setExpanded(!expanded)}
-            className="text-accent-terracotta hover:text-accent-amber font-semibold cursor-pointer select-none whitespace-nowrap bg-transparent border-0 p-0 text-xs outline-none text-left w-fit block"
+            className="text-accent-teal hover:text-accent-teal-light font-semibold cursor-pointer select-none whitespace-nowrap bg-transparent border-0 p-0 text-xs outline-none text-left w-fit block"
           >
             {expanded ? "read less ↑" : "read more ↓"}
           </button>
@@ -170,10 +170,10 @@ export default function Testimonials({ cityName = "UK" }) {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent-terracotta bg-accent-terracotta/5 px-3 py-1 rounded-full border border-accent-terracotta/10">
+          <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/5 px-3 py-1 rounded-full border border-accent-teal/10">
             Client Testimonials
           </span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-charcoal">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
             What Our Customers Are Saying
           </h2>
           <p className="text-neutral-gray text-sm sm:text-base leading-relaxed">
@@ -187,13 +187,13 @@ export default function Testimonials({ cityName = "UK" }) {
           {/* Left Column: Overall Rating Panel */}
           <div className="lg:col-span-4 bg-white border border-neutral-gray/10 rounded-3xl p-8 shadow-sm text-center lg:text-left space-y-6">
             <div>
-              <h4 className="font-display font-bold text-lg text-primary-charcoal">
-                Mopora - Cleaning Services {cityName}
+              <h4 className="font-display font-bold text-lg text-primary-navy">
+                Clearora - Cleaning Services {cityName}
               </h4>
               <div className="flex justify-center lg:justify-start items-center space-x-2 mt-2">
-                <span className="font-display font-black text-5xl text-primary-charcoal">4.8</span>
+                <span className="font-display font-black text-5xl text-primary-navy">4.8</span>
                 <div className="flex flex-col items-start">
-                  <div className="flex text-accent-amber">
+                  <div className="flex text-accent-teal-light">
                     {[...Array(5)].map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-current" />
                     ))}
@@ -211,7 +211,7 @@ export default function Testimonials({ cityName = "UK" }) {
                   // Reset pagination page to start
                   setCurrentPage(0);
                 }}
-                className="flex-1 text-center bg-white hover:bg-neutral-gray/5 border border-neutral-gray/20 text-neutral-gray hover:text-primary-charcoal font-semibold py-2.5 px-4 rounded-full text-xs transition-colors cursor-pointer"
+                className="flex-1 text-center bg-white hover:bg-neutral-gray/5 border border-neutral-gray/20 text-neutral-gray hover:text-primary-navy font-semibold py-2.5 px-4 rounded-full text-xs transition-colors cursor-pointer"
               >
                 See all reviews
               </a>
@@ -219,9 +219,9 @@ export default function Testimonials({ cityName = "UK" }) {
                 href="#write-review"
                 onClick={(e) => {
                   e.preventDefault();
-                  alert("Thank you for choosing Mopora! Reviews can be written directly on our Google Business Profile page.");
+                  alert("Thank you for choosing Clearora! Reviews can be written directly on our Google Business Profile page.");
                 }}
-                className="flex-1 text-center bg-primary-charcoal hover:bg-neutral-gray text-white font-semibold py-2.5 px-4 rounded-full text-xs transition-colors cursor-pointer"
+                className="flex-1 text-center bg-primary-navy hover:bg-neutral-gray text-white font-semibold py-2.5 px-4 rounded-full text-xs transition-colors cursor-pointer"
               >
                 Write a review
               </a>
@@ -253,14 +253,14 @@ export default function Testimonials({ cityName = "UK" }) {
           {currentPage > 0 && (
             <button 
               onClick={() => setCurrentPage(p => p - 1)}
-              className="text-xs font-bold uppercase tracking-wider text-accent-terracotta hover:text-accent-amber transition-colors focus:outline-none cursor-pointer bg-transparent border-0"
+              className="text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors focus:outline-none cursor-pointer bg-transparent border-0"
             >
               &laquo; Previous Reviews
             </button>
           )}
           <button 
             onClick={() => setCurrentPage(p => (p + 1) % TOTAL_PAGES)}
-            className="text-xs font-bold uppercase tracking-wider text-accent-terracotta hover:text-accent-amber transition-colors focus:outline-none cursor-pointer bg-transparent border-0"
+            className="text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors focus:outline-none cursor-pointer bg-transparent border-0"
           >
             Next Reviews &raquo;
           </button>

@@ -6,15 +6,15 @@ import { CheckCircle2, Calendar, PhoneCall, ArrowLeft } from "lucide-react";
 
 export default function ThankYouPage() {
   return (
-    <div className="relative bg-mopora-cream/40 min-h-screen flex items-center justify-center py-16 px-4">
-      <div className="absolute right-0 top-0 w-80 h-80 bg-accent-terracotta/5 rounded-full filter blur-3xl pointer-events-none"></div>
-      <div className="absolute left-0 bottom-0 w-80 h-80 bg-accent-amber/5 rounded-full filter blur-3xl pointer-events-none"></div>
+    <div className="relative bg-clearora-bg/40 min-h-screen flex items-center justify-center py-16 px-4">
+      <div className="absolute right-0 top-0 w-80 h-80 bg-accent-teal/5 rounded-full filter blur-3xl pointer-events-none"></div>
+      <div className="absolute left-0 bottom-0 w-80 h-80 bg-accent-teal-light/5 rounded-full filter blur-3xl pointer-events-none"></div>
 
       <motion.div 
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className="max-w-md w-full bg-white p-8 rounded-3xl border border-accent-terracotta/5 shadow-2xl text-center space-y-6 relative z-10"
+        className="max-w-md w-full bg-white p-8 rounded-3xl border border-accent-teal/5 shadow-2xl text-center space-y-6 relative z-10"
       >
         {/* Animated Checkmark Container */}
         <div className="flex justify-center">
@@ -34,27 +34,27 @@ export default function ThankYouPage() {
         </div>
 
         <div className="space-y-3">
-          <h1 className="font-display font-bold text-2xl sm:text-3xl text-primary-charcoal">
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-primary-navy">
             Booking Received!
           </h1>
           <p className="text-neutral-gray text-sm leading-relaxed">
-            Thank you for booking with Mopora. Your free estimate request has been logged in our system.
+            Thank you for booking with Clearora. Your free estimate request has been logged in our system.
           </p>
         </div>
 
         {/* Quick expectations info */}
         <div className="bg-[#FCFAF7] border border-neutral-gray/10 rounded-2xl p-5 text-left text-xs sm:text-sm text-neutral-gray space-y-3">
           <div className="flex items-start space-x-3">
-            <PhoneCall className="w-4.5 h-4.5 text-accent-terracotta flex-shrink-0 mt-0.5" />
+            <PhoneCall className="w-4.5 h-4.5 text-accent-teal flex-shrink-0 mt-0.5" />
             <div>
-              <strong className="text-primary-charcoal block">What happens next?</strong>
+              <strong className="text-primary-navy block">What happens next?</strong>
               A cleaning coordinator will phone or text you within the next 30 minutes to confirm your scheduling window.
             </div>
           </div>
           <div className="flex items-start space-x-3">
-            <Calendar className="w-4.5 h-4.5 text-accent-terracotta flex-shrink-0 mt-0.5" />
+            <Calendar className="w-4.5 h-4.5 text-accent-teal flex-shrink-0 mt-0.5" />
             <div>
-              <strong className="text-primary-charcoal block">Flexible adjustments</strong>
+              <strong className="text-primary-navy block">Flexible adjustments</strong>
               Need to reschedule? Call us anytime up to 24 hours before your slot to shift dates completely free.
             </div>
           </div>
@@ -63,7 +63,7 @@ export default function ThankYouPage() {
         <div className="pt-2">
           <Link 
             href="/"
-            className="inline-flex items-center space-x-2 bg-primary-charcoal text-white hover:bg-neutral-gray font-semibold px-8 py-3.5 rounded-full text-sm transition-all shadow-md cursor-pointer w-full justify-center"
+            className="inline-flex items-center space-x-2 bg-primary-navy text-white hover:bg-neutral-gray font-semibold px-8 py-3.5 rounded-full text-sm transition-all shadow-md cursor-pointer w-full justify-center"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Home</span>

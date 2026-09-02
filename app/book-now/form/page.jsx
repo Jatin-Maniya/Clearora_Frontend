@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -21,6 +21,19 @@ export default function BookNowFormPage() {
 
   // Submitted state
   const [submitted, setSubmitted] = useState(false);
+  const [services, setServices] = useState([]);
+
+  useEffect(() => {
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
+    fetch(`${apiBase}/services`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          setServices(data.data);
+        }
+      })
+      .catch(err => console.error("Error fetching services:", err));
+  }, []);
 
   // Accordion toggle states
   const [openAccordions, setOpenAccordions] = useState([]);
@@ -35,15 +48,15 @@ export default function BookNowFormPage() {
 
   const reviewsData = [
     { name: "Sarah L.", text: "My cleaner, Jean, was absolutely outstanding! He was at my house for more than 11 hours to clean up after a renovation project and he went above and beyond to make sure the place was immaculate. Highly recommend this service to anyone looking for a deep clean!", time: "17h ago" },
-    { name: "James P.", text: "I had Mohsen clean my home yesterday to get it move in ready and he was amazing! He was punctual, paid attention to every detail, and left the place smelling fresh. Extremely satisfied with Mopora!", time: "21h ago" },
+    { name: "James P.", text: "I had Mohsen clean my home yesterday to get it move in ready and he was amazing! He was punctual, paid attention to every detail, and left the place smelling fresh. Extremely satisfied with Clearora!", time: "21h ago" },
     { name: "Charlotte W.", text: "Carlo was super friendly, did a thorough job cleaning our unit and was super fast! Would absolutely hire him again for our regular cleaning schedules. Outstanding work!", time: "a day ago" },
-    { name: "Oliver H.", text: "Mopora did an excellent job cleaning our home. The team was professional, thorough, and very respectful of our space. They made sure all high-traffic areas were fully sanitized. Will definitely use them again.", time: "2 days ago" },
+    { name: "Oliver H.", text: "Clearora did an excellent job cleaning our home. The team was professional, thorough, and very respectful of our space. They made sure all high-traffic areas were fully sanitized. Will definitely use them again.", time: "2 days ago" },
     { name: "Emily B.", text: "The booking process was so simple and they accommodated my last-minute request. The cleaner arrived right on time and did an incredible job. Very impressive work.", time: "3 days ago" },
-    { name: "William T.", text: "Mopora is the best maid service I've used. I signed up for their bi-weekly package and it's been a game-changer. Consistent quality and great customer service.", time: "4 days ago" },
+    { name: "William T.", text: "Clearora is the best maid service I've used. I signed up for their bi-weekly package and it's been a game-changer. Consistent quality and great customer service.", time: "4 days ago" },
     { name: "Harry J.", text: "Highly professional team. They cleaned inside my oven, fridge, and cabinets as part of the move-out package. Got my full security deposit back! Thank you!", time: "5 days ago" },
     { name: "Sophie M.", text: "Great attention to detail. Our carpets look brand new after their steam extraction. Prompt, friendly, and very reasonably priced.", time: "6 days ago" },
     { name: "George D.", text: "Friendly staff and excellent service. My home looks and smells amazing. I appreciate the eco-friendly products they used, safe for my toddler and dogs.", time: "a week ago" },
-    { name: "Amelia C.", text: "Reliable, thorough, and efficient. I have tried several local cleaning services but Mopora stands out for their professionalism and customer support.", time: "1 week ago" },
+    { name: "Amelia C.", text: "Reliable, thorough, and efficient. I have tried several local cleaning services but Clearora stands out for their professionalism and customer support.", time: "1 week ago" },
     { name: "Jack K.", text: "Excellent office cleaning. They are flexible with after-hours schedules and maintain a high standard of hygiene. Very reliable service.", time: "1 week ago" },
     { name: "Isabella G.", text: "Same-day turnover for my Airbnb was flawless. The clean coordinator was super helpful, restocked the toiletries, and did excellent staging. Highly recommend.", time: "2 weeks ago" },
     { name: "Muhammad A.", text: "Tidy, polite, and very fast. Cleaned all baseboards, light switches, and cupboards. Excellent service from start to finish.", time: "2 weeks ago" },
@@ -61,16 +74,63 @@ export default function BookNowFormPage() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email || !phone || city === "Cities") {
       alert("Please fill in your Email, Phone and select a City.");
       return;
     }
-    setSubmitted(true);
-    setTimeout(() => {
-      router.push("/book-now/thank-you");
-    }, 2000);
+    
+    try {
+      // Find a default service or match based on logic. We'll use "Regular Cleaning" by default.
+      const defaultService = services.find(s => s.name === "Regular Cleaning") || services[0];
+      
+      if (!defaultService) {
+        alert("Error: Services not loaded yet.");
+        return;
+      }
+
+      const payload = {
+        customer: {
+          full_name: "Online Booker",
+          email,
+          phone
+        },
+        address: {
+          postal_code: city,
+          property_type: "Residential",
+          address_details: city
+        },
+        service_id: defaultService.id,
+        bedrooms: parseInt(bedrooms.replace('+', '')) || 0,
+        bathrooms: parseInt(bathrooms.replace('+', '')) || 0,
+        booking_date: new Date().toISOString().split('T')[0],
+        booking_time: "Morning",
+        cleaning_frequency: frequency,
+        additional_requirements: `Half Bathrooms: ${halfBathrooms}`
+      };
+
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
+      const response = await fetch(`${apiBase}/bookings`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      
+      if (response.ok) {
+        setSubmitted(true);
+        setTimeout(() => {
+          router.push("/book-now/thank-you");
+        }, 2000);
+      } else {
+        const errorData = await response.json();
+        console.error(errorData);
+        alert("There was an error processing your booking. Please try again.");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("There was an error processing your booking. Please try again.");
+    }
   };
 
   return (
@@ -93,13 +153,13 @@ export default function BookNowFormPage() {
               <div key={s.num} className="flex items-center space-x-1.5 sm:space-x-2">
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${
                   s.num === 1 
-                    ? "bg-accent-terracotta text-white" 
+                    ? "bg-accent-teal text-white" 
                     : "bg-white border border-neutral-gray/20 text-neutral-gray"
                 }`}>
                   {s.num}
                 </div>
                 <span className={`text-[10px] font-bold tracking-wider ${
-                  s.num === 1 ? "text-accent-terracotta" : "text-neutral-gray"
+                  s.num === 1 ? "text-accent-teal" : "text-neutral-gray"
                 }`}>
                   {s.label}
                 </span>
@@ -115,7 +175,7 @@ export default function BookNowFormPage() {
                 <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-6">
                   <CheckCircle2 className="w-10 h-10 text-emerald-600 animate-bounce" />
                 </div>
-                <h3 className="font-display font-bold text-2xl text-primary-charcoal mb-2">Quote Request Received!</h3>
+                <h3 className="font-display font-bold text-2xl text-primary-navy mb-2">Quote Request Received!</h3>
                 <p className="text-neutral-gray text-sm max-w-sm">
                   Thank you! Redirecting you to our confirmation page...
                 </p>
@@ -123,7 +183,7 @@ export default function BookNowFormPage() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 text-left">
                 <div>
-                  <h3 className="font-display font-black text-2xl text-primary-charcoal mb-4">
+                  <h3 className="font-display font-black text-2xl text-primary-navy mb-4">
                     Step 1: How many bedroom and bathrooms do you have?
                   </h3>
                   
@@ -134,11 +194,11 @@ export default function BookNowFormPage() {
                         <select 
                           value={bedrooms}
                           onChange={(e) => setBedrooms(e.target.value)}
-                          className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                          className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
                         >
                           {["1", "2", "3", "4", "5+"].map(n => <option key={n} value={n}>{n}</option>)}
                         </select>
-                        <ChevronDown className="w-4 h-4 text-primary-charcoal absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
                     </div>
 
@@ -148,11 +208,11 @@ export default function BookNowFormPage() {
                         <select 
                           value={bathrooms}
                           onChange={(e) => setBathrooms(e.target.value)}
-                          className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                          className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
                         >
                           {["1", "2", "3", "4+"].map(n => <option key={n} value={n}>{n}</option>)}
                         </select>
-                        <ChevronDown className="w-4 h-4 text-primary-charcoal absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
                     </div>
 
@@ -162,18 +222,18 @@ export default function BookNowFormPage() {
                         <select 
                           value={halfBathrooms}
                           onChange={(e) => setHalfBathrooms(e.target.value)}
-                          className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                          className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
                         >
                           <option>Select the number of half bathrooms</option>
                           {["0", "1", "2", "3+"].map(n => <option key={n} value={n}>{n}</option>)}
                         </select>
-                        <ChevronDown className="w-4 h-4 text-primary-charcoal absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
                     </div>
 
                     <div>
                       <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">FREQUENCY:</label>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 border border-accent-terracotta/20 rounded-xl overflow-hidden shadow-sm">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 border border-accent-teal/20 rounded-xl overflow-hidden shadow-sm">
                         {[
                           { id: "One time", label: "One time" },
                           { id: "Monthly", label: "Monthly - 5% off" },
@@ -186,10 +246,10 @@ export default function BookNowFormPage() {
                               key={f.id}
                               type="button"
                               onClick={() => setFrequency(f.id)}
-                              className={`px-3 py-4 text-xs font-semibold cursor-pointer border-r border-accent-terracotta/15 last:border-0 transition-colors ${
+                              className={`px-3 py-4 text-xs font-semibold cursor-pointer border-r border-accent-teal/15 last:border-0 transition-colors ${
                                 isSelected 
-                                  ? "bg-gradient-to-r from-accent-terracotta to-accent-amber text-white" 
-                                  : "bg-white text-primary-charcoal hover:bg-neutral-gray/5"
+                                  ? "bg-gradient-to-r from-accent-teal to-accent-teal-light text-white" 
+                                  : "bg-white text-primary-navy hover:bg-neutral-gray/5"
                               }`}
                             >
                               {f.label}
@@ -204,7 +264,7 @@ export default function BookNowFormPage() {
                 {/* Who You Are Section */}
                 <div className="border-t border-neutral-gray/10 pt-6 space-y-4">
                   <div>
-                    <h3 className="font-display font-black text-2xl text-primary-charcoal">
+                    <h3 className="font-display font-black text-2xl text-primary-navy">
                       Who You Are
                     </h3>
                     <p className="text-neutral-gray text-xs sm:text-sm">
@@ -219,7 +279,7 @@ export default function BookNowFormPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Email*"
-                      className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta shadow-sm font-semibold placeholder-neutral-gray/50"
+                      className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
                     />
                     <input 
                       type="tel"
@@ -227,7 +287,7 @@ export default function BookNowFormPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="Phone*"
-                      className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta shadow-sm font-semibold placeholder-neutral-gray/50"
+                      className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
                     />
                   </div>
 
@@ -235,14 +295,14 @@ export default function BookNowFormPage() {
                     <select 
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-charcoal focus:outline-none focus:border-accent-terracotta cursor-pointer appearance-none shadow-sm font-semibold"
+                      className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal cursor-pointer appearance-none shadow-sm font-semibold"
                     >
                       <option value="Cities" disabled>Please select a city</option>
                       {["London", "Edinburgh", "Bristol", "York", "Manchester"].map(c => (
                         <option key={c} value={c}>{c}</option>
                       ))}
                     </select>
-                    <ChevronDown className="w-4 h-4 text-primary-charcoal absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
 
@@ -250,7 +310,7 @@ export default function BookNowFormPage() {
                 <div className="flex justify-start pt-4">
                   <button
                     type="submit"
-                    className="bg-gradient-to-r from-accent-terracotta to-accent-amber hover:from-primary-charcoal hover:to-primary-charcoal text-white font-bold px-8 py-4 rounded-full text-sm shadow-md shadow-accent-terracotta/20 hover:shadow-none transition-all cursor-pointer border-0 outline-none flex items-center space-x-2"
+                    className="bg-gradient-to-r from-accent-teal to-accent-teal-light hover:from-primary-navy hover:to-primary-navy text-white font-bold px-8 py-4 rounded-full text-sm shadow-md shadow-accent-teal/20 hover:shadow-none transition-all cursor-pointer border-0 outline-none flex items-center space-x-2"
                   >
                     <span>Get Your Quote Now</span>
                     <span>&rarr;</span>
@@ -266,16 +326,16 @@ export default function BookNowFormPage() {
           
           {/* Reviews Banner */}
           <div className="flex items-center space-x-3.5 pb-4 border-b border-neutral-gray/10 text-left">
-            <div className="w-11 h-11 rounded-full bg-primary-charcoal flex items-center justify-center text-white font-bold text-lg select-none">
+            <div className="w-11 h-11 rounded-full bg-primary-navy flex items-center justify-center text-white font-bold text-lg select-none">
               M
             </div>
             <div>
-              <h4 className="font-display font-black text-sm text-primary-charcoal">
-                Mopora - Cleaning Services {city === "Cities" ? "UK" : city}
+              <h4 className="font-display font-black text-sm text-primary-navy">
+                Clearora - Cleaning Services {city === "Cities" ? "UK" : city}
               </h4>
               <div className="flex items-center space-x-1.5 mt-0.5">
-                <span className="font-bold text-xs text-primary-charcoal">4.8</span>
-                <div className="flex text-accent-amber">
+                <span className="font-bold text-xs text-primary-navy">4.8</span>
+                <div className="flex text-accent-teal-light">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-3 h-3 fill-current" />
                   ))}
@@ -298,10 +358,10 @@ export default function BookNowFormPage() {
               return (
                 <div key={globalIdx} className="bg-white border border-neutral-gray/10 rounded-xl p-3.5 space-y-2 relative shadow-sm">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-primary-charcoal">{rev.name}</span>
+                    <span className="font-bold text-xs text-primary-navy">{rev.name}</span>
                     <span className="text-neutral-gray text-[9px]">{rev.time}</span>
                   </div>
-                  <div className="flex text-accent-amber">
+                  <div className="flex text-accent-teal-light">
                     {[...Array(5)].map((_, i) => (
                       <Star key={i} className="w-2.5 h-2.5 fill-current" />
                     ))}
@@ -314,7 +374,7 @@ export default function BookNowFormPage() {
                     <button
                       type="button"
                       onClick={() => toggleExpandReview(globalIdx)}
-                      className="text-accent-terracotta cursor-pointer font-semibold focus:outline-none border-0 bg-transparent p-0 text-[11px] block"
+                      className="text-accent-teal cursor-pointer font-semibold focus:outline-none border-0 bg-transparent p-0 text-[11px] block"
                     >
                       {isExpanded ? "read less ↑" : "read more ↓"}
                     </button>
@@ -328,7 +388,7 @@ export default function BookNowFormPage() {
               <button
                 type="button"
                 onClick={() => setReviewPage(prev => (prev + 1) % 5)}
-                className="text-xs text-accent-terracotta hover:text-accent-amber font-bold flex items-center space-x-1 cursor-pointer border-0 bg-transparent pt-1 focus:outline-none"
+                className="text-xs text-accent-teal hover:text-accent-teal-light font-bold flex items-center space-x-1 cursor-pointer border-0 bg-transparent pt-1 focus:outline-none"
               >
                 <span>Next Reviews</span>
                 <span>&rarr;</span>
@@ -371,13 +431,13 @@ export default function BookNowFormPage() {
                   <button
                     type="button"
                     onClick={() => toggleAccordion(acc.key)}
-                    className="w-full flex items-center justify-between text-xs font-bold text-primary-charcoal hover:text-accent-terracotta transition-colors focus:outline-none cursor-pointer text-left border-0 bg-transparent"
+                    className="w-full flex items-center justify-between text-xs font-bold text-primary-navy hover:text-accent-teal transition-colors focus:outline-none cursor-pointer text-left border-0 bg-transparent"
                   >
                     <span>{acc.title}</span>
                     {isOpen ? (
-                      <Minus className="w-4 h-4 text-accent-terracotta flex-shrink-0" />
+                      <Minus className="w-4 h-4 text-accent-teal flex-shrink-0" />
                     ) : (
-                      <Plus className="w-4 h-4 text-accent-terracotta flex-shrink-0" />
+                      <Plus className="w-4 h-4 text-accent-teal flex-shrink-0" />
                     )}
                   </button>
                   <motion.div

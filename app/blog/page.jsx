@@ -107,15 +107,15 @@ export default function BlogListingPage() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="font-display font-black text-4xl sm:text-5xl text-primary-charcoal leading-tight mb-4"
+          className="font-display font-black text-4xl sm:text-5xl text-primary-navy leading-tight mb-4"
         >
-          Mopora Cleaning Blog
+          Clearora Cleaning Blog
         </motion.h1>
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="font-display font-bold text-2xl sm:text-3xl text-primary-charcoal mb-4"
+          className="font-display font-bold text-2xl sm:text-3xl text-primary-navy mb-4"
         >
           House Cleaning Tips &amp; Guides
         </motion.h2>
@@ -158,7 +158,7 @@ export default function BlogListingPage() {
                 <h2 className="font-display font-bold text-lg sm:text-xl leading-snug">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="text-primary-charcoal hover:text-accent-terracotta transition-colors duration-200"
+                    className="text-primary-navy hover:text-accent-teal transition-colors duration-200"
                   >
                     {post.title}
                   </Link>
@@ -172,7 +172,7 @@ export default function BlogListingPage() {
                 {/* Read More link */}
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="inline-block text-sm text-accent-terracotta hover:text-primary-charcoal transition-colors duration-200 font-medium"
+                  className="inline-block text-sm text-accent-teal hover:text-primary-navy transition-colors duration-200 font-medium"
                   tabIndex={-1}
                 >
                   Read More »
@@ -195,8 +195,8 @@ export default function BlogListingPage() {
                 aria-current={currentPage === page ? "page" : undefined}
                 className={`w-9 h-9 flex items-center justify-center text-sm font-semibold rounded transition-colors duration-150 cursor-pointer border ${
                   currentPage === page
-                    ? "bg-accent-terracotta text-white border-accent-terracotta"
-                    : "bg-white text-primary-charcoal border-neutral-gray/30 hover:border-accent-terracotta hover:text-accent-terracotta"
+                    ? "bg-accent-teal text-white border-accent-teal"
+                    : "bg-white text-primary-navy border-neutral-gray/30 hover:border-accent-teal hover:text-accent-teal"
                 }`}
               >
                 {page}

@@ -60,7 +60,7 @@ const BLOG_POSTS_DATA = {
       ],
       cta: {
         heading: "Ready to Let the Professionals Handle It?",
-        text: "Let the professional cleaners take care of it! Mopora takes the work out of keeping your home clean. With professional tools, proven cleaning methods, and attention to detail, our cleaners make it easier to enjoy home by keeping it consistently clean.",
+        text: "Let the professional cleaners take care of it! Clearora takes the work out of keeping your home clean. With professional tools, proven cleaning methods, and attention to detail, our cleaners make it easier to enjoy home by keeping it consistently clean.",
         linkText: "Book a Cleaning Service",
         linkHref: "/book-now",
       },
@@ -113,7 +113,7 @@ const BLOG_POSTS_DATA = {
       ],
       cta: {
         heading: "Book Your Summer Deep Clean Today",
-        text: "Mopora's professional deep cleaning teams are trained to target the hidden areas that impact your home's air quality. Book your deep clean appointment and start breathing easier.",
+        text: "Clearora's professional deep cleaning teams are trained to target the hidden areas that impact your home's air quality. Book your deep clean appointment and start breathing easier.",
         linkText: "Get a Free Deep Clean Estimate",
         linkHref: "/services/deep-cleaning",
       },
@@ -172,7 +172,7 @@ const BLOG_POSTS_DATA = {
       ],
       cta: {
         heading: "Want Professional Results Without the Work?",
-        text: "Mopora's professional cleaning team brings the best tools and proven techniques to every clean. Book your first appointment and see the difference.",
+        text: "Clearora's professional cleaning team brings the best tools and proven techniques to every clean. Book your first appointment and see the difference.",
         linkText: "Request a Free Quote",
         linkHref: "/book-now",
       },
@@ -191,20 +191,20 @@ function generateFallbackPost(slug) {
     "top-10-germiest-places-in-your-home": "Top 10 Germiest Places in Your Home",
   };
   return {
-    title: titleMap[slug] || "Mopora Cleaning Blog",
+    title: titleMap[slug] || "Clearora Cleaning Blog",
     date: "2026",
     category: "Cleaning Tips",
-    tags: ["House Cleaning", "Cleaning Tips", "Mopora"],
+    tags: ["House Cleaning", "Cleaning Tips", "Clearora"],
     heroImage: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&h=600&q=80",
     intro: [
       "Our professional cleaning experts share practical advice, guides, and checklists to help you maintain a clean, healthy home.",
-      "This article is part of the Mopora Cleaning Blog — your trusted resource for home cleaning tips and professional cleaning insights.",
+      "This article is part of the Clearora Cleaning Blog — your trusted resource for home cleaning tips and professional cleaning insights.",
     ],
     sections: [],
     closing: {
       heading: "Need a Professional Clean?",
       paragraphs: [
-        "Whether you're looking for a one-time deep clean or regular maintenance, Mopora's professional team has you covered.",
+        "Whether you're looking for a one-time deep clean or regular maintenance, Clearora's professional team has you covered.",
       ],
       cta: {
         heading: "Ready to Book?",
@@ -241,21 +241,21 @@ export default function BlogPostPage({ params }) {
 
         {/* ─── Breadcrumb ─── */}
         <nav className="text-xs text-neutral-gray mb-6 flex items-center gap-1.5">
-          <Link href="/" className="hover:text-accent-terracotta transition-colors">Home</Link>
+          <Link href="/" className="hover:text-accent-teal transition-colors">Home</Link>
           <span>/</span>
-          <Link href="/blog" className="hover:text-accent-terracotta transition-colors">Blog</Link>
+          <Link href="/blog" className="hover:text-accent-teal transition-colors">Blog</Link>
           <span>/</span>
-          <span className="text-primary-charcoal line-clamp-1">{post.title}</span>
+          <span className="text-primary-navy line-clamp-1">{post.title}</span>
         </nav>
 
         {/* ─── Post Title ─── */}
-        <h1 className="font-display font-black text-3xl sm:text-4xl text-primary-charcoal leading-tight mb-5">
+        <h1 className="font-display font-black text-3xl sm:text-4xl text-primary-navy leading-tight mb-5">
           {post.title}
         </h1>
 
         {/* ─── Meta: category + date ─── */}
         <div className="flex items-center gap-4 text-sm text-neutral-gray mb-8 pb-6 border-b border-neutral-gray/15">
-          <span className="bg-accent-terracotta/10 text-accent-terracotta text-xs font-semibold px-3 py-1 rounded-full">
+          <span className="bg-accent-teal/10 text-accent-teal text-xs font-semibold px-3 py-1 rounded-full">
             {post.category}
           </span>
           <span>{post.date}</span>
@@ -275,7 +275,7 @@ export default function BlogPostPage({ params }) {
         {/* ─── Intro Paragraphs ─── */}
         <div className="mb-8 space-y-4">
           {post.intro.map((para, i) => (
-            <p key={i} className="text-primary-charcoal text-base leading-relaxed">
+            <p key={i} className="text-primary-navy text-base leading-relaxed">
               {para}
             </p>
           ))}
@@ -284,12 +284,12 @@ export default function BlogPostPage({ params }) {
         {/* ─── Body Sections ─── */}
         {post.sections.map((section, idx) => (
           <div key={idx} className="mb-8">
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-primary-charcoal mb-4 leading-snug">
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-primary-navy mb-4 leading-snug">
               {section.heading}
             </h2>
             <div className="space-y-4 mb-5">
               {section.paragraphs.map((para, pIdx) => (
-                <p key={pIdx} className="text-primary-charcoal text-base leading-relaxed">
+                <p key={pIdx} className="text-primary-navy text-base leading-relaxed">
                   {para}
                 </p>
               ))}
@@ -312,12 +312,12 @@ export default function BlogPostPage({ params }) {
         {post.closing && (
           <>
             <div className="mb-8">
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-primary-charcoal mb-4">
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-primary-navy mb-4">
                 {post.closing.heading}
               </h3>
               <div className="space-y-4">
                 {post.closing.paragraphs.map((para, i) => (
-                  <p key={i} className="text-primary-charcoal text-base leading-relaxed">
+                  <p key={i} className="text-primary-navy text-base leading-relaxed">
                     {para}
                   </p>
                 ))}
@@ -327,15 +327,15 @@ export default function BlogPostPage({ params }) {
             {/* CTA Block */}
             {post.closing.cta && (
               <div className="mb-8">
-                <h3 className="font-display font-bold text-xl sm:text-2xl text-primary-charcoal mb-4">
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-primary-navy mb-4">
                   {post.closing.cta.heading}
                 </h3>
-                <p className="text-primary-charcoal text-base leading-relaxed mb-4">
+                <p className="text-primary-navy text-base leading-relaxed mb-4">
                   {post.closing.cta.text}
                 </p>
                 <Link
                   href={post.closing.cta.linkHref}
-                  className="text-accent-terracotta hover:underline font-medium"
+                  className="text-accent-teal hover:underline font-medium"
                 >
                   {post.closing.cta.linkText}
                 </Link>
@@ -351,7 +351,7 @@ export default function BlogPostPage({ params }) {
               Tagged{" "}
               {post.tags.map((tag, i) => (
                 <span key={i}>
-                  <Link href="/blog" className="text-accent-terracotta hover:underline">
+                  <Link href="/blog" className="text-accent-teal hover:underline">
                     {tag}
                   </Link>
                   {i < post.tags.length - 1 && (
@@ -367,7 +367,7 @@ export default function BlogPostPage({ params }) {
         <div className="pt-8 mt-8 border-t border-neutral-gray/10">
           <Link
             href="/blog"
-            className="text-sm text-neutral-gray hover:text-accent-terracotta transition-colors"
+            className="text-sm text-neutral-gray hover:text-accent-teal transition-colors"
           >
             ← Back to Blog
           </Link>
