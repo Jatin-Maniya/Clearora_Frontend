@@ -10,6 +10,15 @@ import {
 } from "lucide-react";
 import Testimonials from "@/components/Testimonials";
 
+import bathroomBefore from "@/assets/before/bathroom_before.png";
+import bathroomAfter from "@/assets/after/bathroom_after.png";
+import kitchenBefore from "@/assets/before/kitchen_before.png";
+import kitchenAfter from "@/assets/after/kitchen_after.png";
+import livingBefore from "@/assets/before/living_before.png";
+import livingAfter from "@/assets/after/living_after.png";
+import officeBefore from "@/assets/before/office_before.png";
+import officeAfter from "@/assets/after/office_after.png";
+
 // Mock FAQ list
 const FAQ_ITEMS = [
   {
@@ -209,10 +218,10 @@ export default function HomePage() {
                 Get a Free Quote
               </motion.button>
               <Link 
-                href="/about" 
+                href="/#services" 
                 className="inline-flex justify-center items-center font-semibold text-white hover:text-accent-teal-light transition-colors px-6 py-4 border border-white/20 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20"
               >
-                Learn More About Us
+                Explore Services
               </Link>
             </motion.div>
           </motion.div>
@@ -245,6 +254,30 @@ export default function HomePage() {
               <div className="text-sm text-white/80">Vetted Professionals</div>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Trust Bar */}
+      <section className="bg-primary-navy py-4 sm:py-6 border-b border-white/10 relative z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap justify-center sm:justify-between items-center gap-4 sm:gap-8 text-white/90">
+            <div className="flex items-center space-x-2">
+              <CheckCircle2 className="w-5 h-5 text-accent-teal-light" />
+              <span className="font-semibold text-sm">Reliable Service</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <Clock className="w-5 h-5 text-accent-teal-light" />
+              <span className="font-semibold text-sm">Flexible Scheduling</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <Shield className="w-5 h-5 text-accent-teal-light" />
+              <span className="font-semibold text-sm">Professional Team</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <Smile className="w-5 h-5 text-accent-teal-light" />
+              <span className="font-semibold text-sm">Customer-Focused Service</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -462,17 +495,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Our Home Cleaning Services Grid */}
+      {/* 3. Our Cleaning Services Grid */}
       <section id="services" className="bg-[#FCFAF7] py-20 border-t border-b border-accent-teal/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Custom Care Packages</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Complete Cleaning Solutions</span>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
-              Our Home Cleaning Services
+              Our Cleaning Services
             </h2>
             <p className="text-neutral-gray text-sm sm:text-base">
-              Hand-tailored sanitation treatments designed to match the specific rhythm of your household.
+              Hand-tailored sanitation treatments designed to match the specific rhythm of your household or business.
             </p>
           </div>
 
@@ -481,17 +514,17 @@ export default function HomePage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
             
-            {/* Card 1: Residential */}
+            {/* Card 1: Regular Cleaning */}
             <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
               <div>
                 <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
                     src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&q=80&w=500" 
-                    alt="Residential living room dust wiping"
+                    alt="Regular home cleaning service"
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 bg-primary-navy text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
@@ -500,10 +533,10 @@ export default function HomePage() {
                 </div>
                 <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
                   <Home className="w-5 h-5 text-accent-teal flex-shrink-0" />
-                  <span>Residential Cleaning</span>
+                  <span>Regular Cleaning</span>
                 </h3>
                 <p className="text-neutral-gray text-sm leading-relaxed mb-6">
-                  Consistent, scheduled cleanings to maintain your home&apos;s sparkle and comfort. Ideal for busy families and professionals seeking regular upkeep.
+                  Standard upkeep and sanitation to maintain your home&apos;s sparkle and comfort. Ideal for busy families and professionals.
                 </p>
               </div>
               <button 
@@ -515,35 +548,7 @@ export default function HomePage() {
               </button>
             </motion.div>
 
-            {/* Card 2: Move-In/Out */}
-            <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
-              <div>
-                <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=500" 
-                    alt="Empty cleaned apartment room ready to move in"
-                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
-                  <RefreshCw className="w-5 h-5 text-accent-teal flex-shrink-0" />
-                  <span>Move-In / Move-Out</span>
-                </h3>
-                <p className="text-neutral-gray text-sm leading-relaxed mb-6">
-                  A thorough, top-to-bottom sanitize designed to make moving simple. We&apos;ll leave your old space spotless or prepare your new property for occupancy.
-                </p>
-              </div>
-              <button 
-                onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
-                className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
-              >
-                <span>Get a Free Quote</span>
-                <ChevronRight className="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" />
-              </button>
-            </motion.div>
-
-            {/* Card 3: Deep Cleaning */}
+            {/* Card 2: Deep Cleaning */}
             <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
               <div>
                 <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
@@ -559,7 +564,7 @@ export default function HomePage() {
                   <span>Deep Cleaning</span>
                 </h3>
                 <p className="text-neutral-gray text-sm leading-relaxed mb-6">
-                  A comprehensive, detail-oriented scrubbing that targets built-up dirt, grime, and hard-to-reach areas. Perfect for seasonal resets or first-time bookings.
+                  A comprehensive, detail-oriented scrubbing that targets built-up dirt, grime, and hard-to-reach areas. Perfect for seasonal resets.
                 </p>
               </div>
               <button 
@@ -571,48 +576,23 @@ export default function HomePage() {
               </button>
             </motion.div>
 
-          </motion.div>
-        </div>
-      </section>
-
-      {/* 4. Our Commercial Cleaning Services Grid */}
-      <section id="commercial" className="bg-clearora-bg py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Business Solutions</span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
-              Our Commercial Cleaning Services
-            </h2>
-            <p className="text-neutral-gray text-sm sm:text-base">
-              Impeccable sanitary care for professional facilities and hospitality listings.
-            </p>
-          </div>
-
-          <motion.div 
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto"
-          >
-            
-            {/* Card 1: Airbnb */}
-            <motion.div variants={cardVariant} className="bg-[#FCFAF7] rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
+            {/* Card 3: Move-In Cleaning */}
+            <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
               <div>
-                <div className="relative rounded-xl overflow-hidden aspect-video mb-6">
+                <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
-                    src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600" 
-                    alt="Airbnb bedroom bed setup freshly cleaned"
+                    src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=500" 
+                    alt="Empty cleaned apartment room ready to move in"
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors">
-                  Airbnb Cleaning & Turnovers
+                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
+                  <RefreshCw className="w-5 h-5 text-accent-teal flex-shrink-0" />
+                  <span>Move-In Cleaning</span>
                 </h3>
                 <p className="text-neutral-gray text-sm leading-relaxed mb-6">
-                  Fast, detailed turnovers with laundry services and restocking checking. We guarantee 5-star sanitary reviews and flawless transitions for all your incoming travelers.
+                  Start fresh in your new home. We sanitize everything from inside cabinets to baseboards so your new space is pristine.
                 </p>
               </div>
               <button 
@@ -624,29 +604,86 @@ export default function HomePage() {
               </button>
             </motion.div>
 
-            {/* Card 2: Office/Commercial */}
-            <motion.div variants={cardVariant} className="bg-[#FCFAF7] rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
+            {/* Card 4: Move-Out Cleaning */}
+            <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
               <div>
-                <div className="relative rounded-xl overflow-hidden aspect-video mb-6">
+                <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img 
+                    src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=500" 
+                    alt="Move out cleaning"
+                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
+                  <CheckCircle2 className="w-5 h-5 text-accent-teal flex-shrink-0" />
+                  <span>Move-Out Cleaning</span>
+                </h3>
+                <p className="text-neutral-gray text-sm leading-relaxed mb-6">
+                  Leave your old space spotless. Our thorough move-out service ensures you meet landlord requirements and secure your deposit.
+                </p>
+              </div>
+              <button 
+                onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
+                className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
+              >
+                <span>Get a Free Quote</span>
+                <ChevronRight className="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" />
+              </button>
+            </motion.div>
+
+            {/* Card 5: Commercial Cleaning */}
+            <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
+              <div>
+                <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
                     src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600" 
-                    alt="Corporate empty office meeting room clean"
+                    alt="Commercial office cleaning"
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors">
-                  Commercial & Office Cleaning
+                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
+                  <Shield className="w-5 h-5 text-accent-teal flex-shrink-0" />
+                  <span>Commercial Cleaning</span>
                 </h3>
                 <p className="text-neutral-gray text-sm leading-relaxed mb-6">
-                  Customizable corporate sanitization routines that promote a clean, healthy, and highly productive workspace. Designed for offices, retail hubs, and medical centers.
+                  Customizable corporate sanitization routines that promote a clean, healthy, and highly productive workspace for your team.
                 </p>
               </div>
               <button 
                 onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
                 className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
               >
-                <span>Request Quote</span>
+                <span>Get a Free Quote</span>
+                <ChevronRight className="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" />
+              </button>
+            </motion.div>
+
+            {/* Card 6: Recurring Cleaning */}
+            <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
+              <div>
+                <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img 
+                    src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=500" 
+                    alt="Recurring routine cleaning"
+                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
+                  <Calendar className="w-5 h-5 text-accent-teal flex-shrink-0" />
+                  <span>Recurring Cleaning</span>
+                </h3>
+                <p className="text-neutral-gray text-sm leading-relaxed mb-6">
+                  Set it and forget it. Weekly, bi-weekly, or monthly cleaning schedules tailored to your lifestyle with dedicated cleaners.
+                </p>
+              </div>
+              <button 
+                onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
+                className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
+              >
+                <span>Get a Free Quote</span>
                 <ChevronRight className="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" />
               </button>
             </motion.div>
@@ -694,66 +731,66 @@ export default function HomePage() {
             {/* Feature 1 */}
             <div className="space-y-4 bg-white p-6 rounded-2xl border border-accent-teal/5 hover:border-accent-teal/20 hover:shadow-md transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-accent-teal/10 flex items-center justify-center text-accent-teal">
-                <Calendar className="w-6 h-6" />
+                <Award className="w-6 h-6" />
               </div>
-              <h3 className="font-display font-bold text-lg text-primary-navy">Weekend Reservations</h3>
+              <h3 className="font-display font-bold text-lg text-primary-navy">Professionalism</h3>
               <p className="text-neutral-gray text-xs sm:text-sm leading-relaxed">
-                Busy schedules call for flexibility. We offer cleaning appointments on Saturdays and Sundays to accommodate your routine without extra surcharges.
+                Our cleaners are fully licensed, bonded, insured, and undergo rigorous background checks and training to deliver a premium service experience.
               </p>
             </div>
 
             {/* Feature 2 */}
             <div className="space-y-4 bg-white p-6 rounded-2xl border border-accent-teal/5 hover:border-accent-teal/20 hover:shadow-md transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-accent-teal/10 flex items-center justify-center text-accent-teal">
-                <RefreshCw className="w-6 h-6" />
+                <Check className="w-6 h-6" />
               </div>
-              <h3 className="font-display font-bold text-lg text-primary-navy">Customized Services</h3>
+              <h3 className="font-display font-bold text-lg text-primary-navy">Reliability</h3>
               <p className="text-neutral-gray text-xs sm:text-sm leading-relaxed">
-                No two properties are identical. We work closely with you to structure custom cleaning checklists that focus strictly on your target problem areas.
+                We value your time. Our teams arrive punctually and complete their work efficiently, backed by our 100% satisfaction guarantee.
               </p>
             </div>
 
             {/* Feature 3 */}
             <div className="space-y-4 bg-white p-6 rounded-2xl border border-accent-teal/5 hover:border-accent-teal/20 hover:shadow-md transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-accent-teal/10 flex items-center justify-center text-accent-teal">
-                <Award className="w-6 h-6" />
+                <Sparkles className="w-6 h-6" />
               </div>
-              <h3 className="font-display font-bold text-lg text-primary-navy">Professional Cleaning</h3>
+              <h3 className="font-display font-bold text-lg text-primary-navy">Attention to Detail</h3>
               <p className="text-neutral-gray text-xs sm:text-sm leading-relaxed">
-                Our cleaners are licensed, bonded, insured, and undergo rigorous training. They arrive in uniform with standard specialized machinery and detergents.
+                We don&apos;t just clean surfaces; we thoroughly sanitize and focus on hard-to-reach areas to ensure every corner of your property sparkles.
               </p>
             </div>
 
             {/* Feature 4 */}
             <div className="space-y-4 bg-white p-6 rounded-2xl border border-accent-teal/5 hover:border-accent-teal/20 hover:shadow-md transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-accent-teal/10 flex items-center justify-center text-accent-teal">
-                <Clock className="w-6 h-6" />
+                <Calendar className="w-6 h-6" />
               </div>
-              <h3 className="font-display font-bold text-lg text-primary-navy">Easy Online Estimates</h3>
+              <h3 className="font-display font-bold text-lg text-primary-navy">Flexibility</h3>
               <p className="text-neutral-gray text-xs sm:text-sm leading-relaxed">
-                Skip long call wait-times and in-person walkthroughs. Quote calculator estimates are delivered in seconds via our rapid web intake platform.
+                We work around your schedule. Whether you need a weekend appointment or a custom cleaning checklist, we adapt to your unique needs.
               </p>
             </div>
 
             {/* Feature 5 */}
             <div className="space-y-4 bg-white p-6 rounded-2xl border border-accent-teal/5 hover:border-accent-teal/20 hover:shadow-md transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-accent-teal/10 flex items-center justify-center text-accent-teal">
-                <Check className="w-6 h-6" />
+                <Smile className="w-6 h-6" />
               </div>
-              <h3 className="font-display font-bold text-lg text-primary-navy">Unmatched Reliability</h3>
+              <h3 className="font-display font-bold text-lg text-primary-navy">Customer Service</h3>
               <p className="text-neutral-gray text-xs sm:text-sm leading-relaxed">
-                We value your time. Our teams arrive punctually and complete their work efficiently, ensuring your schedule is never disrupted.
+                Our support team is always accessible. We prioritize clear communication, rapid responses, and complete customer satisfaction above all else.
               </p>
             </div>
 
             {/* Feature 6 */}
             <div className="space-y-4 bg-white p-6 rounded-2xl border border-accent-teal/5 hover:border-accent-teal/20 hover:shadow-md transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-accent-teal/10 flex items-center justify-center text-accent-teal">
-                <Smile className="w-6 h-6" />
+                <RefreshCw className="w-6 h-6" />
               </div>
-              <h3 className="font-display font-bold text-lg text-primary-navy">Dedicated Customer Service</h3>
+              <h3 className="font-display font-bold text-lg text-primary-navy">Easy Booking</h3>
               <p className="text-neutral-gray text-xs sm:text-sm leading-relaxed">
-                Our support team is always ready to assist you. From answering your questions to adjusting your schedule, we prioritize your satisfaction.
+                Skip the complicated quoting processes. Our rapid web intake platform allows you to get a customized estimate and book in seconds.
               </p>
             </div>
 
@@ -806,6 +843,150 @@ export default function HomePage() {
               </div>
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      {/* Estimator Form Section */}
+      <section className="bg-white py-20 border-t border-accent-teal/5">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/5 px-3 py-1 rounded-full border border-accent-teal/10">
+              Quick Estimate
+            </span>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
+              Cleaning Time Estimator
+            </h2>
+            <p className="text-neutral-gray text-sm sm:text-base">
+              Get a rough estimate of how long your clean will take, then proceed to a personalized quote.
+            </p>
+          </div>
+
+          <div className="bg-[#FCFAF7] rounded-3xl p-8 shadow-sm border border-accent-teal/10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <div className="space-y-2">
+                <label className="text-sm font-semibold text-primary-navy">Property Type</label>
+                <select className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal">
+                  <option>Apartment</option>
+                  <option>House</option>
+                  <option>Office</option>
+                </select>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-semibold text-primary-navy">Cleaning Type</label>
+                <select className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal">
+                  <option>Regular Cleaning</option>
+                  <option>Deep Cleaning</option>
+                  <option>Move-In / Move-Out</option>
+                </select>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-semibold text-primary-navy">Bedrooms</label>
+                <select className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal">
+                  <option>1 Bedroom</option>
+                  <option>2 Bedrooms</option>
+                  <option>3 Bedrooms</option>
+                  <option>4+ Bedrooms</option>
+                </select>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-semibold text-primary-navy">Bathrooms</label>
+                <select className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal">
+                  <option>1 Bathroom</option>
+                  <option>2 Bathrooms</option>
+                  <option>3 Bathrooms</option>
+                  <option>4+ Bathrooms</option>
+                </select>
+              </div>
+            </div>
+            <div className="text-center">
+              <p className="text-neutral-gray text-sm mb-6">Estimated Time: <span className="font-bold text-accent-teal text-lg">2 - 3 Hours</span></p>
+              <button 
+                onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
+                className="bg-primary-navy hover:bg-neutral-gray text-white font-semibold px-8 py-3.5 rounded-full transition-colors shadow-md text-sm cursor-pointer w-full sm:w-auto"
+              >
+                Proceed to Personalized Quote
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Before & After Showcase Section */}
+      <section className="bg-primary-navy py-20 text-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-accent-teal-light bg-white/10 px-3 py-1 rounded-full border border-white/10">
+              Real Results
+            </span>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
+              Before & After Showcase
+            </h2>
+            <p className="text-white/80 text-sm sm:text-base">
+              See the difference our professional cleaning teams can make in your space.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Kitchen */}
+            <div className="bg-white/5 rounded-3xl p-6 border border-white/10">
+              <h3 className="font-display font-bold text-xl mb-4 text-center">Kitchen</h3>
+              <div className="flex gap-4">
+                <div className="flex-1 relative aspect-square rounded-xl overflow-hidden shadow-inner">
+                  <div className="absolute top-2 left-2 bg-black/60 text-white text-[10px] font-bold uppercase px-2 py-1 rounded z-10">Before</div>
+                  <img src={kitchenBefore.src} alt="Dirty Kitchen" className="w-full h-full object-cover" />
+                </div>
+                <div className="flex-1 relative aspect-square rounded-xl overflow-hidden shadow-md">
+                  <div className="absolute top-2 left-2 bg-accent-teal text-white text-[10px] font-bold uppercase px-2 py-1 rounded z-10">After</div>
+                  <img src={kitchenAfter.src} alt="Clean Kitchen" className="w-full h-full object-cover" />
+                </div>
+              </div>
+            </div>
+
+            {/* Bathroom */}
+            <div className="bg-white/5 rounded-3xl p-6 border border-white/10">
+              <h3 className="font-display font-bold text-xl mb-4 text-center">Bathroom</h3>
+              <div className="flex gap-4">
+                <div className="flex-1 relative aspect-square rounded-xl overflow-hidden shadow-inner">
+                  <div className="absolute top-2 left-2 bg-black/60 text-white text-[10px] font-bold uppercase px-2 py-1 rounded z-10">Before</div>
+                  <img src={bathroomBefore.src} alt="Dirty Bathroom" className="w-full h-full object-cover" />
+                </div>
+                <div className="flex-1 relative aspect-square rounded-xl overflow-hidden shadow-md">
+                  <div className="absolute top-2 left-2 bg-accent-teal text-white text-[10px] font-bold uppercase px-2 py-1 rounded z-10">After</div>
+                  <img src={bathroomAfter.src} alt="Clean Bathroom" className="w-full h-full object-cover" />
+                </div>
+              </div>
+            </div>
+
+            {/* Living Space */}
+            <div className="bg-white/5 rounded-3xl p-6 border border-white/10">
+              <h3 className="font-display font-bold text-xl mb-4 text-center">Living Space</h3>
+              <div className="flex gap-4">
+                <div className="flex-1 relative aspect-square rounded-xl overflow-hidden shadow-inner">
+                  <div className="absolute top-2 left-2 bg-black/60 text-white text-[10px] font-bold uppercase px-2 py-1 rounded z-10">Before</div>
+                  <img src={livingBefore.src} alt="Dirty Living Space" className="w-full h-full object-cover" />
+                </div>
+                <div className="flex-1 relative aspect-square rounded-xl overflow-hidden shadow-md">
+                  <div className="absolute top-2 left-2 bg-accent-teal text-white text-[10px] font-bold uppercase px-2 py-1 rounded z-10">After</div>
+                  <img src={livingAfter.src} alt="Clean Living Space" className="w-full h-full object-cover" />
+                </div>
+              </div>
+            </div>
+
+            {/* Office */}
+            <div className="bg-white/5 rounded-3xl p-6 border border-white/10">
+              <h3 className="font-display font-bold text-xl mb-4 text-center">Office</h3>
+              <div className="flex gap-4">
+                <div className="flex-1 relative aspect-square rounded-xl overflow-hidden shadow-inner">
+                  <div className="absolute top-2 left-2 bg-black/60 text-white text-[10px] font-bold uppercase px-2 py-1 rounded z-10">Before</div>
+                  <img src={officeBefore.src} alt="Dirty Office" className="w-full h-full object-cover" />
+                </div>
+                <div className="flex-1 relative aspect-square rounded-xl overflow-hidden shadow-md">
+                  <div className="absolute top-2 left-2 bg-accent-teal text-white text-[10px] font-bold uppercase px-2 py-1 rounded z-10">After</div>
+                  <img src={officeAfter.src} alt="Clean Office" className="w-full h-full object-cover" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1102,6 +1283,32 @@ export default function HomePage() {
             </table>
           </div>
 
+        </div>
+      </section>
+
+      {/* Final CTA Section */}
+      <section className="bg-white py-24 text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <h2 className="font-display font-bold text-4xl sm:text-5xl text-primary-navy">
+            Ready for a Spotless Home?
+          </h2>
+          <p className="text-neutral-gray text-lg sm:text-xl max-w-2xl mx-auto">
+            Join thousands of satisfied customers who have reclaimed their free time. Book your guaranteed service today.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
+            <button 
+              onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
+              className="premium-button bg-gradient-to-r from-accent-teal to-accent-teal-light text-white font-semibold px-10 py-4 rounded-full transition-all shadow-premium text-lg cursor-pointer hover:scale-105 w-full sm:w-auto"
+            >
+              Request a Free Quote
+            </button>
+            <Link 
+              href="/#services" 
+              className="inline-flex justify-center items-center font-semibold text-primary-navy hover:text-accent-teal transition-colors px-10 py-4 border-2 border-primary-navy/10 rounded-full bg-transparent hover:border-accent-teal/40 w-full sm:w-auto text-lg"
+            >
+              Explore Services
+            </Link>
+          </div>
         </div>
       </section>
 

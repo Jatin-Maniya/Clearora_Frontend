@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, Home, Layers, RefreshCw, Sparkles, Briefcase, Key, Heart } from "lucide-react";
+import { ChevronRight, Home, Layers, RefreshCw, Sparkles, Briefcase, Key, Heart, Repeat } from "lucide-react";
 
 const IconMap = {
   Home,
@@ -10,7 +10,8 @@ const IconMap = {
   Sparkles,
   Briefcase,
   Key,
-  Heart
+  Heart,
+  Repeat
 };
 
 export default function ServiceCard({ slug, title, tagline, image, icon, popular }) {

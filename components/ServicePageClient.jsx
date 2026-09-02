@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Star, ShieldCheck, ArrowRight, ChevronDown, ChevronUp, Sparkles, Heart, Clock, RefreshCw, CalendarCheck, Repeat, Home } from "lucide-react";
+import { Check, Star, ShieldCheck, ArrowRight, ChevronDown, ChevronUp, Sparkles, Heart, Clock, RefreshCw, CalendarCheck, Repeat, Home, Key, Layers, Briefcase } from "lucide-react";
 import CTASection from "@/components/CTASection";
 
 const CITIES = ["London", "Edinburgh", "Bristol", "York", "Manchester"];
@@ -15,14 +15,19 @@ const IconMap = {
   Clock: Clock,
   ShieldCheck: ShieldCheck,
   Star: Star,
-  RefreshCw: RefreshCw
+  RefreshCw: RefreshCw,
+  Key: Key,
+  Layers: Layers,
+  Briefcase: Briefcase,
+  Repeat: Repeat,
+  Home: Home
 };
 
 const CALLOUT_SECTIONS = {
-  "residential-cleaning": [
+  "regular-home-cleaning": [
     {
       title: "Do More, Work Less",
-      paragraph: "By hiring our professional cleaning contractors, you can focus your attention on taking care of the things that matter most. Whether spending quality time with your family, starting a new hobby or being more productive when working from home, we’ve got you covered. We put you in charge of your time by helping you save time. Now, your routine for any day of the week can be a lot more fun with less time wasted on what you don’t want to have to do!",
+      paragraph: "By hiring our professional cleaning contractors, you can focus your attention on taking care of the things that matter most. Whether spending quality time with your family, starting a new hobby or being more productive when working from home, we’ve got you covered. We put you in charge of your time by helping you save time.",
       image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=800",
       layout: "left",
       icon: "Sparkles"
@@ -38,141 +43,119 @@ const CALLOUT_SECTIONS = {
   "deep-cleaning": [
     {
       title: "We Use Family-Friendly Solutions",
-      paragraph: "Clearora is proud to service homes of all shapes and sizes, and with that responsibility comes an absolute necessity to be good to those occupying these properties. To help look after yourself and the rest of your household, we focus on the use of environmentally friendly, less abrasive cleaning solutions that are more than capable of getting the job done. These are less harsh for animals, children, seniors, and quite literally everyone else, which is good news for folks with allergies or sensitivities. Of course, if you require us to use a specific cleaning solution or otherwise, feel free to let us know and we’ll be glad to accommodate for it.",
+      paragraph: "Clearora is proud to service homes of all shapes and sizes, and with that responsibility comes an absolute necessity to be good to those occupying these properties. We focus on the use of environmentally friendly, less abrasive cleaning solutions that are more than capable of getting the job done.",
       image: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&q=80&w=800",
       layout: "right",
       icon: "Heart"
     },
     {
       title: "What Do Our Deep Cleaning Services Include?",
-      paragraph: "There are several ways that we are happy to assist. Our deep cleaning routine is a top-to-bottom scrub designed to fully reset your living spaces. We allocate additional hours and bring specialized tools to scrub baseboards, remove grout scaling, clean inside oven/fridge appliances, and sanitize touchpoint details.",
+      paragraph: "Our deep cleaning routine is a top-to-bottom scrub designed to fully reset your living spaces. We allocate additional hours and bring specialized tools to scrub baseboards, remove grout scaling, clean inside oven/fridge appliances, and sanitize touchpoint details.",
       image: "https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&q=80&w=800",
       layout: "left",
       icon: "Check"
     }
   ],
-  "move-in-move-out-cleaning": [
+  "move-in-cleaning": [
     {
-      title: "Move-in & Move-out Cleaning",
-      paragraph: "Cleaning is a tedious and time-intensive task, yet it’s necessary to ensure the safety and sanitation of a home. Busy homeowners and landlords tend to put aside cleaning until the last minute. When the day comes, they don’t have enough time to properly clean their property for the new tenants, which could lead to problems and disputes with the other involved parties. Clearora can help make everything easier. We offer professional move-in and move-out cleaning services for homeowners, landlords, and tenants with busy schedules. Our experienced team of cleaners will do the hard work for you to make the transition easier and hassle-free. Book an appointment with our professional home cleaners today and save yourself the trouble of cleaning.",
+      title: "Start Fresh in a Pristine Home",
+      paragraph: "Moving is a tedious and time-intensive task. When the day comes, you shouldn't have to worry about cleaning up after the previous owners. Clearora can help make everything easier. We offer professional move-in cleaning services to give you a true fresh start.",
       image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=800",
       layout: "right",
       icon: "Sparkles"
     },
     {
-      title: "Convenient Cleaning Services for Homeowners, Tenants, and Landlords",
-      paragraph: "You only need a minute of your day to book an appointment with our team of professional cleaners. Whether you need a meticulous deep cleaning for tough stains or a regular cleaning job to ensure your property has been properly sanitized, we have you covered. We guarantee that our team of experienced cleaners will give your home the love it needs! Our move-in cleaning services thoroughly clean all areas, including carpets and floors, windows, doors, walls, bathrooms, kitchens, living spaces, and more. We use modern vacuum cleaners with HEPA filters to ensure your property is well-ventilated and free from dust mites. Our move-out cleaning services focus on ensuring that the property looks pristine for the next tenants. Clearora provides a professional move-in and move-out cleaning service that is tailored to your unique cleaning needs. You can count on us to deliver quality results at an affordable price.",
+      title: "Deep Cabinet & Appliance Care",
+      paragraph: "We guarantee that our team of experienced cleaners will give your new home the love it needs! Our move-in cleaning services meticulously clean all empty areas, including inside kitchen cabinets, inside the refrigerator, and the oven interior. We ensure your new space is completely sanitary before you unpack.",
       image: "https://images.unsplash.com/photo-1583947581924-860bda6a26df?auto=format&fit=crop&q=80&w=800",
       layout: "left",
       icon: "Clock"
     }
   ],
-  "carpet-cleaning": [
+  "move-out-cleaning": [
     {
-      title: "Restore Your Carpet's Original Beauty",
-      paragraph: "Over time, carpets gather heavy dust, dirt, and stains that regular vacuuming cannot lift. Clearora's deep hot water extraction penetrates deep into fibers to break down ground-in grime, restoring the soft pile texture and color of your carpets.",
+      title: "Secure Your Deposit Return",
+      paragraph: "Landlords and property managers have strict expectations for move-out conditions. Our move-out package is designed to meet and exceed these standard requirements. We focus on every detail to ensure you can confidently hand over the keys and receive your full security deposit back.",
       image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800",
       layout: "left",
-      icon: "Sparkles"
+      icon: "ShieldCheck"
     },
     {
-      title: "Breathe Cleaner, Healthier Air",
-      paragraph: "Carpets act as an air filter, capturing dust mites, pollen, pet dander, and biological allergens. Our hot water extraction sanitization kills bacteria and extracts trapped particles, significantly improving indoor air quality for your family.",
+      title: "Leave a Flawless Impression",
+      paragraph: "Even if you're a homeowner selling your property, leaving a spotless home is a matter of pride and respect for the new buyers. We remove scuff marks, dust high ceilings, scrub bathrooms, and clean inside all remaining appliances so the property looks show-ready.",
       image: "https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&q=80&w=800",
       layout: "right",
-      icon: "Heart"
+      icon: "Star"
     }
   ],
-  "commercial-cleaning": [
+  "commercial-office-cleaning": [
     {
       title: "A Spotless Workspace for Maximum Productivity",
-      paragraph: "A clean office is not just welcoming—it directly boosts employee health, wellness, and focus. Our certified commercial cleaners deliver consistent, high-standard sanitation checklists matching the layout of your offices or corporate offices.",
+      paragraph: "A clean office is not just welcoming—it directly boosts employee health, wellness, and focus. Our certified commercial cleaners deliver consistent, high-standard sanitation checklists matching the layout of your offices or corporate spaces.",
       image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=800",
       layout: "left",
       icon: "ShieldCheck"
     },
     {
       title: "Flexible Schedules that Match Your Business Hours",
-      paragraph: "We understand that clean office services shouldn't interrupt your business operations. Clearora offers flexible scheduling, including early morning, late evening, or weekend packages to suit your team's routine.",
+      paragraph: "We understand that cleaning services shouldn't interrupt your business operations. Clearora offers flexible scheduling, including early morning, late evening, or weekend packages to suit your team's routine.",
       image: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=800",
       layout: "right",
       icon: "Clock"
     }
   ],
-  "airbnb-cleaning": [
+  "recurring-cleaning": [
     {
-      title: "5-Star Turnover Hospitality Standards",
-      paragraph: "In the vacation rental business, guest satisfaction is everything. Our experienced team follows detailed checklist turnarounds, ensuring your Airbnb or VRBO property is fully scrubbed, towels are folded, and amenities are restaged.",
+      title: "A Home That Stays Clean Automatically",
+      paragraph: "With our recurring cleaning schedules, you never have to think about vacuuming or scrubbing bathrooms again. We assign a dedicated team to your home who understands your preferences, ensuring a consistent, flawless clean every single visit.",
       image: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=800",
       layout: "left",
-      icon: "Star"
+      icon: "Repeat"
     },
     {
-      title: "Automated iCal Calendar Synchronization",
-      paragraph: "Never worry about missed bookings again. We sync with your booking calendar (iCal) to automatically queue cleaning appointments immediately after guest check-out, ensuring a seamless, worry-free hosting experience.",
+      title: "Priority Scheduling and Loyalty Discounts",
+      paragraph: "Recurring clients are our priority. Lock in your preferred time slot and enjoy significant loyalty discounts on weekly, biweekly, or monthly cleans. Say goodbye to the hassle of booking and hello to a perpetually clean home.",
       image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800",
       layout: "right",
-      icon: "RefreshCw"
-    }
-  ],
-  "homemaking-services": [
-    {
-      title: "Gentle Companion Care & Housekeeping Support",
-      paragraph: "Our companion support and homemaker services focus on helping you or your loved ones live comfortably at home. We assist with regular daily tasks, light housekeeping, laundry, organization, and warm companionship.",
-      image: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=800",
-      layout: "left",
       icon: "Heart"
-    },
-    {
-      title: "Healthy Meal Preparation and Kitchen Sanitization",
-      paragraph: "Nutrition is the foundation of energy and health. We help prepare simple, nutritious home meals matching your dietary preferences, and handle the post-cooking cleanup and kitchen sanitation to keep the cooking space pristine.",
-      image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=800",
-      layout: "right",
-      icon: "Sparkles"
     }
   ]
 };
 
-// Per-service hero icon-box rows (matches UrbanMop layout: 3 icons left of the form)
 const HERO_ICON_BOXES = {
-  "residential-cleaning": [
-    { icon: Repeat, title: "Regular Cleaning", desc: "Tired of regularly cleaning? We offer Biweekly, Weekly, or Monthly cleans." },
-    { icon: CalendarCheck, title: "One Time Cleaning", desc: "Guests coming over or simply just want a one time clean?" },
-    { icon: Home, title: "Moving Cleaning", desc: "Moving is stressful. Leave the cleaning to us." }
+  "regular-home-cleaning": [
+    { icon: Repeat, title: "Consistent Quality", desc: "Reliable, thorough cleaning you can count on." },
+    { icon: CalendarCheck, title: "Flexible Scheduling", desc: "Available for one-time or occasional touch-ups." },
+    { icon: Heart, title: "Family Friendly", desc: "Safe, non-toxic products for everyday living." }
   ],
   "deep-cleaning": [
-    { icon: Sparkles, title: "Top-to-Bottom Scrub", desc: "Every corner, crevice, and surface gets a thorough professional deep clean." },
-    { icon: Heart, title: "Eco-Friendly Solutions", desc: "Family-safe, pet-friendly products used for every deep clean." },
+    { icon: Sparkles, title: "Top-to-Bottom Scrub", desc: "Every corner, crevice, and surface gets a thorough clean." },
+    { icon: Heart, title: "Eco-Friendly Solutions", desc: "Family-safe products used for every deep clean." },
     { icon: ShieldCheck, title: "Satisfaction Guaranteed", desc: "Not happy? We'll return and re-clean at no extra charge." }
   ],
-  "move-in-move-out-cleaning": [
-    { icon: Home, title: "Moving In?", desc: "We'll make your new home spotless before you arrive." },
-    { icon: CalendarCheck, title: "Moving Out?", desc: "We clean to landlord standards to protect your deposit." },
-    { icon: ShieldCheck, title: "Landlord Standards", desc: "Our checklists follow industry-standard move-out requirements." }
+  "move-in-cleaning": [
+    { icon: Home, title: "Fresh Start", desc: "We'll make your new home spotless before you arrive." },
+    { icon: Sparkles, title: "Cabinet Interiors", desc: "All empty cabinets and drawers wiped clean inside." },
+    { icon: Check, title: "Appliance Detailing", desc: "Inside fridge and oven cleaning included." }
   ],
-  "carpet-cleaning": [
-    { icon: Sparkles, title: "Hot Water Extraction", desc: "Steam cleaning penetrates deep fibers to remove embedded grime." },
-    { icon: Heart, title: "Allergen Removal", desc: "Removes dust mites, pet dander, pollen and biological allergens." },
-    { icon: Repeat, title: "Same-Day Drying", desc: "High-power fans minimize drying time so you're back in quickly." }
+  "move-out-cleaning": [
+    { icon: ShieldCheck, title: "Landlord Standards", desc: "Our checklists follow industry move-out requirements." },
+    { icon: CalendarCheck, title: "Flexible Timing", desc: "We work around your chaotic moving schedule." },
+    { icon: Sparkles, title: "Show-Ready", desc: "Perfect for real estate showings and handovers." }
   ],
-  "airbnb-cleaning": [
-    { icon: Repeat, title: "iCal Sync", desc: "Auto-queue turnovers after every guest checkout with iCal." },
-    { icon: Star, title: "5-Star Standards", desc: "Detailed checklists ensure every stay gets a 5-star experience." },
-    { icon: ShieldCheck, title: "Staging Support", desc: "We restage linens, toiletries, and amenities before every check-in." }
+  "commercial-office-cleaning": [
+    { icon: ShieldCheck, title: "Offices", desc: "Consistent high-standard office cleaning." },
+    { icon: Heart, title: "Medical Clinics", desc: "Certified disinfection protocols for healthcare." },
+    { icon: Sparkles, title: "Retail Spaces", desc: "Spotless presentation for your customers." }
   ],
-  "commercial-cleaning": [
-    { icon: ShieldCheck, title: "Offices", desc: "Consistent high-standard office cleaning that fits your schedule." },
-    { icon: Heart, title: "Medical Clinics", desc: "Certified disinfection protocols for healthcare environments." },
-    { icon: Sparkles, title: "Retail Spaces", desc: "Spotless presentation for your customers, every single day." }
-  ],
-  "homemaking-services": [
-    { icon: Heart, title: "Companion Support", desc: "Warm, patient companion care for seniors living independently." },
-    { icon: Home, title: "Housekeeping", desc: "Light housekeeping, laundry, and organisation assistance." },
-    { icon: Sparkles, title: "Meal Preparation", desc: "Nutritious home meals matched to dietary preferences and needs." }
+  "recurring-cleaning": [
+    { icon: Repeat, title: "Set It and Forget It", desc: "Automated schedules so you never worry about cleaning." },
+    { icon: Star, title: "Dedicated Team", desc: "The same trusted professionals every time." },
+    { icon: Heart, title: "Loyalty Discounts", desc: "Save up to 15% with regular recurring service." }
   ]
 };
 
-// Count-up Animated Statistics Component for Commercial Cleaning
+// Count-up Animated Statistics Component
 function AnimatedStat({ targetNum, suffix, label }) {
   const [count, setCount] = useState(0);
   const [elementRef, setElementRef] = useState(null);
@@ -243,7 +226,6 @@ function FaqItem({ question, answer }) {
 
 
 function ClientLogoCarousel() {
-  // All 6 logos duplicated for seamless infinite marquee
   const LOGOS = [
     {
       name: "GLOBE Awards & Promo",
@@ -323,31 +305,22 @@ function ClientLogoCarousel() {
     },
   ];
 
-  // Duplicate for seamless loop
   const allLogos = [...LOGOS, ...LOGOS];
 
   return (
     <section className="py-12 bg-white border-b border-neutral-gray/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-
-          {/* Left: heading */}
           <div className="flex-shrink-0 md:w-52 text-left">
             <h2 className="font-display font-black text-2xl sm:text-3xl text-primary-navy leading-tight">
               Our Awesome Clients
             </h2>
             <p className="text-neutral-gray text-xs mt-1.5">Clients that have trusted us!</p>
           </div>
-
-          {/* Vertical divider */}
           <div className="hidden md:block w-px self-stretch bg-neutral-gray/15 flex-shrink-0" />
-
-          {/* Right: continuous marquee */}
           <div className="flex-1 overflow-hidden relative">
-            {/* Edge fades */}
             <div className="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
             <div className="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-
             <div className="flex items-center gap-14 animate-marquee" style={{width:"max-content"}}>
               {allLogos.map((logo, idx) => (
                 <div
@@ -360,61 +333,46 @@ function ClientLogoCarousel() {
               ))}
             </div>
           </div>
-
         </div>
       </div>
     </section>
   );
 }
 
-
-// Per-service FAQ data
-
 const SERVICE_FAQS = {
-  "residential-cleaning": [
-    { question: "How often should I get my home cleaned?", answer: "It depends on your lifestyle. Most families benefit from biweekly cleaning. If you have pets or children, weekly cleaning is often preferred. Monthly cleaning works for couples or individuals who maintain a tidy home." },
-    { question: "Do I need to be home during the cleaning?", answer: "No, you do not need to be home. Many of our clients provide us with a key or entry code. Our team is fully vetted, bonded and insured, so you can feel confident leaving us in your home." },
-    { question: "What's included in a standard residential clean?", answer: "Our standard residential clean includes vacuuming all floors, mopping hard floors, dusting all surfaces, cleaning bathrooms (toilet, sink, shower/tub), kitchen surfaces, and spot cleaning windows and mirrors." },
-    { question: "Do you bring your own cleaning supplies?", answer: "Yes, all our supplies and equipment are provided. We use eco-friendly, professional-grade cleaning products that are safe for your family and pets." },
-    { question: "How long does a typical residential cleaning take?", answer: "Most residential cleans take 2–4 hours depending on the size of your home. A 1-bedroom unit may take 1.5–2 hours, while a 3–4 bedroom home typically requires 3–4 hours." },
+  "regular-home-cleaning": [
+    { question: "How often should I get my home cleaned?", answer: "It depends on your lifestyle. Most families benefit from biweekly cleaning. If you have pets or children, weekly cleaning is often preferred." },
+    { question: "Do I need to be home during the cleaning?", answer: "No, you do not need to be home. Many of our clients provide us with a key or entry code. Our team is fully vetted, bonded and insured." },
+    { question: "What's included in a standard clean?", answer: "Our standard clean includes vacuuming, mopping, dusting all surfaces, cleaning bathrooms (toilet, sink, shower), kitchen surfaces, and spot cleaning windows." },
+    { question: "Do you bring your own cleaning supplies?", answer: "Yes, all our supplies and equipment are provided. We use eco-friendly, professional-grade cleaning products." }
   ],
   "deep-cleaning": [
-    { question: "What's the difference between standard and deep cleaning?", answer: "Deep cleaning goes beyond the standard scope. It includes cleaning inside appliances (oven, fridge), washing baseboards, detailed cabinet interiors, scrubbing grout, and cleaning behind and underneath furniture." },
-    { question: "How often should I get a deep clean?", answer: "We recommend a deep clean every 3–6 months to maintain a truly sanitized home, or before/after a special event, moving, or long trip." },
-    { question: "How long does a deep cleaning take?", answer: "Deep cleans typically take 4–8 hours depending on the size and condition of the home. First-time clients often require extra time as we cover areas that have not been professionally cleaned before." },
-    { question: "Should I do anything before the deep clean team arrives?", answer: "We ask that you declutter surfaces and floors so our team can access all areas. You do not need to pre-clean — that is what we are here for." },
+    { question: "What's the difference between standard and deep cleaning?", answer: "Deep cleaning goes beyond standard. It includes baseboards, detailed cabinet interiors, scrubbing grout, and cleaning behind/underneath furniture." },
+    { question: "How often should I get a deep clean?", answer: "We recommend a deep clean every 3–6 months to maintain a truly sanitized home, or before a special event." },
+    { question: "How long does a deep cleaning take?", answer: "Deep cleans typically take 4–8 hours depending on the size and condition of the home." },
+    { question: "Should I do anything before the team arrives?", answer: "We ask that you declutter surfaces and floors so our team can access all areas." }
   ],
-  "move-in-move-out-cleaning": [
-    { question: "What is included in a move-out cleaning?", answer: "Our move-out clean is our most comprehensive package. It includes cleaning inside all appliances, inside cabinets and drawers, scrubbing all surfaces, bathroom deep scrubbing, baseboard wiping, and more to ensure you receive your deposit back." },
-    { question: "How much does a move-out cleaning cost?", answer: "Our move-in/move-out cleaning starts at $50/hour. The total depends on the size of the unit and its current condition. Request a free estimate for an accurate quote." },
-    { question: "Can you guarantee my deposit back?", answer: "We cannot guarantee landlord decisions, but we follow landlord-standard checklists and photograph our work so you have documented evidence of the clean condition." },
-    { question: "How long in advance should I book?", answer: "We recommend booking at least 3–5 days before your move date, especially at end-of-month periods when availability is limited." },
+  "move-in-cleaning": [
+    { question: "What is included in a move-in cleaning?", answer: "It includes cleaning inside all appliances, inside cabinets and drawers, scrubbing all surfaces, bathroom deep scrubbing, and baseboard wiping to ensure a fresh start." },
+    { question: "Do you clean the carpets?", answer: "Carpet vacuuming is included. If you require deep hot water extraction for carpets, that is a separate add-on service." },
+    { question: "How long in advance should I book?", answer: "We recommend booking at least 3–5 days before your move date." }
   ],
-  "carpet-cleaning": [
-    { question: "What carpet cleaning method do you use?", answer: "We use hot water extraction (steam cleaning), which is the most effective method for deep cleaning carpets, removing allergens, bacteria, and stubborn stains down to the fibers." },
-    { question: "How long does carpet cleaning take to dry?", answer: "Carpets typically take 4–8 hours to dry fully. We use high-powered fans and recommend keeping windows open. Avoid walking on wet carpet with shoes." },
-    { question: "Can you remove all stains?", answer: "Most stains can be significantly reduced or fully removed. Some set-in stains (bleach, permanent dye) may not be fully removable, but we will always discuss expectations before starting." },
-    { question: "Do I need to move furniture before cleaning?", answer: "We will move light furniture (chairs, coffee tables) at no charge. We ask that heavy furniture like sofas and dressers be pre-moved. We will clean under all accessible areas." },
+  "move-out-cleaning": [
+    { question: "What is included in a move-out cleaning?", answer: "Our move-out clean is comprehensive. It includes inside appliances, cabinets, baseboards, and deep scrubbing to ensure you receive your deposit back." },
+    { question: "Can you guarantee my deposit back?", answer: "We cannot guarantee landlord decisions, but we follow standard landlord checklists to ensure the best possible condition." },
+    { question: "Do I need to have power and water active?", answer: "Yes, our team requires active electricity and running hot water to perform a move-out clean effectively." }
   ],
-  "airbnb-cleaning": [
-    { question: "How do you sync with my Airbnb booking calendar?", answer: "We sync with your iCal link from Airbnb, VRBO, or any platform. Once connected, our team is automatically notified for same-day turnovers with no manual scheduling needed." },
-    { question: "What happens if a guest checks out late?", answer: "We work with flexible scheduling. If a guest checks out late, we will delay the team start time or reschedule based on availability. We communicate directly with you via the host coordinator." },
-    { question: "Do you restock supplies for the guests?", answer: "Yes, we offer an add-on service to replenish toiletries, paper products, and linens. You provide the supplies and we stage them professionally before every check-in." },
-    { question: "Can you handle damage reports?", answer: "Yes. Our team is trained to photograph any damage or issues discovered during the turnover and report them to you immediately via message or email with photographic evidence." },
+  "commercial-office-cleaning": [
+    { question: "What types of commercial properties do you service?", answer: "We clean offices, medical clinics, retail stores, gyms, co-working spaces, and restaurants." },
+    { question: "Can you clean after business hours?", answer: "Absolutely. We offer flexible scheduling including evenings and weekends so we never disrupt your business." },
+    { question: "Do you use commercial-grade products?", answer: "Yes, we use approved, commercial-grade disinfectants and equipment." },
+    { question: "How do I get a custom quote?", answer: "Submit our estimate form with your property details, and our coordinator will contact you with a tailored proposal." }
   ],
-  "commercial-cleaning": [
-    { question: "What types of commercial properties do you service?", answer: "We clean offices, medical clinics, retail stores, gyms, co-working spaces, restaurants, and more. Any commercial space requiring regular professional maintenance qualifies for our service." },
-    { question: "Can you clean after business hours?", answer: "Absolutely. We offer flexible scheduling including evenings, early mornings, and weekends so our presence never disrupts your business operations." },
-    { question: "Do you use commercial-grade products?", answer: "Yes, we use NHS-approved, commercial-grade disinfectants and equipment. We can also use specific products required by medical or food-service settings." },
-    { question: "Are your staff trained and insured?", answer: "All of our commercial cleaning technicians are fully background-checked, insured, and trained in commercial sanitation standards including COSHH compliance." },
-    { question: "How do I get a custom quote for my business?", answer: "Submit our commercial estimate form with your property size, frequency, and type of service needed. Our coordinator will contact you within 24 hours with a tailored proposal." },
-  ],
-  "homemaking-services": [
-    { question: "Who are your homemaking services designed for?", answer: "Our homemaking services are primarily designed for seniors living independently, individuals recovering from surgery or illness, and families seeking dedicated home assistance." },
-    { question: "Are your staff trained in senior care?", answer: "Our homemakers are selected and trained specifically for senior assistance. They are patient, experienced, and skilled in providing non-medical in-home support." },
-    { question: "What's the difference between homemaking and personal care?", answer: "Homemaking covers household tasks like cleaning, laundry, and meal preparation. It does not include personal hygiene assistance — for that, we work with partnered personal support workers." },
-    { question: "How do I set up a recurring homemaking schedule?", answer: "Complete our introduction form or call us. We will match your senior or loved one with an appropriate homemaker and set up a recurring schedule tailored to their needs." },
-  ],
+  "recurring-cleaning": [
+    { question: "Do I get a discount for recurring service?", answer: "Yes! We offer up to 15% off for weekly service, 10% for biweekly, and 5% for monthly cleaning." },
+    { question: "Will I get the same cleaners every time?", answer: "We always try to send the same dedicated team to your home so they learn your preferences, though occasional substitutions may happen for illness or time off." },
+    { question: "Can I skip or reschedule a cleaning?", answer: "Yes, you can easily reschedule or skip a visit with at least 48 hours notice without any penalty." }
+  ]
 };
 
 export default function ServicePageClient({ service }) {
@@ -430,45 +388,31 @@ export default function ServicePageClient({ service }) {
     visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
   };
 
-  // Hero background images — use real, vivid interior/cleaning photos
   const getHeroBg = () => {
     switch (service.slug) {
-      case "residential-cleaning":
+      case "regular-home-cleaning":
         return "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=85";
       case "deep-cleaning":
         return "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=1920&q=85";
-      case "move-in-move-out-cleaning":
+      case "move-in-cleaning":
         return "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1920&q=85";
-      case "airbnb-cleaning":
-        return "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1920&q=85";
-      case "carpet-cleaning":
-        return "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1920&q=85";
-      case "homemaking-services":
-        return "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1920&q=85";
-      case "commercial-cleaning":
+      case "move-out-cleaning":
         return "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=85";
+      case "commercial-office-cleaning":
+        return "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1920&q=85";
+      case "recurring-cleaning":
+        return "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1920&q=85";
       default:
         return "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=85";
     }
   };
 
-  // Form data state
   const [formData, setFormData] = useState({
     email: "", phone: "", city: "London", bedrooms: "1 Bedroom", bathrooms: "1 Bathroom",
-    frequency: "Biweekly", firstName: "", lastName: "", carpetBeds: "1 Bedroom",
-    extraroom: "0 Areas", hallways: "0 Hallways", flights: "0 Flights",
+    frequency: "Biweekly", firstName: "", lastName: "",
     organization: "", contactPerson: "", serviceNeeded: "Standard Clean",
-    homes: "1 Home", availableDays: [], availableTime: []
+    homes: "1 Home"
   });
-
-  const handleCheckboxChange = (field, value) => {
-    setFormData(prev => {
-      const arr = prev[field].includes(value)
-        ? prev[field].filter(x => x !== value)
-        : [...prev[field], value];
-      return { ...prev, [field]: arr };
-    });
-  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -486,101 +430,17 @@ export default function ServicePageClient({ service }) {
     const inputClasses = "w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors";
     const labelClasses = "block text-[10px] font-bold uppercase text-neutral-gray tracking-wider mb-1";
 
-    if (service.slug === "carpet-cleaning") {
+    if (service.slug === "commercial-office-cleaning") {
       return (
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <div className="text-center pb-3 border-b border-neutral-gray/10">
-            <h3 className="font-display font-bold text-lg text-primary-navy">Get a Free Carpet Clean Estimate</h3>
-            <p className="text-neutral-gray text-xs mt-1">Fill in details for an instant quote callback</p>
+            <h3 className="font-display font-bold text-lg text-primary-navy">Commercial Estimate</h3>
+            <p className="text-neutral-gray text-xs mt-1">Connect with our business team</p>
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            <input type="text" name="firstName" required value={formData.firstName} onChange={handleInputChange} placeholder="First Name*" className={inputClasses} />
-            <input type="text" name="lastName" required value={formData.lastName} onChange={handleInputChange} placeholder="Last Name*" className={inputClasses} />
-          </div>
-          <input type="email" name="email" required value={formData.email} onChange={handleInputChange} placeholder="Email Address*" className={inputClasses} />
-          <input type="tel" name="phone" required value={formData.phone} onChange={handleInputChange} placeholder="Phone Number*" className={inputClasses} />
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label className={labelClasses}>Bedrooms</label>
-              <select name="carpetBeds" value={formData.carpetBeds} onChange={handleInputChange} className={inputClasses}>
-                {["1 Bedroom","2 Bedrooms","3 Bedrooms","4+ Bedrooms"].map(o => <option key={o}>{o}</option>)}
-              </select>
-            </div>
-            <div>
-              <label className={labelClasses}>Other Areas</label>
-              <select name="extraroom" value={formData.extraroom} onChange={handleInputChange} className={inputClasses}>
-                {["0 Areas","1 Area","2 Areas","3+ Areas"].map(o => <option key={o}>{o}</option>)}
-              </select>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label className={labelClasses}>Hallways</label>
-              <select name="hallways" value={formData.hallways} onChange={handleInputChange} className={inputClasses}>
-                {["0 Hallways","1 Hallway","2+ Hallways"].map(o => <option key={o}>{o}</option>)}
-              </select>
-            </div>
-            <div>
-              <label className={labelClasses}>Flights of Steps</label>
-              <select name="flights" value={formData.flights} onChange={handleInputChange} className={inputClasses}>
-                {["0 Flights","1 Flight","2 Flights","3+ Flights"].map(o => <option key={o}>{o}</option>)}
-              </select>
-            </div>
-          </div>
-          <button type="submit" className="w-full bg-primary-navy text-white font-semibold py-3 rounded-lg hover:bg-accent-teal transition-colors cursor-pointer text-sm">
-            Submit Estimate Request
-          </button>
-        </form>
-      );
-    }
-
-    if (service.slug === "homemaking-services") {
-      return (
-        <form onSubmit={handleSubmit} className="space-y-3.5">
-          <div className="text-center pb-3 border-b border-neutral-gray/10">
-            <h3 className="font-display font-bold text-lg text-primary-navy">Let&apos;s Get Introduced</h3>
-            <p className="text-neutral-gray text-xs mt-1">Connect with our homemaking team</p>
-          </div>
-          <input type="text" name="organization" value={formData.organization} onChange={handleInputChange} placeholder="Organization Name (Optional)" className={inputClasses} />
+          <input type="text" name="organization" required value={formData.organization} onChange={handleInputChange} placeholder="Company Name*" className={inputClasses} />
           <input type="text" name="contactPerson" required value={formData.contactPerson} onChange={handleInputChange} placeholder="Contact Person*" className={inputClasses} />
           <input type="email" name="email" required value={formData.email} onChange={handleInputChange} placeholder="Email Address*" className={inputClasses} />
           <input type="tel" name="phone" required value={formData.phone} onChange={handleInputChange} placeholder="Phone Number*" className={inputClasses} />
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label className={labelClasses}>Service Needed</label>
-              <select name="serviceNeeded" value={formData.serviceNeeded} onChange={handleInputChange} className={inputClasses}>
-                {["Standard Clean","Deep Clean","Companion Care","Meal Prep"].map(o => <option key={o}>{o}</option>)}
-              </select>
-            </div>
-            <div>
-              <label className={labelClasses}>Homes</label>
-              <select name="homes" value={formData.homes} onChange={handleInputChange} className={inputClasses}>
-                {["1 Home","2-5 Homes","5+ Homes"].map(o => <option key={o}>{o}</option>)}
-              </select>
-            </div>
-          </div>
-          <div>
-            <label className={labelClasses}>Days Available</label>
-            <div className="flex flex-wrap gap-1.5 mt-1">
-              {["Mon","Tue","Wed","Thu","Fri"].map(day => (
-                <button type="button" key={day} onClick={() => handleCheckboxChange("availableDays", day)}
-                  className={`px-3 py-1.5 rounded-lg text-xs border font-semibold cursor-pointer transition-colors ${formData.availableDays.includes(day) ? "bg-accent-teal text-white border-accent-teal" : "bg-white text-neutral-gray border-neutral-gray/20 hover:border-accent-teal/50"}`}>
-                  {day}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <label className={labelClasses}>Time of Day</label>
-            <div className="flex gap-1.5 mt-1">
-              {["Morning","Afternoon","Evening"].map(time => (
-                <button type="button" key={time} onClick={() => handleCheckboxChange("availableTime", time)}
-                  className={`px-2 py-1.5 rounded-lg text-[11px] border font-semibold flex-1 cursor-pointer transition-colors ${formData.availableTime.includes(time) ? "bg-accent-teal text-white border-accent-teal" : "bg-white text-neutral-gray border-neutral-gray/20 hover:border-accent-teal/50"}`}>
-                  {time}
-                </button>
-              ))}
-            </div>
-          </div>
           <button type="submit" className="w-full bg-primary-navy text-white font-semibold py-3 rounded-lg hover:bg-accent-teal transition-colors cursor-pointer text-sm">
             Submit Intake Form
           </button>
@@ -588,7 +448,6 @@ export default function ServicePageClient({ service }) {
       );
     }
 
-    // Default: Residential / Deep / Move-In / Airbnb / Commercial
     return (
       <form onSubmit={handleSubmit} className="space-y-3.5">
         <div className="text-center pb-3 border-b border-neutral-gray/10">
@@ -635,36 +494,33 @@ export default function ServicePageClient({ service }) {
 
   const basePrices = [156, 176, 206, 236];
   const activeBasePrice = basePrices[selectedPkgTab];
-  const faqs = SERVICE_FAQS[service.slug] || SERVICE_FAQS["residential-cleaning"];
+  const faqs = SERVICE_FAQS[service.slug] || SERVICE_FAQS["regular-home-cleaning"];
 
   const heroChips = {
-    "residential-cleaning": ["Regular Maintenance", "Deep Cleaning", "Turnover Care"],
+    "regular-home-cleaning": ["Regular Maintenance", "One Time Clean", "Tidy Home"],
     "deep-cleaning": ["Interior Appliances", "Grout Scrubbing", "Behind Furniture"],
-    "move-in-move-out-cleaning": ["Moving In?", "Moving Out?", "Tenant Turnover?"],
-    "airbnb-cleaning": ["iCal Sync", "Host Checklist", "Staging Support"],
-    "carpet-cleaning": ["Bedroom Carpet", "Living Rooms", "Stairs & Hallways"],
-    "homemaking-services": ["Companion Support", "Housekeeping", "Meal Preparation"],
-    "commercial-cleaning": ["Offices", "Medical Clinics", "Retail Spaces"],
+    "move-in-cleaning": ["Moving In?", "Fresh Start", "Appliance Detailing"],
+    "move-out-cleaning": ["Moving Out?", "Tenant Turnover", "Landlord Standards"],
+    "commercial-office-cleaning": ["Offices", "Medical Clinics", "Retail Spaces"],
+    "recurring-cleaning": ["Weekly", "Biweekly", "Monthly", "Loyalty Discounts"],
   };
-  const chips = heroChips[service.slug] || heroChips["residential-cleaning"];
+  const chips = heroChips[service.slug] || heroChips["regular-home-cleaning"];
 
-  const heroIconBoxes = HERO_ICON_BOXES[service.slug] || HERO_ICON_BOXES["residential-cleaning"];
+  const heroIconBoxes = HERO_ICON_BOXES[service.slug] || HERO_ICON_BOXES["regular-home-cleaning"];
 
   return (
     <div className="relative bg-[#FCFAF7]">
 
-      {/* ===== HERO — Photo background + white overlay (UrbanMop exact structure) ===== */}
+      {/* ===== HERO ===== */}
       <section
         className="relative min-h-[600px] flex items-center py-20 md:py-28 bg-cover bg-center"
         style={{ backgroundImage: `url('${getHeroBg()}')` }}
       >
-        {/* Semi-transparent overlay — lets the photo show through lightly */}
         <div className="absolute inset-0 bg-white/78" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
-            {/* Left Column: H1 + intro + 3 icon boxes + CTA button */}
             <motion.div
               initial="hidden" animate="visible" variants={staggerContainer}
               className="lg:col-span-7 space-y-7"
@@ -687,7 +543,6 @@ export default function ServicePageClient({ service }) {
                 {service.intro}
               </motion.p>
 
-              {/* Icon boxes — inline list style matching UrbanMop */}
               <motion.div variants={fadeInUp} className="space-y-4 pt-1">
                 {heroIconBoxes.map((box, idx) => {
                   const BoxIcon = box.icon;
@@ -705,88 +560,40 @@ export default function ServicePageClient({ service }) {
                 })}
               </motion.div>
 
-              {/* CTA button */}
               <motion.div variants={fadeInUp}>
-                {(() => {
-                  let ctaText = "View Rates";
-                  let ctaHref = "#packages";
-                  
-                  if (service.slug === "deep-cleaning") {
-                    ctaText = "Learn More";
-                    ctaHref = "#details";
-                  } else if (service.slug === "move-in-move-out-cleaning") {
-                    ctaText = "Get a Free Estimate";
-                    ctaHref = "#quote-form-section";
-                  } else if (service.slug === "carpet-cleaning") {
-                    ctaText = "Get a Free Estimate";
-                    ctaHref = "#quote-form-section";
-                  } else if (service.slug === "airbnb-cleaning") {
-                    ctaText = "Learn More";
-                    ctaHref = "#airbnb-process";
-                  } else if (service.slug === "commercial-cleaning") {
-                    ctaText = "Learn More";
-                    ctaHref = "#commercial-stats";
-                  } else if (service.slug === "homemaking-services") {
-                    ctaText = "Book a Call";
-                    ctaHref = "#quote-form-section";
-                  }
-                  
-                  return (
-                    <a href={ctaHref}
-                      onClick={(e) => {
-                        if (ctaHref.startsWith("#")) {
-                          e.preventDefault();
-                          const el = document.querySelector(ctaHref);
-                          if (el) {
-                            el.scrollIntoView({ behavior: "smooth", block: "start" });
-                          }
-                        }
-                      }}
-                      className="inline-flex items-center space-x-2 bg-accent-teal text-white font-semibold px-7 py-3.5 rounded-full shadow-md hover:bg-primary-navy transition-colors text-sm cursor-pointer"
-                    >
-                      <span>{ctaText}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
-                  );
-                })()}
+                <div className="flex flex-wrap gap-2 mt-4">
+                  {chips.map((chip, idx) => (
+                    <span key={idx} className="flex items-center space-x-1.5 text-xs font-bold text-neutral-gray bg-white px-3 py-1.5 rounded-lg border border-neutral-gray/15">
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      <span>{chip}</span>
+                    </span>
+                  ))}
+                </div>
               </motion.div>
             </motion.div>
 
-            {/* Right Column: Quote form card (all services including commercial) */}
             <motion.div
-              initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.25 }}
+              initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
               className="lg:col-span-5"
             >
-              <div id="quote-form-section" className="bg-white rounded-2xl p-6 sm:p-8 border border-neutral-gray/15 shadow-2xl relative">
-                <div className="absolute top-4 right-4 text-neutral-gray/30 hidden sm:block">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-neutral-gray/10 shadow-2xl relative z-20">
                 {renderQuoteForm()}
               </div>
             </motion.div>
-
           </div>
         </div>
       </section>
 
+      <ClientLogoCarousel />
 
-      {/* ===== DEEP CLEANING ONLY: Our Awesome Clients — dot-carousel, right after hero ===== */}
-      {service.slug === "deep-cleaning" && (
-        <ClientLogoCarousel />
-      )}
-
-
-
-      {/* ===== RESIDENTIAL ONLY: 4-Column Packages Grid ===== */}
-      {service.slug === "residential-cleaning" && (
-        <section id="packages" className="py-20 bg-white border-b border-neutral-gray/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center space-y-4 mb-10">
-              <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">
-                Our Residential Cleaning Packages
-              </h2>
-              <p className="text-neutral-gray text-sm max-w-lg mx-auto">
+      {/* ===== RECURRING / REGULAR / DEEP PRICING ===== */}
+      {["regular-home-cleaning", "recurring-cleaning", "deep-cleaning"].includes(service.slug) && (
+        <section id="pricing" className="py-20 bg-clearora-bg/30">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div className="text-center space-y-6 max-w-2xl mx-auto">
+              <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Pricing Overview</span>
+              <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">Select Your Frequency</h2>
+              <p className="text-neutral-gray text-sm sm:text-base leading-relaxed">
                 Select your bedroom size to compare pricing across all frequency options:
               </p>
               <div className="inline-flex bg-neutral-gray/8 p-1.5 rounded-2xl border border-neutral-gray/10 gap-1">
@@ -838,14 +645,14 @@ export default function ServicePageClient({ service }) {
         </section>
       )}
 
-      {/* ===== MOVE-IN: Single $50/hr pricing card ===== */}
-      {service.slug === "move-in-move-out-cleaning" && (
+      {/* ===== MOVE-IN / MOVE-OUT: Single pricing card ===== */}
+      {["move-in-cleaning", "move-out-cleaning"].includes(service.slug) && (
         <section className="py-20 bg-white border-b border-neutral-gray/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-7 space-y-5">
-                <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">Our Moving Cleaning Package</h2>
-                <p className="text-neutral-gray text-base leading-relaxed">Moving is stressful enough. Our move cleaning package is designed to handle the deepest scrub of your property so you can focus on settling in or handing over the keys.</p>
+                <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">Our {service.title} Package</h2>
+                <p className="text-neutral-gray text-base leading-relaxed">Moving is stressful enough. Our {service.title.toLowerCase()} package is designed to handle the deepest scrub of your property so you can focus on settling in or handing over the keys.</p>
                 <ul className="space-y-3">
                   {["Deep scrubbing of baseboards, window sills, and outlets","Complete sanitization of all kitchen appliances inside and out","Detailed inside-cabinet and closet dusting","Bathroom scrubbing including behind toilet and under sinks","Available same-day or on short notice"].map((t, i) => (
                     <li key={i} className="flex items-start space-x-3 text-sm text-neutral-gray">
@@ -862,7 +669,7 @@ export default function ServicePageClient({ service }) {
                   className="bg-[#FCFAF7] rounded-3xl p-8 border-2 border-accent-teal shadow-xl max-w-sm w-full space-y-5"
                 >
                   <div className="text-center space-y-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/8 px-3 py-1 rounded-full border border-accent-teal/15">Moving Cleaning</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/8 px-3 py-1 rounded-full border border-accent-teal/15">{service.title}</span>
                     <h3 className="font-display font-black text-4xl text-primary-navy mt-2">$50 <span className="text-base font-semibold text-neutral-gray">/ per hour</span></h3>
                     <p className="text-xs text-neutral-gray">Minimum 2 hours. Our most complete checklist.</p>
                   </div>
@@ -884,36 +691,8 @@ export default function ServicePageClient({ service }) {
         </section>
       )}
 
-      {/* ===== AIRBNB: 3-step onboarding process ===== */}
-      {service.slug === "airbnb-cleaning" && (
-        <section id="airbnb-process" className="py-20 bg-white border-b border-neutral-gray/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="text-center space-y-3 max-w-xl mx-auto">
-              <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">What&apos;s Our Process?</h2>
-              <p className="text-neutral-gray text-sm leading-relaxed">Three simple steps to 5-star turnovers on every guest check-out:</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                { step: "01", title: "Consult with an Airbnb Professional", text: "We review your check-in checklists, laundry rules, staging requirements, key details, and property-specific instructions." },
-                { step: "02", title: "iCal Onboarding & Sync", text: "We sync with your booking calendar (iCal from Airbnb, VRBO etc.) to automatically queue same-day turnovers with no manual scheduling." },
-                { step: "03", title: "Concierge Staging Service", text: "Your dedicated coordinator replenishes toiletries, restages linens, and instantly reports any damage with photo evidence." },
-              ].map((proc, idx) => (
-                <motion.div key={idx}
-                  initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-                  className="bg-[#FCFAF7] rounded-3xl p-8 border border-neutral-gray/15 space-y-4 relative"
-                >
-                  <span className="font-display font-black text-6xl text-accent-teal/15 absolute top-4 right-6">{proc.step}</span>
-                  <h3 className="font-display font-bold text-lg text-primary-navy pt-6">{proc.title}</h3>
-                  <p className="text-sm text-neutral-gray leading-relaxed">{proc.text}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ===== COMMERCIAL: "Did You Know?" Animated Statistics ===== */}
-      {service.slug === "commercial-cleaning" && (
+      {service.slug === "commercial-office-cleaning" && (
         <section id="commercial-stats" className="py-20 bg-[#FCFAF7] border-t border-b border-neutral-gray/10">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center space-y-3">
@@ -1042,7 +821,7 @@ export default function ServicePageClient({ service }) {
             {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-current" />)}
           </div>
           <blockquote className="font-display font-medium text-lg sm:text-xl text-primary-navy italic leading-relaxed max-w-2xl mx-auto">
-            &ldquo;Exceptional clean schedules! The team was on-time, polite, and left our 3-bedroom home looking spotless. The estimate was accurate to the penny!&rdquo;
+            &ldquo;Exceptional clean schedules! The team was on-time, polite, and left our home looking spotless. The estimate was accurate to the penny!&rdquo;
           </blockquote>
           <div>
             <cite className="font-semibold text-accent-teal not-italic text-sm">Maya Patel</cite>

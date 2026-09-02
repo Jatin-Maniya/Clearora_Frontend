@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   MapPin, Phone, User,
   Menu, X, ChevronDown, ChevronRight, Sparkles, CheckCircle2, Mail, Calendar, Home,
-  Star, Plus, Minus, Check
+  Star, Plus, Minus, Check, ShieldCheck
 } from "lucide-react";
 import MultiStepQuoteModal from "./MultiStepQuoteModal";
 
@@ -291,22 +291,10 @@ export default function Navbar() {
       {/* Top Utility Bar */}
       <div className="bg-primary-navy text-clearora-bg text-[11px] sm:text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-neutral-gray/20 block w-full">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
-          {/* Left: Socials */}
-          <div className="flex items-center space-x-6">
-            <div className="flex items-center space-x-3 text-neutral-gray/70">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent-teal-light transition-colors">
-                <FacebookIcon className="w-3.5 h-3.5" />
-              </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent-teal-light transition-colors">
-                <InstagramIcon className="w-3.5 h-3.5" />
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent-teal-light transition-colors">
-                <LinkedinIcon className="w-3.5 h-3.5" />
-              </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent-teal-light transition-colors">
-                <TwitterIcon className="w-3.5 h-3.5" />
-              </a>
-            </div>
+          {/* Left: Trust Badge */}
+          <div className="flex items-center space-x-2 text-white/90">
+            <ShieldCheck className="w-4 h-4 text-accent-teal" />
+            <span className="font-medium tracking-wide">Trusted by 10,000+ customers for spotless, healthy spaces</span>
           </div>
 
           {/* Right: Cities & Login */}
@@ -349,12 +337,12 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
 
-            <div className="h-3 w-px bg-neutral-gray/30"></div>
+            {/* <div className="h-3 w-px bg-neutral-gray/30"></div> */}
 
-            <Link href="/login" className="flex items-center space-x-1.5 hover:text-accent-teal-light transition-colors">
+            {/* <Link href="/login" className="flex items-center space-x-1.5 hover:text-accent-teal-light transition-colors">
               <User className="w-3.5 h-3.5 text-accent-teal" />
               <span>Login</span>
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>
@@ -427,33 +415,29 @@ export default function Navbar() {
                           exit={{ opacity: 0, y: 10 }}
                           className="absolute left-0 mt-2.5 w-64 bg-white border border-neutral-gray/10 rounded-lg shadow-xl py-0 overflow-hidden z-50"
                         >
-                          <Link href="/services/residential-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/residential-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
+                          <Link href="/services/regular-home-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/regular-home-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
                             }`}>
-                            Residential Cleaning
+                            Regular Home Cleaning
                           </Link>
                           <Link href="/services/deep-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/deep-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
                             }`}>
                             Deep Cleaning
                           </Link>
-                          <Link href="/services/move-in-move-out-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/move-in-move-out-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
+                          <Link href="/services/move-in-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/move-in-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
                             }`}>
-                            Move-In / Move-Out Cleaning
+                            Move-In Cleaning
                           </Link>
-                          <Link href="/services/carpet-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/carpet-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
+                          <Link href="/services/move-out-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/move-out-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
                             }`}>
-                            Carpet Cleaning
+                            Move-Out Cleaning
                           </Link>
-                          <Link href="/services/airbnb-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/airbnb-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
+                          <Link href="/services/commercial-office-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/commercial-office-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
                             }`}>
-                            Airbnb Cleaning
+                            Commercial / Office Cleaning
                           </Link>
-                          <Link href="/services/commercial-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/commercial-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
+                          <Link href="/services/recurring-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/recurring-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
                             }`}>
-                            Commercial Cleaning
-                          </Link>
-                          <Link href="/services/homemaking-services" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/homemaking-services" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
-                            }`}>
-                            Homemaking Services
+                            Recurring Cleaning
                           </Link>
                         </motion.div>
                       )}
@@ -578,33 +562,29 @@ export default function Navbar() {
                             <Link href="/services" className="block px-4 py-3 text-xs font-bold uppercase tracking-wider text-neutral-gray hover:text-accent-teal">
                               Services Hub
                             </Link>
-                            <Link href="/services/residential-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/residential-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
+                            <Link href="/services/regular-home-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/regular-home-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
                               }`}>
-                              Residential Cleaning
+                              Regular Home Cleaning
                             </Link>
                             <Link href="/services/deep-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/deep-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
                               }`}>
                               Deep Cleaning
                             </Link>
-                            <Link href="/services/move-in-move-out-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/move-in-move-out-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
+                            <Link href="/services/move-in-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/move-in-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
                               }`}>
-                              Move-In / Move-Out Cleaning
+                              Move-In Cleaning
                             </Link>
-                            <Link href="/services/carpet-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/carpet-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
+                            <Link href="/services/move-out-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/move-out-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
                               }`}>
-                              Carpet Cleaning
+                              Move-Out Cleaning
                             </Link>
-                            <Link href="/services/airbnb-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/airbnb-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
+                            <Link href="/services/commercial-office-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/commercial-office-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
                               }`}>
-                              Airbnb Cleaning
+                              Commercial / Office Cleaning
                             </Link>
-                            <Link href="/services/commercial-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/commercial-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
+                            <Link href="/services/recurring-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/recurring-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
                               }`}>
-                              Commercial Cleaning
-                            </Link>
-                            <Link href="/services/homemaking-services" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/homemaking-services" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
-                              }`}>
-                              Homemaking Services
+                              Recurring Cleaning
                             </Link>
                           </motion.div>
                         )}
