@@ -19,9 +19,25 @@ export default function BookNowFormPage() {
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("Cities");
 
-  // Submitted state
+  // Step 2 states
+  const [bookingDate, setBookingDate] = useState("");
+  const [bookingTime, setBookingTime] = useState("");
+
+  // Navigation states
+  const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [services, setServices] = useState([]);
+  const [price, setPrice] = useState(null);
+
+  // Pre-fill form from URL query parameters (e.g. when clicking Book Now on a service page)
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('bedrooms')) setBedrooms(params.get('bedrooms'));
+      if (params.get('frequency')) setFrequency(params.get('frequency'));
+      if (params.get('price')) setPrice(params.get('price'));
+    }
+  }, []);
 
   useEffect(() => {
     const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
@@ -74,12 +90,25 @@ export default function BookNowFormPage() {
     }));
   };
 
+  const nextStep = () => {
+    if (step === 1) {
+      if (!email || !phone || city === "Cities") {
+        alert("Please fill in your Email, Phone and select a City.");
+        return;
+      }
+      setStep(2);
+    } else if (step === 2) {
+      if (!bookingDate || !bookingTime) {
+        alert("Please select a date and time.");
+        return;
+      }
+      setStep(3);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email || !phone || city === "Cities") {
-      alert("Please fill in your Email, Phone and select a City.");
-      return;
-    }
+    if (step !== 3) return;
     
     try {
       // Find a default service or match based on logic. We'll use "Regular Cleaning" by default.
@@ -101,11 +130,11 @@ export default function BookNowFormPage() {
           property_type: "Residential",
           address_details: city
         },
-        service_id: defaultService.id,
+        service_type: defaultService.name,
         bedrooms: parseInt(bedrooms.replace('+', '')) || 0,
         bathrooms: parseInt(bathrooms.replace('+', '')) || 0,
-        booking_date: new Date().toISOString().split('T')[0],
-        booking_time: "Morning",
+        booking_date: bookingDate,
+        booking_time: bookingTime,
         cleaning_frequency: frequency,
         additional_requirements: `Half Bathrooms: ${halfBathrooms}`
       };
@@ -152,14 +181,14 @@ export default function BookNowFormPage() {
             ].map(s => (
               <div key={s.num} className="flex items-center space-x-1.5 sm:space-x-2">
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${
-                  s.num === 1 
+                  s.num <= step
                     ? "bg-accent-teal text-white" 
                     : "bg-white border border-neutral-gray/20 text-neutral-gray"
                 }`}>
-                  {s.num}
+                  {s.num < step ? <CheckCircle2 className="w-4 h-4" /> : s.num}
                 </div>
                 <span className={`text-[10px] font-bold tracking-wider ${
-                  s.num === 1 ? "text-accent-teal" : "text-neutral-gray"
+                  s.num <= step ? "text-accent-teal" : "text-neutral-gray"
                 }`}>
                   {s.label}
                 </span>
@@ -181,140 +210,249 @@ export default function BookNowFormPage() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6 text-left">
-                <div>
-                  <h3 className="font-display font-black text-2xl text-primary-navy mb-4">
-                    Step 1: How many bedroom and bathrooms do you have?
-                  </h3>
-                  
-                  <div className="space-y-4">
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">BEDROOMS:</label>
-                      <div className="relative">
-                        <select 
-                          value={bedrooms}
-                          onChange={(e) => setBedrooms(e.target.value)}
-                          className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
-                        >
-                          {["1", "2", "3", "4", "5+"].map(n => <option key={n} value={n}>{n}</option>)}
-                        </select>
-                        <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">BATHROOMS:</label>
-                      <div className="relative">
-                        <select 
-                          value={bathrooms}
-                          onChange={(e) => setBathrooms(e.target.value)}
-                          className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
-                        >
-                          {["1", "2", "3", "4+"].map(n => <option key={n} value={n}>{n}</option>)}
-                        </select>
-                        <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">HALF BATHROOMS:</label>
-                      <div className="relative">
-                        <select 
-                          value={halfBathrooms}
-                          onChange={(e) => setHalfBathrooms(e.target.value)}
-                          className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
-                        >
-                          <option>Select the number of half bathrooms</option>
-                          {["0", "1", "2", "3+"].map(n => <option key={n} value={n}>{n}</option>)}
-                        </select>
-                        <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">FREQUENCY:</label>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 border border-accent-teal/20 rounded-xl overflow-hidden shadow-sm">
-                        {[
-                          { id: "One time", label: "One time" },
-                          { id: "Monthly", label: "Monthly - 5% off" },
-                          { id: "Biweekly", label: "Biweekly - 10% off" },
-                          { id: "Weekly", label: "Weekly - 15% off" }
-                        ].map(f => {
-                          const isSelected = frequency === f.id;
-                          return (
-                            <button
-                              key={f.id}
-                              type="button"
-                              onClick={() => setFrequency(f.id)}
-                              className={`px-3 py-4 text-xs font-semibold cursor-pointer border-r border-accent-teal/15 last:border-0 transition-colors ${
-                                isSelected 
-                                  ? "bg-gradient-to-r from-accent-teal to-accent-teal-light text-white" 
-                                  : "bg-white text-primary-navy hover:bg-neutral-gray/5"
-                              }`}
-                            >
-                              {f.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Who You Are Section */}
-                <div className="border-t border-neutral-gray/10 pt-6 space-y-4">
+              <form onSubmit={handleSubmit} className="text-left relative">
+                
+                {/* STEP 1: SERVICE */}
+                <div className={`space-y-6 transition-all duration-300 ${step === 1 ? 'block opacity-100' : 'hidden opacity-0'}`}>
                   <div>
-                    <h3 className="font-display font-black text-2xl text-primary-navy">
-                      Who You Are
+                    <h3 className="font-display font-black text-2xl text-primary-navy mb-4">
+                      Step 1: How many bedrooms and bathrooms do you have?
                     </h3>
-                    <p className="text-neutral-gray text-xs sm:text-sm">
-                      This information will be used to contact you about your service
-                    </p>
+                    
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">BEDROOMS:</label>
+                        <div className="relative">
+                          <select 
+                            value={bedrooms}
+                            onChange={(e) => setBedrooms(e.target.value)}
+                            className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                          >
+                            {["1", "2", "3", "4", "5+"].map(n => <option key={n} value={n}>{n}</option>)}
+                          </select>
+                          <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">BATHROOMS:</label>
+                        <div className="relative">
+                          <select 
+                            value={bathrooms}
+                            onChange={(e) => setBathrooms(e.target.value)}
+                            className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                          >
+                            {["1", "2", "3", "4+"].map(n => <option key={n} value={n}>{n}</option>)}
+                          </select>
+                          <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">HALF BATHROOMS:</label>
+                        <div className="relative">
+                          <select 
+                            value={halfBathrooms}
+                            onChange={(e) => setHalfBathrooms(e.target.value)}
+                            className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                          >
+                            <option>Select the number of half bathrooms</option>
+                            {["0", "1", "2", "3+"].map(n => <option key={n} value={n}>{n}</option>)}
+                          </select>
+                          <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">FREQUENCY:</label>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 border border-accent-teal/20 rounded-xl overflow-hidden shadow-sm">
+                          {[
+                            { id: "One time", label: "One time" },
+                            { id: "Monthly", label: "Monthly - 5% off" },
+                            { id: "Biweekly", label: "Biweekly - 10% off" },
+                            { id: "Weekly", label: "Weekly - 15% off" }
+                          ].map(f => {
+                            const isSelected = frequency === f.id;
+                            return (
+                              <button
+                                key={f.id}
+                                type="button"
+                                onClick={() => setFrequency(f.id)}
+                                className={`px-3 py-4 text-xs font-semibold cursor-pointer border-r border-accent-teal/15 last:border-0 transition-colors ${
+                                  isSelected 
+                                    ? "bg-gradient-to-r from-accent-teal to-accent-teal-light text-white" 
+                                    : "bg-white text-primary-navy hover:bg-neutral-gray/5"
+                                }`}
+                              >
+                                {f.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input 
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Email*"
-                      className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
-                    />
-                    <input 
-                      type="tel"
-                      required
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="Phone*"
-                      className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
-                    />
+                  {/* Who You Are Section */}
+                  <div className="border-t border-neutral-gray/10 pt-6 space-y-4">
+                    <div>
+                      <h3 className="font-display font-black text-2xl text-primary-navy">
+                        Who You Are
+                      </h3>
+                      <p className="text-neutral-gray text-xs sm:text-sm">
+                        This information will be used to contact you about your service
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <input 
+                        type="email"
+                        required={step === 1}
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Email*"
+                        className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
+                      />
+                      <input 
+                        type="tel"
+                        required={step === 1}
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="Phone*"
+                        className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
+                      />
+                    </div>
+
+                    <div className="relative">
+                      <select 
+                        value={city}
+                        onChange={(e) => setCity(e.target.value)}
+                        className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal cursor-pointer appearance-none shadow-sm font-semibold"
+                      >
+                        <option value="Cities" disabled>Please select a city</option>
+                        {["London", "Edinburgh", "Bristol", "York", "Manchester"].map(c => (
+                          <option key={c} value={c}>{c}</option>
+                        ))}
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    </div>
                   </div>
 
-                  <div className="relative">
-                    <select 
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal cursor-pointer appearance-none shadow-sm font-semibold"
+                  <div className="flex justify-start pt-4">
+                    <button
+                      type="button"
+                      onClick={nextStep}
+                      className="bg-gradient-to-r from-accent-teal to-accent-teal-light hover:from-primary-navy hover:to-primary-navy text-white font-bold px-8 py-4 rounded-full text-sm shadow-md shadow-accent-teal/20 hover:shadow-none transition-all cursor-pointer border-0 outline-none flex items-center space-x-2"
                     >
-                      <option value="Cities" disabled>Please select a city</option>
-                      {["London", "Edinburgh", "Bristol", "York", "Manchester"].map(c => (
-                        <option key={c} value={c}>{c}</option>
-                      ))}
-                    </select>
-                    <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <span>Next Step</span>
+                      <span>&rarr;</span>
+                    </button>
                   </div>
                 </div>
 
-                {/* Submit Button (Aligned to the Left) */}
-                <div className="flex justify-start pt-4">
-                  <button
-                    type="submit"
-                    className="bg-gradient-to-r from-accent-teal to-accent-teal-light hover:from-primary-navy hover:to-primary-navy text-white font-bold px-8 py-4 rounded-full text-sm shadow-md shadow-accent-teal/20 hover:shadow-none transition-all cursor-pointer border-0 outline-none flex items-center space-x-2"
-                  >
-                    <span>Get Your Quote Now</span>
-                    <span>&rarr;</span>
-                  </button>
+                {/* STEP 2: DATE & EXTRAS */}
+                <div className={`space-y-6 transition-all duration-300 ${step === 2 ? 'block opacity-100' : 'hidden opacity-0'}`}>
+                  <div>
+                    <h3 className="font-display font-black text-2xl text-primary-navy mb-4">
+                      Step 2: Choose Date & Time
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">SERVICE DATE:</label>
+                        <input 
+                          type="date"
+                          required={step === 2}
+                          value={bookingDate}
+                          onChange={(e) => setBookingDate(e.target.value)}
+                          className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">ARRIVAL TIME:</label>
+                        <div className="relative">
+                          <select 
+                            required={step === 2}
+                            value={bookingTime}
+                            onChange={(e) => setBookingTime(e.target.value)}
+                            className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                          >
+                            <option value="" disabled>Select Arrival Time</option>
+                            <option value="Morning (8AM - 12PM)">Morning (8AM - 12PM)</option>
+                            <option value="Afternoon (12PM - 4PM)">Afternoon (12PM - 4PM)</option>
+                          </select>
+                          <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between pt-4 border-t border-neutral-gray/10">
+                    <button
+                      type="button"
+                      onClick={() => setStep(1)}
+                      className="text-neutral-gray font-bold px-6 py-4 rounded-full text-sm hover:bg-neutral-gray/10 transition-all cursor-pointer flex items-center space-x-2"
+                    >
+                      <span>&larr;</span>
+                      <span>Back</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={nextStep}
+                      className="bg-gradient-to-r from-accent-teal to-accent-teal-light hover:from-primary-navy hover:to-primary-navy text-white font-bold px-8 py-4 rounded-full text-sm shadow-md shadow-accent-teal/20 hover:shadow-none transition-all cursor-pointer border-0 outline-none flex items-center space-x-2"
+                    >
+                      <span>Next Step</span>
+                      <span>&rarr;</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* STEP 3: PAYMENT / SUMMARY */}
+                <div className={`space-y-6 transition-all duration-300 ${step === 3 ? 'block opacity-100' : 'hidden opacity-0'}`}>
+                  <div>
+                    <h3 className="font-display font-black text-2xl text-primary-navy mb-4">
+                      Step 3: Confirm Booking
+                    </h3>
+                    <div className="bg-white border border-accent-teal/20 rounded-2xl p-5 shadow-sm space-y-3 text-sm text-primary-navy">
+                      <div className="flex justify-between pb-3 border-b border-neutral-gray/10">
+                        <span className="font-bold text-neutral-gray">Property</span>
+                        <span className="font-semibold text-right">{bedrooms} Bed, {bathrooms} Bath in {city}</span>
+                      </div>
+                      <div className="flex justify-between pb-3 border-b border-neutral-gray/10">
+                        <span className="font-bold text-neutral-gray">Schedule</span>
+                        <span className="font-semibold text-right">{bookingDate || "TBD"} at {bookingTime || "TBD"} ({frequency})</span>
+                      </div>
+                      {price && (
+                        <div className="flex justify-between pb-3 border-b border-neutral-gray/10">
+                          <span className="font-bold text-neutral-gray">Estimated Total</span>
+                          <span className="font-black text-accent-teal">${price}</span>
+                        </div>
+                      )}
+                      <div className="flex justify-between">
+                        <span className="font-bold text-neutral-gray">Contact</span>
+                        <span className="font-semibold text-right">{email}<br/>{phone}</span>
+                      </div>
+                    </div>
+                    <p className="text-xs text-neutral-gray mt-4 text-center">Payment will be collected securely after service completion.</p>
+                  </div>
+
+                  <div className="flex justify-between pt-4 border-t border-neutral-gray/10">
+                    <button
+                      type="button"
+                      onClick={() => setStep(2)}
+                      className="text-neutral-gray font-bold px-6 py-4 rounded-full text-sm hover:bg-neutral-gray/10 transition-all cursor-pointer flex items-center space-x-2"
+                    >
+                      <span>&larr;</span>
+                      <span>Back</span>
+                    </button>
+                    <button
+                      type="submit"
+                      className="bg-gradient-to-r from-accent-teal to-accent-teal-light hover:from-primary-navy hover:to-primary-navy text-white font-bold px-8 py-4 rounded-full text-sm shadow-md shadow-accent-teal/20 hover:shadow-none transition-all cursor-pointer border-0 outline-none flex items-center space-x-2"
+                    >
+                      <CheckCircle2 className="w-5 h-5" />
+                      <span>Complete Booking</span>
+                    </button>
+                  </div>
                 </div>
               </form>
             )}

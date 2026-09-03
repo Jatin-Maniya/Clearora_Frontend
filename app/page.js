@@ -411,21 +411,7 @@ export default function HomePage() {
             </motion.div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-16">
-            <Link 
-              href="/#faq" 
-              className="inline-flex justify-center items-center font-semibold text-primary-navy hover:text-accent-teal transition-colors px-8 py-3.5 border border-primary-navy/10 rounded-full bg-white hover:bg-clearora-bg shadow-sm text-sm"
-            >
-              Learn More
-            </Link>
-            <button 
-              onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
-              className="premium-button bg-primary-navy hover:bg-neutral-gray text-white font-semibold px-8 py-3.5 rounded-full transition-colors shadow-premium text-sm cursor-pointer animate-pulse-slow"
-            >
-              Get a Free Quote
-            </button>
-          </div>
+
 
         </div>
       </section>

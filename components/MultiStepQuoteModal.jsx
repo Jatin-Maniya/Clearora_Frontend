@@ -80,8 +80,8 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
         property_type: formData.propertyType
       },
       service_type: formData.serviceType,
-      bedrooms: formData.bedrooms,
-      bathrooms: formData.bathrooms,
+      bedrooms: parseInt(formData.bedrooms) || 0,
+      bathrooms: parseInt(formData.bathrooms) || 0,
       preferred_date: formData.date,
       preferred_time: formData.time,
       cleaning_frequency: formData.frequency,

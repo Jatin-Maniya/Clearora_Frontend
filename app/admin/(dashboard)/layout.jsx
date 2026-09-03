@@ -24,7 +24,7 @@ export default function AdminDashboardLayout({ children }) {
   const handleLogout = async () => {
     try {
       const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
-      await fetch(`${apiBase}/auth/logout`, { method: "POST" });
+      await fetch(`${apiBase}/auth/logout`, { method: "POST", credentials: "include" });
       router.push("/admin/login");
     } catch (err) {
       console.error(err);

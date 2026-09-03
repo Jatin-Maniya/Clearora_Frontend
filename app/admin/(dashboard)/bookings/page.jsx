@@ -2,6 +2,47 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { ChevronDown, Check } from "lucide-react";
+
+function StatusDropdown({ status, onChange }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const options = ["New", "Contacted", "Confirmed", "Completed", "Cancelled"];
+
+  return (
+    <div className="relative inline-block text-left w-full">
+      <button 
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center justify-between w-[130px] bg-white border border-gray-200 hover:border-gray-300 px-3 py-2 text-sm rounded-lg shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-accent-teal/20"
+      >
+        <span className="text-gray-700 font-medium">{status}</span>
+        <ChevronDown className="w-4 h-4 text-gray-400" />
+      </button>
+      
+      {isOpen && (
+        <>
+          <div className="fixed inset-0 z-10" onClick={() => setIsOpen(false)}></div>
+          <div className="absolute left-0 mt-2 w-36 bg-white rounded-xl shadow-lg border border-gray-100 z-20 py-1 overflow-hidden origin-top-left animate-in fade-in zoom-in-95 duration-100">
+            {options.map((opt) => (
+              <button
+                key={opt}
+                onClick={() => {
+                  onChange(opt);
+                  setIsOpen(false);
+                }}
+                className={`w-full text-left px-3 py-2 text-sm flex items-center justify-between transition-colors ${
+                  status === opt ? "bg-accent-teal/5 text-accent-teal font-semibold" : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                }`}
+              >
+                {opt}
+                {status === opt && <Check className="w-4 h-4" />}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export default function AdminBookings() {
   const [bookings, setBookings] = useState([]);
@@ -107,17 +148,10 @@ export default function AdminBookings() {
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      <select 
-                        value={booking.status}
-                        onChange={(e) => updateStatus(booking.id, e.target.value)}
-                        className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-accent-teal focus:border-accent-teal sm:text-sm rounded-md"
-                      >
-                        <option value="New">New</option>
-                        <option value="Contacted">Contacted</option>
-                        <option value="Confirmed">Confirmed</option>
-                        <option value="Completed">Completed</option>
-                        <option value="Cancelled">Cancelled</option>
-                      </select>
+                      <StatusDropdown 
+                        status={booking.status}
+                        onChange={(newStatus) => updateStatus(booking.id, newStatus)}
+                      />
                     </td>
                   </tr>
                 ))}

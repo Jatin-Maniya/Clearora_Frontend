@@ -419,9 +419,44 @@ export default function ServicePageClient({ service }) {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    router.push("/book-now/thank-you");
+    
+    const payload = {
+      customer: {
+        full_name: (formData.firstName || formData.lastName) ? `${formData.firstName} ${formData.lastName}` : (formData.contactPerson || "Website User"),
+        email: formData.email,
+        phone: formData.phone
+      },
+      address: {
+        postal_code: formData.city || "London",
+        property_type: formData.organization || "Residential"
+      },
+      service_type: service.title,
+      bedrooms: parseInt(formData.bedrooms) || 0,
+      bathrooms: parseInt(formData.bathrooms) || 0,
+      cleaning_frequency: formData.frequency || "One-Time"
+    };
+
+    try {
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://localhost:5000/api`;
+      const response = await fetch(`${apiBase}/quotes`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (response.ok) {
+        router.push("/book-now/thank-you");
+      } else {
+        const errorData = await response.json();
+        console.error("Submission error:", errorData);
+        alert("Error submitting request. Please try again.");
+      }
+    } catch (error) {
+      console.error("Fetch error:", error);
+      alert("Network error. Please check your connection.");
+    }
   };
 
   const [selectedPkgTab, setSelectedPkgTab] = useState(0);
@@ -635,7 +670,20 @@ export default function ServicePageClient({ service }) {
                     </div>
                     <p className="text-xs text-neutral-gray leading-relaxed">{pkg.desc}</p>
                   </div>
-                  <button onClick={handleSubmit} className={`w-full ${pkg.btnColor} hover:bg-primary-navy text-white font-semibold py-2.5 rounded-xl transition-colors text-xs cursor-pointer`}>
+                  <button 
+                    onClick={() => {
+                      const bedsStr = (selectedPkgTab + 1) >= 5 ? "5+" : (selectedPkgTab + 1).toString();
+                      const freqStr = pkg.label === "One Time" ? "One time" : pkg.label;
+                      const searchParams = new URLSearchParams({
+                        service: service.slug || "regular-cleaning",
+                        bedrooms: bedsStr,
+                        frequency: freqStr,
+                        price: pkg.price.toString()
+                      });
+                      router.push(`/book-now/form?${searchParams.toString()}`);
+                    }} 
+                    className={`w-full ${pkg.btnColor} hover:bg-primary-navy text-white font-semibold py-2.5 rounded-xl transition-colors text-xs cursor-pointer`}
+                  >
                     Book Now
                   </button>
                 </motion.div>
@@ -681,7 +729,7 @@ export default function ServicePageClient({ service }) {
                       </li>
                     ))}
                   </ul>
-                  <button onClick={handleSubmit} className="w-full bg-accent-teal hover:bg-primary-navy text-white font-semibold py-3.5 rounded-xl transition-colors cursor-pointer text-sm shadow">
+                  <button onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))} className={`w-full bg-accent-teal hover:bg-primary-navy text-white font-semibold py-3 rounded-xl transition-colors text-sm cursor-pointer`}>
                     Book Move Clean
                   </button>
                 </motion.div>
