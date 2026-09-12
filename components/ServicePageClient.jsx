@@ -665,7 +665,7 @@ export default function ServicePageClient({ service }) {
                       {pkg.discount && <span className="text-xs font-bold text-emerald-600">{pkg.discount}</span>}
                     </div>
                     <div>
-                      <span className="font-display font-black text-3xl text-primary-navy">${pkg.price}</span>
+                      <span className="font-display font-black text-3xl text-primary-navy">£{pkg.price}</span>
                       <span className="text-xs text-neutral-gray ml-1">/ visit</span>
                     </div>
                     <p className="text-xs text-neutral-gray leading-relaxed">{pkg.desc}</p>
@@ -718,7 +718,7 @@ export default function ServicePageClient({ service }) {
                 >
                   <div className="text-center space-y-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/8 px-3 py-1 rounded-full border border-accent-teal/15">{service.title}</span>
-                    <h3 className="font-display font-black text-4xl text-primary-navy mt-2">$50 <span className="text-base font-semibold text-neutral-gray">/ per hour</span></h3>
+                    <h3 className="font-display font-black text-4xl text-primary-navy mt-2">£50 <span className="text-base font-semibold text-neutral-gray">/ per hour</span></h3>
                     <p className="text-xs text-neutral-gray">Minimum 2 hours. Our most complete checklist.</p>
                   </div>
                   <ul className="space-y-3 border-t border-b border-neutral-gray/10 py-5">

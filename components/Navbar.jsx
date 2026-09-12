@@ -197,19 +197,17 @@ export default function Navbar() {
     // Determine city selection modal visibility based on first-visit vs refresh on subpages
     if (typeof window !== "undefined") {
       const savedCity = localStorage.getItem("clearora_city");
-      if (savedCity) {
+      if (savedCity && savedCity !== "Cities") {
         setSelectedCity(savedCity);
         setQuoteForm(prev => ({ ...prev, city: savedCity }));
-        if (pathname === "/") {
-          setShowFirstVisitModal(true);
-        } else {
-          setShowFirstVisitModal(false);
-        }
+        setShowFirstVisitModal(false);
       } else {
         setSelectedCity("Cities");
         setQuoteForm(prev => ({ ...prev, city: "Cities" }));
         // First visit to the site: always show popup
-        setShowFirstVisitModal(true);
+        if (pathname === "/") {
+          setShowFirstVisitModal(true);
+        }
       }
     }
 
@@ -263,7 +261,14 @@ export default function Navbar() {
     setCitiesDropdownOpen(false);
     setCitiesNavDropdownOpen(false);
     if (pathname === "/") {
-      setShowFirstVisitModal(true);
+      const savedCity = typeof window !== "undefined" ? localStorage.getItem("clearora_city") : null;
+      if (!savedCity || savedCity === "Cities") {
+        setShowFirstVisitModal(true);
+      } else {
+        setShowFirstVisitModal(false);
+      }
+    } else {
+      setShowFirstVisitModal(false);
     }
   }, [pathname]);
 
@@ -349,8 +354,8 @@ export default function Navbar() {
 
       {/* Main Navigation Bar */}
       <header ref={navRef} className={`sticky top-0 z-40 w-full transition-all duration-300 ${scrolled
-          ? "bg-white/60 shadow-[0_8px_32px_rgba(0,0,0,0.04)] backdrop-blur-xl border-b border-white/50"
-          : "bg-[#FCFAF7]/80 backdrop-blur-md border-b border-transparent"
+        ? "bg-white/60 shadow-[0_8px_32px_rgba(0,0,0,0.04)] backdrop-blur-xl border-b border-white/50"
+        : "bg-[#FCFAF7]/80 backdrop-blur-md border-b border-transparent"
         }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
@@ -358,10 +363,10 @@ export default function Navbar() {
             <div className="flex-shrink-0 flex items-center">
               <Link href="/" className="flex items-center space-x-3 group">
                 <div className="w-12 h-12 overflow-hidden flex items-center justify-center group-hover:scale-105 transition-transform">
-                  <img src="/logo001.png" alt="Clearora Logo" className="w-full h-full object-contain" />
+                  <img src="/logo001.webp" alt="Clearora Logo" className="w-full h-full object-contain" />
                 </div>
                 <div className="h-8 flex items-center group-hover:opacity-80 transition-opacity">
-                  <img src="/logo002.png" alt="Clearora" className="h-full w-auto object-contain" />
+                  <img src="/logo002.webp" alt="Clearora" className="h-full w-auto object-contain" />
                 </div>
               </Link>
             </div>
@@ -497,8 +502,8 @@ export default function Navbar() {
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className={`w-9 h-9 flex items-center justify-center rounded-md border transition-colors cursor-pointer focus:outline-none ${mobileMenuOpen
-                    ? "bg-accent-teal border-accent-teal text-white"
-                    : "bg-white border-neutral-gray/20 text-primary-navy hover:bg-neutral-gray/5"
+                  ? "bg-accent-teal border-accent-teal text-white"
+                  : "bg-white border-neutral-gray/20 text-primary-navy hover:bg-neutral-gray/5"
                   }`}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -522,8 +527,8 @@ export default function Navbar() {
                 <Link
                   href="/"
                   className={`px-6 py-4 font-bold text-sm tracking-wide transition-all ${pathname === "/"
-                      ? "bg-accent-teal text-white"
-                      : "text-primary-navy hover:bg-neutral-gray/5"
+                    ? "bg-accent-teal text-white"
+                    : "text-primary-navy hover:bg-neutral-gray/5"
                     }`}
                 >
                   Home

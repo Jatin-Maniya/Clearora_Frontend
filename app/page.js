@@ -4,20 +4,20 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
-import { 
+import {
   Sparkles, Check, X, Shield, Calendar, Clock, Smile, ChevronDown,
   Home, RefreshCw, Layers, Award, Star, ThumbsUp, Send, CheckCircle2, ChevronRight
 } from "lucide-react";
 import Testimonials from "@/components/Testimonials";
 
-import bathroomBefore from "@/assets/before/bathroom_before.png";
-import bathroomAfter from "@/assets/after/bathroom_after.png";
-import kitchenBefore from "@/assets/before/kitchen_before.png";
-import kitchenAfter from "@/assets/after/kitchen_after.png";
-import livingBefore from "@/assets/before/living_before.png";
-import livingAfter from "@/assets/after/living_after.png";
-import officeBefore from "@/assets/before/office_before.png";
-import officeAfter from "@/assets/after/office_after.png";
+import bathroomBefore from "@/assets/before/bathroom_before.webp";
+import bathroomAfter from "@/assets/after/bathroom_after.webp";
+import kitchenBefore from "@/assets/before/kitchen_before.webp";
+import kitchenAfter from "@/assets/after/kitchen_after.webp";
+import livingBefore from "@/assets/before/living_before.webp";
+import livingAfter from "@/assets/after/living_after.webp";
+import officeBefore from "@/assets/before/office_before.webp";
+import officeAfter from "@/assets/after/office_after.webp";
 
 // Mock FAQ list
 const FAQ_ITEMS = [
@@ -113,10 +113,10 @@ export default function HomePage() {
   // Animation variants
   const fadeUpVariant = {
     hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.6, ease: "easeOut" } 
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" }
     }
   };
 
@@ -132,31 +132,31 @@ export default function HomePage() {
 
   const cardVariant = {
     hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.5, ease: "easeOut" } 
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5, ease: "easeOut" }
     }
   };
 
   return (
     <div className="relative">
-      
+
       {/* 1. Hero Section (Centered Full-Width Image Layout) */}
       <section className="relative min-h-[70vh] flex items-center bg-primary-navy py-24 overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
-            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=1600" 
-            alt="Pristine cleaned home interior" 
+          <img
+            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=1600"
+            alt="Pristine cleaned home interior"
             className="w-full h-full object-cover object-center opacity-45"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-primary-navy via-primary-navy/80 to-transparent"></div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <motion.div 
+          <motion.div
             initial="hidden"
             animate="visible"
             variants={{
@@ -174,11 +174,11 @@ export default function HomePage() {
               <span>Premium Quality Cleaning</span>
             </motion.div>
 
-            <motion.h1 
-              variants={fadeUpVariant} 
+            <motion.h1
+              variants={fadeUpVariant}
               className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-white"
             >
-              A Cleaner Home.<br/>
+              A Cleaner Home.<br />
               <span className="relative inline-block pb-1.5 whitespace-nowrap mt-2">
                 <span>A Clearer Life.</span>
                 <svg className="absolute left-0 -bottom-1 w-full h-[8px] text-accent-teal-light overflow-visible pointer-events-none" viewBox="0 0 100 10" preserveAspectRatio="none">
@@ -190,9 +190,9 @@ export default function HomePage() {
                     fill="none"
                     variants={{
                       hidden: { pathLength: 0 },
-                      visible: { 
-                        pathLength: 1, 
-                        transition: { duration: 1, delay: 0.8, ease: "easeOut" } 
+                      visible: {
+                        pathLength: 1,
+                        transition: { duration: 1, delay: 0.8, ease: "easeOut" }
                       }
                     }}
                   />
@@ -200,8 +200,8 @@ export default function HomePage() {
               </span>
             </motion.h1>
 
-            <motion.p 
-              variants={fadeUpVariant} 
+            <motion.p
+              variants={fadeUpVariant}
               className="text-clearora-bg/90 text-base sm:text-lg leading-relaxed max-w-xl"
             >
               Professional, reliable, and thorough cleaning services designed to bring order back into your home, so you can focus on what matters most.
@@ -209,7 +209,7 @@ export default function HomePage() {
 
             {/* CTA & Trust Badges */}
             <motion.div variants={fadeUpVariant} className="flex flex-col sm:flex-row gap-4 pt-2 relative z-20">
-              <motion.button 
+              <motion.button
                 whileHover={{ scale: 1.03, boxShadow: "0 10px 20px -5px rgba(13, 148, 136, 0.4)" }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
@@ -217,8 +217,8 @@ export default function HomePage() {
               >
                 Get a Free Quote
               </motion.button>
-              <Link 
-                href="/#services" 
+              <Link
+                href="/#services"
                 className="inline-flex justify-center items-center font-semibold text-white hover:text-accent-teal-light transition-colors px-6 py-4 border border-white/20 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20"
               >
                 Explore Services
@@ -227,7 +227,7 @@ export default function HomePage() {
           </motion.div>
 
           {/* Floating Elements (Hidden on mobile) */}
-          <motion.div 
+          <motion.div
             animate={{ y: [0, -15, 0] }}
             transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
             className="absolute top-32 right-[8%] hidden lg:flex items-center space-x-4 bg-white/10 backdrop-blur-md border border-white/20 text-white rounded-2xl p-5 shadow-2xl z-10"
@@ -241,7 +241,7 @@ export default function HomePage() {
             </div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             animate={{ y: [0, 15, 0] }}
             transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
             className="absolute bottom-16 right-[18%] hidden lg:flex items-center space-x-4 bg-white/10 backdrop-blur-md border border-white/20 text-white rounded-2xl p-5 shadow-2xl z-10"
@@ -297,11 +297,10 @@ export default function HomePage() {
                   <button
                     key={city}
                     onClick={() => handleCityChangeClick(city)}
-                    className={`px-5 py-2.5 rounded-full text-xs font-bold tracking-wide transition-all border cursor-pointer flex items-center space-x-1.5 ${
-                      activeCity === city
+                    className={`px-5 py-2.5 rounded-full text-xs font-bold tracking-wide transition-all border cursor-pointer flex items-center space-x-1.5 ${activeCity === city
                         ? "bg-gradient-to-r from-accent-teal to-accent-teal-light border-transparent text-white shadow-md shadow-accent-teal/20"
                         : "bg-clearora-bg border-neutral-gray/10 hover:border-accent-teal/40 hover:text-accent-teal text-neutral-gray"
-                    }`}
+                      }`}
                   >
                     <span>{city}</span>
                   </button>
@@ -315,7 +314,7 @@ export default function HomePage() {
       {/* How Our Cleaning Services Work */}
       <section className="bg-clearora-bg py-20 md:py-24 border-t border-b border-accent-teal/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/5 px-3 py-1 rounded-full border border-accent-teal/10">
@@ -332,16 +331,16 @@ export default function HomePage() {
           {/* Cards Grid */}
           <div className="relative z-10">
 
-            <motion.div 
+            <motion.div
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
             >
-              
+
               {/* Step 1 */}
-              <motion.div 
+              <motion.div
                 variants={cardVariant}
                 whileHover={{ y: -8, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.05)" }}
                 className="bg-white rounded-3xl p-6 border border-accent-teal/5 shadow-md flex flex-col items-center text-center relative group"
@@ -358,7 +357,7 @@ export default function HomePage() {
               </motion.div>
 
               {/* Step 2 */}
-              <motion.div 
+              <motion.div
                 variants={cardVariant}
                 whileHover={{ y: -8, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.05)" }}
                 className="bg-white rounded-3xl p-6 border border-accent-teal/5 shadow-md flex flex-col items-center text-center relative group"
@@ -375,7 +374,7 @@ export default function HomePage() {
               </motion.div>
 
               {/* Step 3 */}
-              <motion.div 
+              <motion.div
                 variants={cardVariant}
                 whileHover={{ y: -8, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.05)" }}
                 className="bg-white rounded-3xl p-6 border border-accent-teal/5 shadow-md flex flex-col items-center text-center relative group"
@@ -392,7 +391,7 @@ export default function HomePage() {
               </motion.div>
 
               {/* Step 4 */}
-              <motion.div 
+              <motion.div
                 variants={cardVariant}
                 whileHover={{ y: -8, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.05)" }}
                 className="bg-white rounded-3xl p-6 border border-accent-teal/5 shadow-md flex flex-col items-center text-center relative group"
@@ -420,13 +419,13 @@ export default function HomePage() {
       <section className="bg-clearora-bg py-20 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
+
             {/* Left: Professional image of maid cleaning */}
             <div className="lg:col-span-5 relative order-last lg:order-first">
               <div className="relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-video lg:aspect-square shadow-xl border-4 border-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img 
-                  src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&q=80&w=800" 
+                <img
+                  src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&q=80&w=800"
                   alt="Clearora professional maid dusting a clean shelf"
                   className="object-cover w-full h-full"
                 />
@@ -468,7 +467,7 @@ export default function HomePage() {
                 We handle the dust, sanitation, and grime using our highly vetted team, so you can claim back your weekends. Whether you need a standard home sweep, a seasonal deep clean, or an Airbnb guest turnover, Clearora ensures top-notch quality on every single call.
               </p>
               <div className="pt-2">
-                <button 
+                <button
                   onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
                   className="bg-primary-navy hover:bg-neutral-gray text-white font-semibold px-8 py-3.5 rounded-full transition-colors shadow-md text-sm cursor-pointer"
                 >
@@ -484,7 +483,7 @@ export default function HomePage() {
       {/* 3. Our Cleaning Services Grid */}
       <section id="services" className="bg-[#FCFAF7] py-20 border-t border-b border-accent-teal/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Complete Cleaning Solutions</span>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
@@ -495,21 +494,21 @@ export default function HomePage() {
             </p>
           </div>
 
-          <motion.div 
+          <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
-            
+
             {/* Card 1: Regular Cleaning */}
             <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
               <div>
                 <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&q=80&w=500" 
+                  <img
+                    src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&q=80&w=500"
                     alt="Regular home cleaning service"
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                   />
@@ -525,7 +524,7 @@ export default function HomePage() {
                   Standard upkeep and sanitation to maintain your home&apos;s sparkle and comfort. Ideal for busy families and professionals.
                 </p>
               </div>
-              <button 
+              <button
                 onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
                 className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
               >
@@ -539,8 +538,8 @@ export default function HomePage() {
               <div>
                 <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=500" 
+                  <img
+                    src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=500"
                     alt="Deep kitchen scrubbing with supplies"
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                   />
@@ -553,7 +552,7 @@ export default function HomePage() {
                   A comprehensive, detail-oriented scrubbing that targets built-up dirt, grime, and hard-to-reach areas. Perfect for seasonal resets.
                 </p>
               </div>
-              <button 
+              <button
                 onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
                 className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
               >
@@ -567,8 +566,8 @@ export default function HomePage() {
               <div>
                 <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=500" 
+                  <img
+                    src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=500"
                     alt="Empty cleaned apartment room ready to move in"
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                   />
@@ -581,7 +580,7 @@ export default function HomePage() {
                   Start fresh in your new home. We sanitize everything from inside cabinets to baseboards so your new space is pristine.
                 </p>
               </div>
-              <button 
+              <button
                 onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
                 className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
               >
@@ -595,8 +594,8 @@ export default function HomePage() {
               <div>
                 <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=500" 
+                  <img
+                    src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=500"
                     alt="Move out cleaning"
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                   />
@@ -609,7 +608,7 @@ export default function HomePage() {
                   Leave your old space spotless. Our thorough move-out service ensures you meet landlord requirements and secure your deposit.
                 </p>
               </div>
-              <button 
+              <button
                 onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
                 className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
               >
@@ -623,8 +622,8 @@ export default function HomePage() {
               <div>
                 <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600" 
+                  <img
+                    src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600"
                     alt="Commercial office cleaning"
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                   />
@@ -637,7 +636,7 @@ export default function HomePage() {
                   Customizable corporate sanitization routines that promote a clean, healthy, and highly productive workspace for your team.
                 </p>
               </div>
-              <button 
+              <button
                 onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
                 className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
               >
@@ -651,8 +650,8 @@ export default function HomePage() {
               <div>
                 <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=500" 
+                  <img
+                    src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=500"
                     alt="Recurring routine cleaning"
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                   />
@@ -665,7 +664,7 @@ export default function HomePage() {
                   Set it and forget it. Weekly, bi-weekly, or monthly cleaning schedules tailored to your lifestyle with dedicated cleaners.
                 </p>
               </div>
-              <button 
+              <button
                 onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
                 className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
               >
@@ -713,7 +712,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
+
             {/* Feature 1 */}
             <div className="space-y-4 bg-white p-6 rounded-2xl border border-accent-teal/5 hover:border-accent-teal/20 hover:shadow-md transition-all duration-300">
               <div className="w-12 h-12 rounded-xl bg-accent-teal/10 flex items-center justify-center text-accent-teal">
@@ -788,13 +787,13 @@ export default function HomePage() {
       <section className="bg-[#FCFAF7] py-20 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            
+
             {/* Left: Image */}
             <div className="relative">
               <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-xl border-4 border-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img 
-                  src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&q=80&w=800" 
+                <img
+                  src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&q=80&w=800"
                   alt="Clearora cleaner sanitizing surfaces with cloth"
                   className="object-cover w-full h-full"
                 />
@@ -818,7 +817,7 @@ export default function HomePage() {
                 We back every single appointment with our 100% Satisfaction Guarantee. If you notice any area that was overlooked or not cleaned to your exact satisfaction, contact us within 24 hours and we will send a team back to re-clean it immediately, completely free of charge.
               </p>
               <div className="pt-4">
-                <motion.button 
+                <motion.button
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => setPageQuoteOpen(true)}
@@ -887,7 +886,7 @@ export default function HomePage() {
             </div>
             <div className="text-center">
               <p className="text-neutral-gray text-sm mb-6">Estimated Time: <span className="font-bold text-accent-teal text-lg">2 - 3 Hours</span></p>
-              <button 
+              <button
                 onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
                 className="bg-primary-navy hover:bg-neutral-gray text-white font-semibold px-8 py-3.5 rounded-full transition-colors shadow-md text-sm cursor-pointer w-full sm:w-auto"
               >
@@ -912,7 +911,7 @@ export default function HomePage() {
               See the difference our professional cleaning teams can make in your space.
             </p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Kitchen */}
             <div className="bg-white/5 rounded-3xl p-6 border border-white/10">
@@ -985,7 +984,7 @@ export default function HomePage() {
       {/* 8. FAQ Accordion */}
       <section id="faq" className="bg-[#FCFAF7] py-20">
         <div className="max-w-4xl mx-auto px-4">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Got Questions?</span>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
@@ -1000,7 +999,7 @@ export default function HomePage() {
             {FAQ_ITEMS.map((item, index) => {
               const isOpen = activeFaq === index;
               return (
-                <div 
+                <div
                   key={index}
                   className="bg-white rounded-xl border border-accent-teal/5 overflow-hidden shadow-sm hover:shadow transition-shadow"
                 >
@@ -1011,9 +1010,8 @@ export default function HomePage() {
                     <span className="font-display font-semibold text-base sm:text-lg text-primary-navy pr-4">
                       {item.q}
                     </span>
-                    <ChevronDown className={`w-5 h-5 text-accent-teal flex-shrink-0 transition-transform duration-300 ${
-                      isOpen ? "transform rotate-180" : ""
-                    }`} />
+                    <ChevronDown className={`w-5 h-5 text-accent-teal flex-shrink-0 transition-transform duration-300 ${isOpen ? "transform rotate-180" : ""
+                      }`} />
                   </button>
 
                   <AnimatePresence initial={false}>
@@ -1038,20 +1036,20 @@ export default function HomePage() {
       </section>
 
       {/* 9. What Defines Clearora (3-Column Value Props with Parallax Background) */}
-      <section 
+      <section
         ref={whatDefinesRef}
         className="relative py-24 md:py-28 overflow-hidden border-t border-b border-accent-teal/5"
       >
         {/* Parallax Background Image */}
         <div className="absolute inset-0 z-0 overflow-hidden">
-          <motion.div 
+          <motion.div
             style={{ y: yBg, scale: scaleBg }}
             className="absolute top-[-10%] left-0 w-full h-[120%]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
-              src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&q=80&w=1600" 
-              alt="Clearora professional cleaning equipment and sanitization background" 
+            <img
+              src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&q=80&w=1600"
+              alt="Clearora professional cleaning equipment and sanitization background"
               className="w-full h-full object-cover"
             />
           </motion.div>
@@ -1060,7 +1058,7 @@ export default function HomePage() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-teal-light bg-white/10 px-3 py-1 rounded-full border border-white/10">
               Our Core Focus
@@ -1073,16 +1071,16 @@ export default function HomePage() {
             </p>
           </div>
 
-          <motion.div 
+          <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: false, margin: "-100px" }}
             className="grid grid-cols-1 lg:grid-cols-3 gap-8"
           >
-            
+
             {/* Prop 1 */}
-            <motion.div 
+            <motion.div
               variants={cardVariant}
               whileHover={{ y: -8, scale: 1.02 }}
               className="flex gap-4 items-start bg-white/10 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-white/15 hover:border-accent-teal/40 hover:bg-white/15 transition-all duration-500 shadow-lg group cursor-default"
@@ -1099,7 +1097,7 @@ export default function HomePage() {
             </motion.div>
 
             {/* Prop 2 */}
-            <motion.div 
+            <motion.div
               variants={cardVariant}
               whileHover={{ y: -8, scale: 1.02 }}
               className="flex gap-4 items-start bg-white/10 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-white/15 hover:border-accent-teal/40 hover:bg-white/15 transition-all duration-500 shadow-lg group cursor-default"
@@ -1116,7 +1114,7 @@ export default function HomePage() {
             </motion.div>
 
             {/* Prop 3 */}
-            <motion.div 
+            <motion.div
               variants={cardVariant}
               whileHover={{ y: -8, scale: 1.02 }}
               className="flex gap-4 items-start bg-white/10 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-white/15 hover:border-accent-teal/40 hover:bg-white/15 transition-all duration-500 shadow-lg group cursor-default"
@@ -1143,9 +1141,9 @@ export default function HomePage() {
           <h3 className="font-display font-bold text-2xl sm:text-3xl text-primary-navy">
             As Featured In
           </h3>
-          
+
           <div className="flex flex-wrap justify-center items-center gap-10 sm:gap-16 lg:gap-24">
-            
+
             {/* The Spruce */}
             <div className="flex flex-col items-center select-none text-neutral-gray/60 hover:text-[#567a87] transition-colors duration-300">
               <div className="flex items-center space-x-2.5">
@@ -1192,7 +1190,7 @@ export default function HomePage() {
       {/* 11. Comparison Table */}
       <section className="bg-[#FCFAF7] py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-accent-teal">Comparison Chart</span>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-primary-navy">
@@ -1225,7 +1223,7 @@ export default function HomePage() {
                 ].map((feature, fIndex) => (
                   <tr key={fIndex} className="hover:bg-clearora-bg/50 transition-colors">
                     <td className="p-4 sm:p-5 font-medium text-primary-navy">{feature}</td>
-                    
+
                     {/* Individual */}
                     <td className="p-4 text-center">
                       <div className="flex justify-center">
@@ -1236,7 +1234,7 @@ export default function HomePage() {
                         )}
                       </div>
                     </td>
-                    
+
                     {/* Other Agencies */}
                     <td className="p-4 text-center">
                       <div className="flex justify-center">
@@ -1247,10 +1245,10 @@ export default function HomePage() {
                         )}
                       </div>
                     </td>
-                    
+
                     {/* Clearora */}
                     <td className="p-4 text-center bg-neutral-gray/5 font-semibold text-primary-navy">
-                      <motion.div 
+                      <motion.div
                         initial={{ scale: 0 }}
                         whileInView={{ scale: 1 }}
                         viewport={{ once: true }}
@@ -1282,14 +1280,14 @@ export default function HomePage() {
             Join thousands of satisfied customers who have reclaimed their free time. Book your guaranteed service today.
           </p>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
-            <button 
+            <button
               onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
               className="premium-button bg-gradient-to-r from-accent-teal to-accent-teal-light text-white font-semibold px-10 py-4 rounded-full transition-all shadow-premium text-lg cursor-pointer hover:scale-105 w-full sm:w-auto"
             >
               Request a Free Quote
             </button>
-            <Link 
-              href="/#services" 
+            <Link
+              href="/#services"
               className="inline-flex justify-center items-center font-semibold text-primary-navy hover:text-accent-teal transition-colors px-10 py-4 border-2 border-primary-navy/10 rounded-full bg-transparent hover:border-accent-teal/40 w-full sm:w-auto text-lg"
             >
               Explore Services
@@ -1301,7 +1299,7 @@ export default function HomePage() {
       {/* 12. Newsletter Signup Band */}
       <section className="bg-gradient-to-r from-accent-teal to-accent-teal-light py-16 text-white text-center relative overflow-hidden">
         <div className="absolute left-0 top-0 w-80 h-80 bg-white/5 rounded-full filter blur-2xl pointer-events-none"></div>
-        
+
         <div className="max-w-3xl mx-auto px-4 relative z-10 space-y-6">
           <span className="text-xs font-bold uppercase tracking-wider bg-white/20 text-white px-3 py-1 rounded-full">Special Promotion</span>
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
@@ -1312,16 +1310,16 @@ export default function HomePage() {
           </p>
 
           <form onSubmit={handleNewsletterSubmit} className="max-w-md mx-auto flex flex-col sm:flex-row gap-3 pt-2">
-            <input 
-              type="email" 
+            <input
+              type="email"
               required
               value={newsletterEmail}
               onChange={(e) => setNewsletterEmail(e.target.value)}
               placeholder="Enter your email address"
               className="flex-grow bg-white text-primary-navy placeholder-neutral-gray/60 px-5 py-3 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-white border border-transparent transition-all"
             />
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className="bg-primary-navy text-white hover:bg-neutral-gray font-semibold px-6 py-3 rounded-full text-sm transition-all shadow-md cursor-pointer flex-shrink-0"
             >
               Claim Discount
@@ -1331,7 +1329,7 @@ export default function HomePage() {
           {/* Success message popup */}
           <AnimatePresence>
             {newsletterSubscribed && (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}

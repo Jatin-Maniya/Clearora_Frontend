@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  ChevronDown, Star, Plus, Minus, CheckCircle2
+  ChevronDown, Star, Plus, Minus, CheckCircle2, Loader2
 } from "lucide-react";
 
 export default function BookNowFormPage() {
@@ -26,18 +26,19 @@ export default function BookNowFormPage() {
   // Navigation states
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [services, setServices] = useState([]);
   const [price, setPrice] = useState(null);
 
   // Pre-fill form from URL query parameters (e.g. when clicking Book Now on a service page)
+  const searchParams = useSearchParams();
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('bedrooms')) setBedrooms(params.get('bedrooms'));
-      if (params.get('frequency')) setFrequency(params.get('frequency'));
-      if (params.get('price')) setPrice(params.get('price'));
+    if (searchParams) {
+      if (searchParams.get('bedrooms')) setBedrooms(searchParams.get('bedrooms'));
+      if (searchParams.get('frequency')) setFrequency(searchParams.get('frequency'));
+      if (searchParams.get('price')) setPrice(searchParams.get('price'));
     }
-  }, []);
+  }, [searchParams]);
 
   useEffect(() => {
     const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
@@ -110,6 +111,7 @@ export default function BookNowFormPage() {
     e.preventDefault();
     if (step !== 3) return;
     
+    setIsSubmitting(true);
     try {
       // Find a default service or match based on logic. We'll use "Regular Cleaning" by default.
       const defaultService = services.find(s => s.name === "Regular Cleaning") || services[0];
@@ -159,6 +161,8 @@ export default function BookNowFormPage() {
     } catch (error) {
       console.error(error);
       alert("There was an error processing your booking. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -447,10 +451,11 @@ export default function BookNowFormPage() {
                     </button>
                     <button
                       type="submit"
-                      className="bg-gradient-to-r from-accent-teal to-accent-teal-light hover:from-primary-navy hover:to-primary-navy text-white font-bold px-8 py-4 rounded-full text-sm shadow-md shadow-accent-teal/20 hover:shadow-none transition-all cursor-pointer border-0 outline-none flex items-center space-x-2"
+                      disabled={isSubmitting}
+                      className="bg-gradient-to-r from-accent-teal to-accent-teal-light hover:from-primary-navy hover:to-primary-navy text-white font-bold px-8 py-4 rounded-full text-sm shadow-md shadow-accent-teal/20 hover:shadow-none transition-all cursor-pointer border-0 outline-none flex items-center space-x-2 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
-                      <CheckCircle2 className="w-5 h-5" />
-                      <span>Complete Booking</span>
+                      {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <CheckCircle2 className="w-5 h-5" />}
+                      <span>{isSubmitting ? "Processing..." : "Complete Booking"}</span>
                     </button>
                   </div>
                 </div>

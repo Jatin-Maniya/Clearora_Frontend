@@ -81,7 +81,7 @@ export default function Footer() {
                 <img src="/logo.jpg" alt="Clearora Logo" className="w-full h-full object-contain" />
               </div> */}
               <div className="h-10 flex items-center group-hover:opacity-80 transition-opacity">
-                <img src="/logo002.png" alt="Clearora" className="h-full w-auto object-contain" />
+                <img src="/logo002.webp" alt="Clearora" className="h-full w-auto object-contain" />
               </div>
             </Link>
             <p className="text-neutral-gray text-sm leading-relaxed">

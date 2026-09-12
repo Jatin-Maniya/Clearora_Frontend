@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronRight, ChevronLeft, CheckCircle2, ChevronDown, MapPin, Calendar, Clock, Home, Sparkles } from "lucide-react";
+import { X, ChevronRight, ChevronLeft, CheckCircle2, ChevronDown, MapPin, Calendar, Clock, Home, Sparkles, Loader2 } from "lucide-react";
 
 export default function MultiStepQuoteModal({ isOpen, onClose }) {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Form Data aligned with Requirement 9
   const [formData, setFormData] = useState({
@@ -67,6 +68,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
     e.preventDefault();
     if (!validateStep()) return;
     
+    setIsSubmitting(true);
     // Simulating API call since backend might not be fully updated for the new fields
     // In a real scenario, this matches the required payload.
     const payload = {
@@ -127,6 +129,8 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
     } catch (error) {
       console.error(error);
       setErrorMsg("Error submitting quote request. Please check your connection.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -473,10 +477,15 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
             ) : (
               <button 
                 onClick={handleSubmit}
-                className="premium-button bg-gradient-to-r from-accent-teal to-accent-teal-light text-white font-semibold text-sm px-8 py-3.5 rounded-full flex items-center space-x-2 cursor-pointer shadow-premium"
+                disabled={isSubmitting}
+                className="premium-button bg-gradient-to-r from-accent-teal to-accent-teal-light text-white font-semibold text-sm px-8 py-3.5 rounded-full flex items-center space-x-2 cursor-pointer shadow-premium disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                <span>Submit Request</span>
-                <CheckCircle2 className="w-4 h-4" />
+                <span>{isSubmitting ? "Processing..." : "Submit Request"}</span>
+                {isSubmitting ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <CheckCircle2 className="w-4 h-4" />
+                )}
               </button>
             )}
           </div>
