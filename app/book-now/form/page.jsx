@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   ChevronDown, Star, Plus, Minus, CheckCircle2, Loader2
 } from "lucide-react";
 
-export default function BookNowFormPage() {
+function BookNowFormContent() {
   const router = useRouter();
 
   // Form states matching screenshot
@@ -601,5 +601,13 @@ export default function BookNowFormPage() {
 
       </div>
     </div>
+  );
+}
+
+export default function BookNowFormPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-accent-teal" /></div>}>
+      <BookNowFormContent />
+    </Suspense>
   );
 }
