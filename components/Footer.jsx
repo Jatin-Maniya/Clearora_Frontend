@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sparkles, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+import { useDatabaseServices } from "@/lib/useDatabaseServices";
 
 // Custom Logo Icon (House + Shine Sweep)
 const ClearoraLogoIcon = (props) => (
@@ -65,6 +66,7 @@ const TwitterIcon = (props) => (
 
 export default function Footer() {
   const pathname = usePathname();
+  const { services } = useDatabaseServices();
   if (pathname === "/login") return null;
 
   return (
@@ -128,24 +130,13 @@ export default function Footer() {
               Our Services
             </h4>
             <ul className="space-y-3.5 text-sm text-neutral-gray">
-              <li>
-                <Link href="/services/regular-home-cleaning" className="hover:text-accent-teal-light transition-colors">Regular Home Cleaning</Link>
-              </li>
-              <li>
-                <Link href="/services/deep-cleaning" className="hover:text-accent-teal-light transition-colors">Deep Cleaning Packages</Link>
-              </li>
-              <li>
-                <Link href="/services/move-in-cleaning" className="hover:text-accent-teal-light transition-colors">Move-In Cleaning</Link>
-              </li>
-              <li>
-                <Link href="/services/move-out-cleaning" className="hover:text-accent-teal-light transition-colors">Move-Out Cleaning</Link>
-              </li>
-              <li>
-                <Link href="/services/commercial-office-cleaning" className="hover:text-accent-teal-light transition-colors">Office & Commercial Cleaning</Link>
-              </li>
-              <li>
-                <Link href="/services/recurring-cleaning" className="hover:text-accent-teal-light transition-colors">Recurring Cleaning</Link>
-              </li>
+              {services.map((svc) => (
+                <li key={svc.id || svc.slug}>
+                  <Link href={`/services/${svc.slug}`} className="hover:text-accent-teal-light transition-colors">
+                    {svc.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

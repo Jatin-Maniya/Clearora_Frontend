@@ -6,9 +6,10 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
 import {
   Sparkles, Check, X, Shield, Calendar, Clock, Smile, ChevronDown,
-  Home, RefreshCw, Layers, Award, Star, ThumbsUp, Send, CheckCircle2, ChevronRight
+  Home, RefreshCw, Layers, Award, Star, ThumbsUp, Send, CheckCircle2, ChevronRight, Briefcase, Key
 } from "lucide-react";
 import Testimonials from "@/components/Testimonials";
+import { useDatabaseServices } from "@/lib/useDatabaseServices";
 
 import bathroomBefore from "@/assets/before/bathroom_before.webp";
 import bathroomAfter from "@/assets/after/bathroom_after.webp";
@@ -49,17 +50,24 @@ const FAQ_ITEMS = [
 
 export default function HomePage() {
   const router = useRouter();
+  const { services, loading: servicesLoading } = useDatabaseServices();
   const [activeFaq, setActiveFaq] = useState(null);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [activeCity, setActiveCity] = useState("British");
   const [estimator, setEstimator] = useState({
     propertyType: "House",
-    cleaningType: "Regular Cleaning",
+    cleaningType: "",
     bedrooms: "2",
     bathrooms: "1",
     cleaningFrequency: "One-Time",
   });
+  const activeCleaningType = (
+    services.find((s) => s.name === estimator.cleaningType)?.name
+    || services[0]?.name
+    || estimator.cleaningType
+    || "Regular Home Cleaning"
+  );
   const [estimateResult, setEstimateResult] = useState({
     estimated_hours: 4,
     estimated_price_min: 200,
@@ -80,7 +88,7 @@ export default function HomePage() {
           headers: { "Content-Type": "application/json" },
           signal: controller.signal,
           body: JSON.stringify({
-            service_type: estimator.cleaningType,
+            service_type: activeCleaningType,
             property_type: estimator.propertyType,
             bedrooms: parseInt(estimator.bedrooms, 10) || 1,
             bathrooms: parseInt(estimator.bathrooms, 10) || 1,
@@ -102,10 +110,13 @@ export default function HomePage() {
       // Fallback calculation if backend is unreachable
       const beds = parseInt(estimator.bedrooms, 10) || 1;
       const baths = parseInt(estimator.bathrooms, 10) || 1;
-      const baseHrs = estimator.cleaningType.includes("Deep") || estimator.cleaningType.includes("Move") ? 3 : estimator.cleaningType.includes("Commercial") ? 3.5 : 2;
+      const baseHrs = activeCleaningType.includes("Deep") || activeCleaningType.includes("Move") ? 3 : activeCleaningType.includes("Commercial") ? 3.5 : 2;
       const propHrs = estimator.propertyType === "Office" ? 1 : estimator.propertyType === "House" ? 0.5 : 0;
       const hours = Number((baseHrs + beds * 0.5 + baths * 0.5 + propHrs).toFixed(1));
-      const basePrice = estimator.cleaningType.includes("Deep") ? 250 : estimator.cleaningType.includes("Move") ? 300 : estimator.cleaningType.includes("Commercial") ? 200 : 120;
+      const matchedSvc = services.find((s) => s.name === activeCleaningType);
+      const basePrice = Number(matchedSvc?.base_price) > 0
+        ? Number(matchedSvc.base_price)
+        : (activeCleaningType.includes("Deep") ? 250 : activeCleaningType.includes("Move") ? 300 : activeCleaningType.includes("Commercial") ? 200 : 120);
       const disc = estimator.cleaningFrequency === "Weekly" ? 15 : estimator.cleaningFrequency === "Biweekly" ? 10 : estimator.cleaningFrequency === "Monthly" ? 5 : 0;
       const raw = basePrice + beds * 20 + baths * 15 + (propHrs > 0 ? 25 : 0);
       const min = Math.round(raw * (1 - disc / 100));
@@ -114,14 +125,14 @@ export default function HomePage() {
         estimated_price_min: min,
         estimated_price_max: Math.round(min * 1.2),
         frequency_discount_percent: disc,
-        requires_custom_quote: estimator.cleaningType.includes("Commercial") || estimator.cleaningType.includes("Move"),
+        requires_custom_quote: matchedSvc?.pricing_type === "quote_required" || activeCleaningType.includes("Commercial") || activeCleaningType.includes("Move"),
       });
     }, 200);
     return () => {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [estimator]);
+  }, [estimator, activeCleaningType, services]);
 
   // Parallax scroll variables for the "What Defines Clearora" background image
   const whatDefinesRef = useRef(null);
@@ -570,178 +581,63 @@ export default function HomePage() {
             viewport={{ once: true, margin: "-100px" }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
-
-            {/* Card 1: Regular Cleaning */}
-            <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
-              <div>
-                <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&q=80&w=500"
-                    alt="Regular home cleaning service"
-                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 bg-primary-navy text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
-                    Popular
-                  </div>
-                </div>
-                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
-                  <Home className="w-5 h-5 text-accent-teal flex-shrink-0" />
-                  <span>Regular Cleaning</span>
-                </h3>
-                <p className="text-neutral-gray text-sm leading-relaxed mb-6">
-                  Standard upkeep and sanitation to maintain your home&apos;s sparkle and comfort. Ideal for busy families and professionals.
-                </p>
-              </div>
-              <button
-                onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
-                className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
-              >
-                <span>Get a Free Quote</span>
-                <ChevronRight className="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" />
-              </button>
-            </motion.div>
-
-            {/* Card 2: Deep Cleaning */}
-            <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
-              <div>
-                <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=500"
-                    alt="Deep kitchen scrubbing with supplies"
-                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
-                  <Layers className="w-5 h-5 text-accent-teal flex-shrink-0" />
-                  <span>Deep Cleaning</span>
-                </h3>
-                <p className="text-neutral-gray text-sm leading-relaxed mb-6">
-                  A comprehensive, detail-oriented scrubbing that targets built-up dirt, grime, and hard-to-reach areas. Perfect for seasonal resets.
-                </p>
-              </div>
-              <button
-                onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
-                className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
-              >
-                <span>Get a Free Quote</span>
-                <ChevronRight className="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" />
-              </button>
-            </motion.div>
-
-            {/* Card 3: Move-In Cleaning */}
-            <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
-              <div>
-                <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=500"
-                    alt="Empty cleaned apartment room ready to move in"
-                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
-                  <RefreshCw className="w-5 h-5 text-accent-teal flex-shrink-0" />
-                  <span>Move-In Cleaning</span>
-                </h3>
-                <p className="text-neutral-gray text-sm leading-relaxed mb-6">
-                  Start fresh in your new home. We sanitize everything from inside cabinets to baseboards so your new space is pristine.
-                </p>
-              </div>
-              <button
-                onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
-                className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
-              >
-                <span>Get a Free Quote</span>
-                <ChevronRight className="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" />
-              </button>
-            </motion.div>
-
-            {/* Card 4: Move-Out Cleaning */}
-            <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
-              <div>
-                <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=500"
-                    alt="Move out cleaning"
-                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
-                  <CheckCircle2 className="w-5 h-5 text-accent-teal flex-shrink-0" />
-                  <span>Move-Out Cleaning</span>
-                </h3>
-                <p className="text-neutral-gray text-sm leading-relaxed mb-6">
-                  Leave your old space spotless. Our thorough move-out service ensures you meet landlord requirements and secure your deposit.
-                </p>
-              </div>
-              <button
-                onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
-                className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
-              >
-                <span>Get a Free Quote</span>
-                <ChevronRight className="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" />
-              </button>
-            </motion.div>
-
-            {/* Card 5: Commercial Cleaning */}
-            <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
-              <div>
-                <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600"
-                    alt="Commercial office cleaning"
-                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
-                  <Shield className="w-5 h-5 text-accent-teal flex-shrink-0" />
-                  <span>Commercial Cleaning</span>
-                </h3>
-                <p className="text-neutral-gray text-sm leading-relaxed mb-6">
-                  Customizable corporate sanitization routines that promote a clean, healthy, and highly productive workspace for your team.
-                </p>
-              </div>
-              <button
-                onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
-                className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
-              >
-                <span>Get a Free Quote</span>
-                <ChevronRight className="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" />
-              </button>
-            </motion.div>
-
-            {/* Card 6: Recurring Cleaning */}
-            <motion.div variants={cardVariant} className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between">
-              <div>
-                <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=500"
-                    alt="Recurring routine cleaning"
-                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
-                  <Calendar className="w-5 h-5 text-accent-teal flex-shrink-0" />
-                  <span>Recurring Cleaning</span>
-                </h3>
-                <p className="text-neutral-gray text-sm leading-relaxed mb-6">
-                  Set it and forget it. Weekly, bi-weekly, or monthly cleaning schedules tailored to your lifestyle with dedicated cleaners.
-                </p>
-              </div>
-              <button
-                onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
-                className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
-              >
-                <span>Get a Free Quote</span>
-                <ChevronRight className="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" />
-              </button>
-            </motion.div>
-
+            {servicesLoading && services.length === 0 ? (
+              [1, 2, 3].map((item) => (
+                <div key={item} className="h-80 bg-white rounded-2xl border border-accent-teal/5 animate-pulse" />
+              ))
+            ) : (
+              services.map((svc) => {
+                const HOME_ICON_MAP = {
+                  Home,
+                  Layers,
+                  RefreshCw,
+                  CheckCircle2,
+                  Shield,
+                  Briefcase,
+                  Calendar,
+                  Key,
+                  Sparkles,
+                };
+                const CardIcon = HOME_ICON_MAP[svc.icon] || Sparkles;
+                return (
+                  <motion.div
+                    key={svc.id || svc.slug}
+                    variants={cardVariant}
+                    className="bg-white rounded-2xl p-6 border border-accent-teal/5 premium-card group flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative rounded-xl overflow-hidden aspect-[16/10] mb-6">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={svc.image || "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&q=80&w=500"}
+                          alt={svc.name}
+                          className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                        />
+                        {svc.popular && (
+                          <div className="absolute top-3 left-3 bg-primary-navy text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+                            Popular
+                          </div>
+                        )}
+                      </div>
+                      <h3 className="font-display font-bold text-xl text-primary-navy mb-3 group-hover:text-accent-teal transition-colors flex items-center space-x-2">
+                        <CardIcon className="w-5 h-5 text-accent-teal flex-shrink-0" />
+                        <span>{svc.name}</span>
+                      </h3>
+                      <p className="text-neutral-gray text-sm leading-relaxed mb-6">
+                        {svc.tagline || svc.description}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
+                      className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
+                    >
+                      <span>Get a Free Quote</span>
+                      <ChevronRight className="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" />
+                    </button>
+                  </motion.div>
+                );
+              })
+            )}
           </motion.div>
         </div>
       </section>
@@ -933,13 +829,15 @@ export default function HomePage() {
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-primary-navy">Cleaning Type</label>
                 <select
-                  value={estimator.cleaningType}
+                  value={activeCleaningType}
                   onChange={(e) => setEstimator((prev) => ({ ...prev, cleaningType: e.target.value }))}
                   className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal"
                 >
-                  <option value="Regular Cleaning">Regular Cleaning</option>
-                  <option value="Deep Cleaning">Deep Cleaning</option>
-                  <option value="Move-In / Move-Out">Move-In / Move-Out</option>
+                  {services.map((svc) => (
+                    <option key={svc.id || svc.slug || svc.name} value={svc.name}>
+                      {svc.name}
+                    </option>
+                  ))}
                 </select>
               </div>
               <div className="space-y-2">
@@ -987,12 +885,7 @@ export default function HomePage() {
                     new CustomEvent('clearora_open_quote_modal', {
                       detail: {
                         propertyType: estimator.propertyType,
-                        serviceType:
-                          estimator.cleaningType === "Regular Cleaning"
-                            ? "Regular Home Cleaning"
-                            : estimator.cleaningType === "Move-In / Move-Out"
-                              ? "Move-In Cleaning"
-                              : estimator.cleaningType,
+                        serviceType: activeCleaningType,
                         bedrooms: estimator.bedrooms === "4" ? "4" : estimator.bedrooms,
                         bathrooms: estimator.bathrooms === "4" ? "4+" : estimator.bathrooms,
                       },

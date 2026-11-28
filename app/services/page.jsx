@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import ServiceGrid from "@/components/ServiceGrid";
 import FAQAccordion from "@/components/FAQAccordion";
 import CTASection from "@/components/CTASection";
-import { SERVICES } from "@/data/services";
+import { useDatabaseServices } from "@/lib/useDatabaseServices";
 import { motion } from "framer-motion";
 import { Sparkles, Calendar, Clock, Shield } from "lucide-react";
 
@@ -24,6 +24,8 @@ const FAQ_SUBSET = [
 ];
 
 export default function ServicesHubPage() {
+  const { services, loading } = useDatabaseServices();
+
   return (
     <div className="relative bg-clearora-bg/40">
       {/* 1. Hero */}
@@ -46,7 +48,15 @@ export default function ServicesHubPage() {
           </p>
         </div>
 
-        <ServiceGrid services={SERVICES} />
+        {loading && services.length === 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[1, 2, 3].map((item) => (
+              <div key={item} className="h-80 rounded-3xl bg-white border border-gray-100 animate-pulse" />
+            ))}
+          </div>
+        ) : (
+          <ServiceGrid services={services} />
+        )}
       </section>
 
       {/* 3. How It Works Section */}

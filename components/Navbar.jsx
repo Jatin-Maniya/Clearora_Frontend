@@ -10,6 +10,7 @@ import {
   Star, Plus, Minus, Check, ShieldCheck
 } from "lucide-react";
 import MultiStepQuoteModal from "./MultiStepQuoteModal";
+import { useDatabaseServices } from "@/lib/useDatabaseServices";
 
 // Custom Logo Icon (House + Shine Sweep)
 const ClearoraLogoIcon = (props) => (
@@ -75,6 +76,7 @@ const CITIES = ["London", "Edinburgh", "Bristol", "York", "Manchester"];
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const { services } = useDatabaseServices();
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -422,30 +424,15 @@ export default function Navbar() {
                           exit={{ opacity: 0, y: 10 }}
                           className="absolute left-0 mt-2.5 w-64 bg-white border border-neutral-gray/10 rounded-lg shadow-xl py-0 overflow-hidden z-50"
                         >
-                          <Link href="/services/regular-home-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/regular-home-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
-                            }`}>
-                            Regular Home Cleaning
-                          </Link>
-                          <Link href="/services/deep-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/deep-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
-                            }`}>
-                            Deep Cleaning
-                          </Link>
-                          <Link href="/services/move-in-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/move-in-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
-                            }`}>
-                            Move-In Cleaning
-                          </Link>
-                          <Link href="/services/move-out-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/move-out-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
-                            }`}>
-                            Move-Out Cleaning
-                          </Link>
-                          <Link href="/services/commercial-office-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/commercial-office-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
-                            }`}>
-                            Commercial / Office Cleaning
-                          </Link>
-                          <Link href="/services/recurring-cleaning" className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === "/services/recurring-cleaning" ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"
-                            }`}>
-                            Recurring Cleaning
-                          </Link>
+                          {services.map((svc) => (
+                            <Link
+                              key={svc.id || svc.slug}
+                              href={`/services/${svc.slug}`}
+                              className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === `/services/${svc.slug}` ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"}`}
+                            >
+                              {svc.name}
+                            </Link>
+                          ))}
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -575,30 +562,15 @@ export default function Navbar() {
                             <Link href="/services" className="block px-4 py-3 text-xs font-bold uppercase tracking-wider text-neutral-gray hover:text-accent-teal">
                               Services Hub
                             </Link>
-                            <Link href="/services/regular-home-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/regular-home-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
-                              }`}>
-                              Regular Home Cleaning
-                            </Link>
-                            <Link href="/services/deep-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/deep-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
-                              }`}>
-                              Deep Cleaning
-                            </Link>
-                            <Link href="/services/move-in-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/move-in-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
-                              }`}>
-                              Move-In Cleaning
-                            </Link>
-                            <Link href="/services/move-out-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/move-out-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
-                              }`}>
-                              Move-Out Cleaning
-                            </Link>
-                            <Link href="/services/commercial-office-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/commercial-office-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
-                              }`}>
-                              Commercial / Office Cleaning
-                            </Link>
-                            <Link href="/services/recurring-cleaning" className={`block px-4 py-2.5 text-sm transition-colors ${pathname === "/services/recurring-cleaning" ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"
-                              }`}>
-                              Recurring Cleaning
-                            </Link>
+                            {services.map((svc) => (
+                              <Link
+                                key={svc.id || svc.slug}
+                                href={`/services/${svc.slug}`}
+                                className={`block px-4 py-2.5 text-sm transition-colors ${pathname === `/services/${svc.slug}` ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"}`}
+                              >
+                                {svc.name}
+                              </Link>
+                            ))}
                           </motion.div>
                         )}
                       </AnimatePresence>

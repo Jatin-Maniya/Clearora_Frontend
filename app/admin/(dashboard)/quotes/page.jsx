@@ -17,6 +17,7 @@ import {
   MoreVertical,
   Loader2
 } from "lucide-react";
+import { getApiBase, getFallbackNormalizedServices } from "@/lib/servicesApi";
 
 let cache = {
   data: [],
@@ -52,6 +53,26 @@ export default function AdminQuotes() {
   
   // State for filters
   const [filters, setFilters] = useState(cache.filters);
+  const [serviceOptions, setServiceOptions] = useState(() =>
+    getFallbackNormalizedServices().map((s) => s.name)
+  );
+
+  useEffect(() => {
+    let active = true;
+    const loadServices = async () => {
+      try {
+        const res = await fetch(`${getApiBase()}/services?all=true`, { credentials: "include" });
+        const json = res.ok ? await res.json() : null;
+        if (active && json?.success && Array.isArray(json.data) && json.data.length > 0) {
+          setServiceOptions(json.data.map((s) => s.name).filter(Boolean));
+        }
+      } catch {
+        // Retain fallback service options
+      }
+    };
+    loadServices();
+    return () => { active = false; };
+  }, []);
 
   // Sync state to cache
   useEffect(() => {
@@ -347,10 +368,9 @@ export default function AdminQuotes() {
             className="block w-full pl-3 pr-10 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 appearance-none bg-white"
           >
             <option>All Services</option>
-            <option>Regular Cleaning</option>
-            <option>Deep Cleaning</option>
-            <option>Move-In/Move-Out</option>
-            <option>Commercial Cleaning</option>
+            {serviceOptions.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
           </select>
           <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-gray-500">
             <ChevronDown className="h-4 w-4" />

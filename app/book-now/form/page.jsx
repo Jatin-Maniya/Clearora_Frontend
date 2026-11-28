@@ -6,15 +6,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronDown, Star, Plus, Minus, CheckCircle2, Loader2
 } from "lucide-react";
-import { SERVICES } from "@/data/services";
+import { getApiBase, normalizeDbService, getFallbackNormalizedServices } from "@/lib/servicesApi";
 
 function BookNowFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const paramService = searchParams?.get("service");
+  const fallbackServices = getFallbackNormalizedServices();
   const matchedInitialService = paramService
-    ? SERVICES.find((s) => s.slug === paramService || s.title === paramService)
+    ? fallbackServices.find((s) => s.slug === paramService || s.title === paramService || s.name === paramService)
     : null;
 
   // Form states aligned with backend bookingSchema
@@ -45,12 +46,12 @@ function BookNowFormContent() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
-  const [services, setServices] = useState([]);
+  const [services, setServices] = useState(fallbackServices);
   const [price] = useState(searchParams?.get("price") || null);
 
   useEffect(() => {
     const controller = new AbortController();
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
+    const apiBase = getApiBase();
     fetch(`${apiBase}/services`, { signal: controller.signal })
       .then(async res => {
         if (!res.ok) {
@@ -61,7 +62,14 @@ function BookNowFormContent() {
       })
       .then(data => {
         if (data?.success && Array.isArray(data.data) && data.data.length > 0) {
-          setServices(data.data);
+          const normalized = data.data.map((s, idx) => normalizeDbService(s, idx));
+          setServices(normalized);
+          if (paramService) {
+            const match = normalized.find((s) => s.slug === paramService || s.name === paramService || s.title === paramService);
+            if (match) setServiceType(match.name);
+          } else {
+            setServiceType((prev) => normalized.some((s) => s.name === prev) ? prev : normalized[0].name);
+          }
         }
       })
       .catch(err => {
@@ -70,7 +78,7 @@ function BookNowFormContent() {
         }
       });
     return () => controller.abort();
-  }, []);
+  }, [paramService]);
 
   // Accordion toggle states
   const [openAccordions, setOpenAccordions] = useState([]);
@@ -210,7 +218,7 @@ function BookNowFormContent() {
   return (
     <div className="relative bg-[#FCFAF7] min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div
-        className="max-w-6xl w-full bg-white rounded-[24px] shadow-xl border border-neutral-gray/10 mx-auto flex flex-col md:flex-row items-start"
+        className="max-w-6xl w-full bg-white rounded-[24px] shadow-xl border border-neutral-gray/10 mx-auto flex flex-col md:flex-row items-start overflow-hidden"
         style={{ background: 'linear-gradient(to right, #FCFAF7 58%, #ffffff 58%)' }}
       >
 
@@ -277,9 +285,12 @@ function BookNowFormContent() {
                               onChange={(e) => setServiceType(e.target.value)}
                               className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
                             >
-                              {SERVICES.map((s) => (
-                                <option key={s.slug} value={s.title}>{s.title}</option>
-                              ))}
+                              {services.map((s) => {
+                                const label = s.name || s.title;
+                                return (
+                                  <option key={s.id || s.slug || label} value={label}>{label}</option>
+                                );
+                              })}
                             </select>
                             <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
                           </div>

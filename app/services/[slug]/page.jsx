@@ -1,16 +1,29 @@
 import { notFound } from "next/navigation";
-import { SERVICES } from "@/data/services";
+import { getApiBase, getFallbackNormalizedServices, normalizeDbService } from "@/lib/servicesApi";
 import ServicePageClient from "@/components/ServicePageClient";
 
-export function generateStaticParams() {
-  return SERVICES.map((service) => ({
-    slug: service.slug,
-  }));
+export const dynamic = "force-dynamic";
+
+async function getServiceBySlug(slug) {
+  try {
+    const res = await fetch(`${getApiBase()}/services/${encodeURIComponent(slug)}`, {
+      cache: "no-store",
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (json?.success && json.data) {
+        return normalizeDbService(json.data);
+      }
+    }
+  } catch (err) {
+    console.warn("Could not fetch service from API, checking fallback:", err);
+  }
+  return getFallbackNormalizedServices().find((s) => s.slug === slug) || null;
 }
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
-  const service = SERVICES.find((s) => s.slug === resolvedParams.slug);
+  const service = await getServiceBySlug(resolvedParams.slug);
   if (!service) {
     return { title: "Service Not Found | Clearora" };
   }
@@ -23,7 +36,7 @@ export async function generateMetadata({ params }) {
 export default async function DynamicServicePage({ params }) {
   const resolvedParams = await params;
   const { slug } = resolvedParams;
-  const service = SERVICES.find((s) => s.slug === slug);
+  const service = await getServiceBySlug(slug);
 
   if (!service) {
     notFound();

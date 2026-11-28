@@ -3,41 +3,13 @@
 import { motion } from "framer-motion";
 import PageHero from "@/components/PageHero";
 import CTASection from "@/components/CTASection";
-import { CheckCircle2, ChevronRight } from "lucide-react";
-import Link from "next/link";
-
-const pricingPlans = [
-  {
-    name: "Regular Cleaning",
-    modalService: "Regular Home Cleaning",
-    pricingDisplay: "Starting price / hourly rate",
-    cta: "Get a Quote",
-    popular: true,
-  },
-  {
-    name: "Deep Cleaning",
-    modalService: "Deep Cleaning",
-    pricingDisplay: "Starting price / customized",
-    cta: "Get a Quote",
-    popular: false,
-  },
-  {
-    name: "Move-In / Move-Out",
-    modalService: "Move-In Cleaning",
-    pricingDisplay: "From price / customized",
-    cta: "Get a Quote",
-    popular: false,
-  },
-  {
-    name: "Commercial Cleaning",
-    modalService: "Commercial / Office Cleaning",
-    pricingDisplay: "Custom quote",
-    cta: "Request Quote",
-    popular: false,
-  },
-];
+import { CheckCircle2, ChevronRight, Loader2 } from "lucide-react";
+import { useDatabaseServices } from "@/lib/useDatabaseServices";
+import { formatPricingDisplay } from "@/lib/servicesApi";
 
 export default function PricingPage() {
+  const { services, loading } = useDatabaseServices();
+
   return (
     <>
       <PageHero
@@ -72,47 +44,54 @@ export default function PricingPage() {
 
             {/* Table Rows */}
             <div className="divide-y divide-neutral-gray/10">
-              {pricingPlans.map((plan, idx) => (
-                <div
-                  key={idx}
-                  className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-4 p-6 sm:p-8 items-center hover:bg-neutral-gray/5 transition-colors relative"
-                >
-                  <div className="col-span-1 md:col-span-5 flex items-center space-x-3">
-                    <CheckCircle2 className="w-5 h-5 text-accent-teal flex-shrink-0" />
-                    <div>
-                      <h3 className="font-display font-bold text-lg text-primary-navy flex items-center">
-                        {plan.name}
-                        {plan.popular && (
-                          <span className="ml-3 bg-accent-teal/10 text-accent-teal text-[10px] font-bold uppercase tracking-wider py-0.5 px-2 rounded-full border border-accent-teal/20">
-                            Popular
-                          </span>
-                        )}
-                      </h3>
+              {loading && services.length === 0 ? (
+                <div className="p-12 flex items-center justify-center text-neutral-gray space-x-2">
+                  <Loader2 className="w-5 h-5 animate-spin text-accent-teal" />
+                  <span className="text-sm">Loading services...</span>
+                </div>
+              ) : (
+                services.map((plan, idx) => (
+                  <div
+                    key={plan.id || plan.slug || idx}
+                    className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-4 p-6 sm:p-8 items-center hover:bg-neutral-gray/5 transition-colors relative"
+                  >
+                    <div className="col-span-1 md:col-span-5 flex items-center space-x-3">
+                      <CheckCircle2 className="w-5 h-5 text-accent-teal flex-shrink-0" />
+                      <div>
+                        <h3 className="font-display font-bold text-lg text-primary-navy flex items-center">
+                          {plan.name}
+                          {plan.popular && (
+                            <span className="ml-3 bg-accent-teal/10 text-accent-teal text-[10px] font-bold uppercase tracking-wider py-0.5 px-2 rounded-full border border-accent-teal/20">
+                              Popular
+                            </span>
+                          )}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="col-span-1 md:col-span-4 mt-2 md:mt-0">
+                      <span className="md:hidden text-xs font-bold uppercase text-neutral-gray mr-2">Pricing:</span>
+                      <span className="text-base font-medium text-neutral-gray">{formatPricingDisplay(plan)}</span>
+                    </div>
+
+                    <div className="col-span-1 md:col-span-3 mt-4 md:mt-0 text-left md:text-right">
+                      <button
+                        onClick={() =>
+                          window.dispatchEvent(
+                            new CustomEvent("clearora_open_quote_modal", {
+                              detail: { serviceType: plan.name },
+                            })
+                          )
+                        }
+                        className="inline-flex items-center justify-center space-x-2 bg-accent-teal hover:bg-primary-navy text-white font-semibold py-2.5 px-6 rounded-xl transition-all cursor-pointer text-sm w-full md:w-auto shadow-sm hover:shadow-md"
+                      >
+                        <span>{plan.pricing_type === "custom" ? "Request Quote" : "Get a Quote"}</span>
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
                     </div>
                   </div>
-
-                  <div className="col-span-1 md:col-span-4 mt-2 md:mt-0">
-                    <span className="md:hidden text-xs font-bold uppercase text-neutral-gray mr-2">Pricing:</span>
-                    <span className="text-base font-medium text-neutral-gray">{plan.pricingDisplay}</span>
-                  </div>
-
-                  <div className="col-span-1 md:col-span-3 mt-4 md:mt-0 text-left md:text-right">
-                    <button
-                      onClick={() =>
-                        window.dispatchEvent(
-                          new CustomEvent("clearora_open_quote_modal", {
-                            detail: { serviceType: plan.modalService },
-                          })
-                        )
-                      }
-                      className="inline-flex items-center justify-center space-x-2 bg-accent-teal hover:bg-primary-navy text-white font-semibold py-2.5 px-6 rounded-xl transition-all cursor-pointer text-sm w-full md:w-auto shadow-sm hover:shadow-md"
-                    >
-                      <span>{plan.cta}</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              ))}
+                ))
+              )}
             </div>
           </motion.div>
 
@@ -126,7 +105,7 @@ export default function PricingPage() {
             <div className="space-y-2">
               <div className="w-12 h-12 mx-auto bg-accent-teal/10 rounded-full flex items-center justify-center text-accent-teal font-bold">2</div>
               <h4 className="font-bold text-primary-navy">Get Custom Pricing</h4>
-              <p className="text-xs text-neutral-gray px-4">We'll provide a transparent, personalized estimate.</p>
+              <p className="text-xs text-neutral-gray px-4">We&apos;ll provide a transparent, personalized estimate.</p>
             </div>
             <div className="space-y-2">
               <div className="w-12 h-12 mx-auto bg-accent-teal/10 rounded-full flex items-center justify-center text-accent-teal font-bold">3</div>

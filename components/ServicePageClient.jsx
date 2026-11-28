@@ -602,7 +602,8 @@ export default function ServicePageClient({ service }) {
     );
   };
 
-  const basePrices = [156, 176, 206, 236];
+  const rawBase = Number(service.base_price) > 0 ? Math.round(Number(service.base_price)) : 156;
+  const basePrices = [rawBase, rawBase + 20, rawBase + 50, rawBase + 80];
   const activeBasePrice = basePrices[selectedPkgTab];
   const faqs = SERVICE_FAQS[service.slug] || SERVICE_FAQS["regular-home-cleaning"];
 
@@ -614,7 +615,9 @@ export default function ServicePageClient({ service }) {
     "commercial-office-cleaning": ["Offices", "Medical Clinics", "Retail Spaces"],
     "recurring-cleaning": ["Weekly", "Biweekly", "Monthly", "Loyalty Discounts"],
   };
-  const chips = heroChips[service.slug] || heroChips["regular-home-cleaning"];
+  const chips = (Array.isArray(service.benefits) && service.benefits.length > 0)
+    ? service.benefits
+    : (heroChips[service.slug] || heroChips["regular-home-cleaning"]);
 
   const heroIconBoxes = HERO_ICON_BOXES[service.slug] || HERO_ICON_BOXES["regular-home-cleaning"];
 
@@ -697,7 +700,7 @@ export default function ServicePageClient({ service }) {
       <ClientLogoCarousel />
 
       {/* ===== RECURRING / REGULAR / DEEP PRICING ===== */}
-      {["regular-home-cleaning", "recurring-cleaning", "deep-cleaning"].includes(service.slug) && (
+      {(service.pricing_type === "starting_price" || ["regular-home-cleaning", "recurring-cleaning", "deep-cleaning"].includes(service.slug)) && service.pricing_type !== "hourly" && service.pricing_type !== "quote_required" && (
         <section id="pricing" className="py-20 bg-clearora-bg/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center space-y-6 max-w-2xl mx-auto">
@@ -768,8 +771,8 @@ export default function ServicePageClient({ service }) {
         </section>
       )}
 
-      {/* ===== MOVE-IN / MOVE-OUT: Single pricing card ===== */}
-      {["move-in-cleaning", "move-out-cleaning"].includes(service.slug) && (
+      {/* ===== MOVE-IN / MOVE-OUT / HOURLY: Single pricing card ===== */}
+      {(service.pricing_type === "hourly" || ["move-in-cleaning", "move-out-cleaning"].includes(service.slug)) && (
         <section className="py-20 bg-white border-b border-neutral-gray/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -793,7 +796,10 @@ export default function ServicePageClient({ service }) {
                 >
                   <div className="text-center space-y-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/8 px-3 py-1 rounded-full border border-accent-teal/15">{service.title}</span>
-                    <h3 className="font-display font-black text-4xl text-primary-navy mt-2">£50 <span className="text-base font-semibold text-neutral-gray">/ per hour</span></h3>
+                    <h3 className="font-display font-black text-4xl text-primary-navy mt-2">
+                      £{Number(service.base_price) > 0 ? Math.round(Number(service.base_price)) : 50}{" "}
+                      <span className="text-base font-semibold text-neutral-gray">/ per hour</span>
+                    </h3>
                     <p className="text-xs text-neutral-gray">Minimum 2 hours. Our most complete checklist.</p>
                   </div>
                   <ul className="space-y-3 border-t border-b border-neutral-gray/10 py-5">
@@ -805,7 +811,7 @@ export default function ServicePageClient({ service }) {
                     ))}
                   </ul>
                   <button onClick={() => router.push(`/book-now/form?service=${service.slug}`)} className={`w-full bg-accent-teal hover:bg-primary-navy text-white font-semibold py-3 rounded-xl transition-colors text-sm cursor-pointer`}>
-                    Book Move Clean
+                    Book {service.title}
                   </button>
                 </motion.div>
               </div>

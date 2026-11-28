@@ -3,7 +3,7 @@
 import { useState, useEffect, use } from "react";
 import { notFound } from "next/navigation";
 import { CITIES } from "@/data/cities";
-import { SERVICES } from "@/data/services";
+import { useDatabaseServices } from "@/lib/useDatabaseServices";
 import ServiceGrid from "@/components/ServiceGrid";
 import FAQAccordion from "@/components/FAQAccordion";
 import CTASection from "@/components/CTASection";
@@ -40,6 +40,7 @@ export default function CityLocationPage({ params }) {
   const resolvedParams = use(params);
   const { city: citySlug } = resolvedParams;
   const city = CITIES.find((c) => c.slug === citySlug);
+  const { services } = useDatabaseServices();
 
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
@@ -50,7 +51,7 @@ export default function CityLocationPage({ params }) {
     email: "",
     phone: "",
     city: "London",
-    service: "Residential Cleaning",
+    service: "Regular Home Cleaning",
   });
 
   useEffect(() => {
@@ -75,10 +76,8 @@ export default function CityLocationPage({ params }) {
     notFound();
   }
 
-  // Filter top 3 services for location pages
-  const locationServices = SERVICES.filter((s) => 
-    ["residential-cleaning", "deep-cleaning", "move-in-move-out-cleaning"].includes(s.slug)
-  );
+  // Display top 3 active services from database for location pages
+  const locationServices = services.slice(0, 3);
 
   const handleQuoteSubmit = async (e) => {
     e.preventDefault();
@@ -477,15 +476,13 @@ export default function CityLocationPage({ params }) {
                             Select Service
                           </label>
                           <select 
-                            value={quoteForm.service}
+                            value={services.some((s) => s.name === quoteForm.service) ? quoteForm.service : (services[0]?.name || quoteForm.service)}
                             onChange={(e) => setQuoteForm({...quoteForm, service: e.target.value})}
                             className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer"
                           >
-                            <option>Residential Cleaning</option>
-                            <option>Deep Cleaning</option>
-                            <option>Move-In / Move-Out</option>
-                            <option>Airbnb Cleaning</option>
-                            <option>Commercial Cleaning</option>
+                            {services.map((s) => (
+                              <option key={s.id || s.slug || s.name} value={s.name}>{s.name}</option>
+                            ))}
                           </select>
                         </div>
                         <div>

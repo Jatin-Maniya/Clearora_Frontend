@@ -3,8 +3,10 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronRight, ChevronLeft, CheckCircle2, ChevronDown, MapPin, Calendar, Clock, Home, Sparkles, Loader2 } from "lucide-react";
+import { useDatabaseServices } from "@/lib/useDatabaseServices";
 
 export default function MultiStepQuoteModal({ isOpen, onClose, initialData = null }) {
+  const { services } = useDatabaseServices();
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -304,31 +306,27 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
                       <div>
                         <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Service Level</label>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          {[
-                            "Regular Home Cleaning",
-                            "Deep Cleaning",
-                            "Move-In Cleaning",
-                            "Move-Out Cleaning",
-                            "Commercial / Office Cleaning",
-                            "Recurring Cleaning"
-                          ].map(service => (
-                            <button
-                              key={service}
-                              type="button"
-                              onClick={() => updateForm("serviceType", service)}
-                              className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${formData.serviceType === service
-                                ? "border-accent-teal bg-secondary-mint/30 shadow-sm"
-                                : "border-neutral-gray/20 hover:border-accent-teal/50 hover:bg-gray-50"
-                                }`}
-                            >
-                              <div className="flex items-center justify-between">
-                                <span className={`text-sm font-semibold ${formData.serviceType === service ? "text-accent-teal" : "text-primary-navy"}`}>
-                                  {service}
-                                </span>
-                                {formData.serviceType === service && <CheckCircle2 className="w-4 h-4 text-accent-teal" />}
-                              </div>
-                            </button>
-                          ))}
+                          {services.map((svc) => {
+                            const serviceLabel = svc.name || svc.title;
+                            return (
+                              <button
+                                key={svc.id || svc.slug || serviceLabel}
+                                type="button"
+                                onClick={() => updateForm("serviceType", serviceLabel)}
+                                className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${formData.serviceType === serviceLabel
+                                  ? "border-accent-teal bg-secondary-mint/30 shadow-sm"
+                                  : "border-neutral-gray/20 hover:border-accent-teal/50 hover:bg-gray-50"
+                                  }`}
+                              >
+                                <div className="flex items-center justify-between">
+                                  <span className={`text-sm font-semibold ${formData.serviceType === serviceLabel ? "text-accent-teal" : "text-primary-navy"}`}>
+                                    {serviceLabel}
+                                  </span>
+                                  {formData.serviceType === serviceLabel && <CheckCircle2 className="w-4 h-4 text-accent-teal" />}
+                                </div>
+                              </button>
+                            );
+                          })}
                         </div>
                       </div>
 
