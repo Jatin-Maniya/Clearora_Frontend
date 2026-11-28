@@ -126,13 +126,36 @@ export default function AdminQuotes() {
       });
       
       if (res.ok) {
-        await fetchQuotes();
+        setQuotes((prev) => prev.map((q) => (q.id === id ? { ...q, status: newStatus } : q)));
       } else {
         alert("Failed to update status");
       }
     } catch (err) {
       console.error(err);
       alert("Failed to update status");
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const deleteQuote = async (id) => {
+    if (!confirm("Delete this quote?")) return;
+    setUpdatingId(id);
+    setOpenActionMenu(null);
+    try {
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
+      const res = await fetch(`${apiBase}/quotes/${id}`, {
+        method: "DELETE",
+        credentials: "include"
+      });
+      if (res.ok) {
+        setQuotes((prev) => prev.filter((q) => q.id !== id));
+      } else {
+        alert("Failed to delete quote");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Failed to delete quote");
     } finally {
       setUpdatingId(null);
     }
@@ -306,9 +329,10 @@ export default function AdminQuotes() {
           >
             <option>All Statuses</option>
             <option>New</option>
-            <option>Pending</option>
             <option>Contacted</option>
+            <option>Quoted</option>
             <option>Converted</option>
+            <option>Cancelled</option>
           </select>
           <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-gray-500">
             <ChevronDown className="h-4 w-4" />
@@ -414,12 +438,23 @@ export default function AdminQuotes() {
                         <div className="text-gray-500 text-xs mt-0.5">{quote.cleaning_frequency}</div>
                       </td>
                       <td className="px-6 py-4">
-                        <div className="text-gray-600 text-sm">{quote.bedrooms} Bed, {quote.bathrooms} Bath</div>
+                        <div className="text-gray-700 text-sm font-medium">{quote.bedrooms} Bed, {quote.bathrooms} Bath</div>
+                        {quote.address?.postal_code && (
+                          <div className="text-gray-400 text-xs mt-0.5">{quote.address.property_type} · {quote.address.postal_code}</div>
+                        )}
+                        {quote.preferred_date && (
+                          <div className="text-gray-400 text-xs mt-0.5">Pref: {quote.preferred_date} {quote.preferred_time || ""}</div>
+                        )}
+                        {quote.additional_requirements && (
+                          <div className="text-gray-500 text-xs mt-1 max-w-xs line-clamp-2" title={quote.additional_requirements}>
+                            {quote.additional_requirements}
+                          </div>
+                        )}
                       </td>
                       <td className="px-6 py-4">
                         <span className={`px-3 py-1 inline-flex text-xs font-semibold rounded-full ${
                           quote.status === "New" ? "bg-[#e0e7ff] text-[#4338ca]" :
-                          quote.status === "Contacted" || quote.status === "Pending" ? "bg-[#ffedd5] text-[#9a3412]" :
+                          quote.status === "Contacted" || quote.status === "Quoted" ? "bg-[#ffedd5] text-[#9a3412]" :
                           quote.status === "Converted" ? "bg-purple-100 text-purple-800" :
                           "bg-gray-100 text-gray-800"
                         }`}>
@@ -438,17 +473,24 @@ export default function AdminQuotes() {
                         {openActionMenu === quote.id && (
                           <>
                             <div className="fixed inset-0 z-10" onClick={() => setOpenActionMenu(null)}></div>
-                            <div className="absolute right-8 top-10 w-40 bg-white rounded-lg shadow-lg border border-gray-100 z-20 py-1 flex flex-col items-start overflow-hidden origin-top-right animate-in fade-in zoom-in-95 duration-100">
+                            <div className="absolute right-8 top-10 w-44 bg-white rounded-lg shadow-lg border border-gray-100 z-20 py-1 flex flex-col items-start overflow-hidden origin-top-right animate-in fade-in zoom-in-95 duration-100">
                               <div className="px-3 py-1.5 text-xs font-bold text-gray-400 uppercase tracking-wider w-full text-left">Update Status</div>
-                              {["New", "Pending", "Contacted", "Converted"].map(s => (
+                              {["New", "Contacted", "Quoted", "Converted", "Cancelled"].map(s => (
                                 <button
                                   key={s}
                                   onClick={() => updateStatus(quote.id, s)}
-                                  className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors ${quote.status === s ? 'text-blue-600 font-medium bg-blue-50/50' : 'text-gray-700'}`}
+                                  className={`w-full text-left px-4 py-1.5 text-sm hover:bg-gray-50 transition-colors ${quote.status === s ? 'text-blue-600 font-medium bg-blue-50/50' : 'text-gray-700'}`}
                                 >
-                                  {s}
+                                  {s === "Converted" ? "Convert to Booking" : s}
                                 </button>
                               ))}
+                              <div className="w-full border-t border-gray-100 my-1"></div>
+                              <button
+                                onClick={() => deleteQuote(quote.id)}
+                                className="w-full text-left px-4 py-1.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                              >
+                                Delete Quote
+                              </button>
                             </div>
                           </>
                         )}

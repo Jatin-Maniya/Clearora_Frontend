@@ -44,6 +44,7 @@ export default function CityLocationPage({ params }) {
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [quoteForm, setQuoteForm] = useState({
     name: "",
     email: "",
@@ -79,25 +80,68 @@ export default function CityLocationPage({ params }) {
     ["residential-cleaning", "deep-cleaning", "move-in-move-out-cleaning"].includes(s.slug)
   );
 
-  const handleQuoteSubmit = (e) => {
+  const handleQuoteSubmit = async (e) => {
     e.preventDefault();
+    if (quoteForm.name.trim().length < 2) {
+      setErrorMsg("Please enter your Full Name (at least 2 characters).");
+      return;
+    }
+    if (quoteForm.phone.trim().length < 10) {
+      setErrorMsg("Please enter a valid Phone Number (at least 10 characters).");
+      return;
+    }
     setIsSubmitting(true);
-    // Simulate API delay
-    setTimeout(() => {
+    setErrorMsg("");
+
+    const payload = {
+      customer: {
+        full_name: quoteForm.name.trim(),
+        email: quoteForm.email.trim(),
+        phone: quoteForm.phone.trim(),
+      },
+      address: {
+        postal_code: quoteForm.city || city.name,
+        property_type: "Residential",
+        address_details: city.name,
+      },
+      service_type: quoteForm.service,
+      bedrooms: 0,
+      bathrooms: 0,
+      cleaning_frequency: "One time",
+    };
+
+    try {
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
+      const response = await fetch(`${apiBase}/quotes`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (response.ok) {
+        setQuoteSubmitted(true);
+        setTimeout(() => {
+          setQuoteSubmitted(false);
+          setQuoteModalOpen(false);
+          setQuoteForm({
+            name: "",
+            email: "",
+            phone: "",
+            city: city.name,
+            service: "Residential Cleaning",
+          });
+        }, 2500);
+      } else {
+        const errorData = await response.json().catch(() => ({}));
+        console.error("Quote submission error:", errorData);
+        setErrorMsg("Error submitting quote request. Please try again.");
+      }
+    } catch (error) {
+      console.error("Quote submission error:", error);
+      setErrorMsg("Error submitting quote request. Please check your connection.");
+    } finally {
       setIsSubmitting(false);
-      setQuoteSubmitted(true);
-      setTimeout(() => {
-        setQuoteSubmitted(false);
-        setQuoteModalOpen(false);
-        setQuoteForm({
-          name: "",
-          email: "",
-          phone: "",
-          city: city.name,
-          service: "Residential Cleaning",
-        });
-      }, 2500);
-    }, 1000);
+    }
   };
 
   const fadeUpVariant = {
@@ -376,6 +420,12 @@ export default function CityLocationPage({ params }) {
                     <p className="text-neutral-gray text-sm mb-6">
                       Tell us a little about your place in {city.name} and receive a detailed cleaning estimate instantly.
                     </p>
+
+                    {errorMsg && (
+                      <div className="mb-4 bg-red-50 text-red-600 px-4 py-2.5 rounded-lg text-sm font-semibold border border-red-100">
+                        {errorMsg}
+                      </div>
+                    )}
 
                     <form onSubmit={handleQuoteSubmit} className="space-y-4">
                       <div>

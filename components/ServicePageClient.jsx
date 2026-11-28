@@ -230,12 +230,12 @@ function ClientLogoCarousel() {
     {
       name: "GLOBE Awards & Promo",
       svg: (
-        <svg viewBox="0 0 210 64" xmlns="http://www.w3.org/2000/svg" style={{height:48,width:"auto"}}>
-          <circle cx="24" cy="32" r="20" fill="none" stroke="#1a6b3c" strokeWidth="2"/>
-          <ellipse cx="24" cy="32" rx="10" ry="20" fill="none" stroke="#1a6b3c" strokeWidth="1.5"/>
-          <line x1="4" y1="32" x2="44" y2="32" stroke="#1a6b3c" strokeWidth="1.5"/>
-          <line x1="5" y1="22" x2="43" y2="22" stroke="#1a6b3c" strokeWidth="1"/>
-          <line x1="5" y1="42" x2="43" y2="42" stroke="#1a6b3c" strokeWidth="1"/>
+        <svg viewBox="0 0 210 64" xmlns="http://www.w3.org/2000/svg" style={{ height: 48, width: "auto" }}>
+          <circle cx="24" cy="32" r="20" fill="none" stroke="#1a6b3c" strokeWidth="2" />
+          <ellipse cx="24" cy="32" rx="10" ry="20" fill="none" stroke="#1a6b3c" strokeWidth="1.5" />
+          <line x1="4" y1="32" x2="44" y2="32" stroke="#1a6b3c" strokeWidth="1.5" />
+          <line x1="5" y1="22" x2="43" y2="22" stroke="#1a6b3c" strokeWidth="1" />
+          <line x1="5" y1="42" x2="43" y2="42" stroke="#1a6b3c" strokeWidth="1" />
           <text x="52" y="28" fontFamily="Arial Black,sans-serif" fontWeight="900" fontSize="19" fill="#111" letterSpacing="-0.5">GLOBE</text>
           <text x="52" y="44" fontFamily="Arial,sans-serif" fontSize="10" fill="#4a7c5e" letterSpacing="0.3">Awards &amp; Promo</text>
         </svg>
@@ -244,10 +244,10 @@ function ClientLogoCarousel() {
     {
       name: "FLEX property developments",
       svg: (
-        <svg viewBox="0 0 210 64" xmlns="http://www.w3.org/2000/svg" style={{height:48,width:"auto"}}>
-          <polygon points="24,6 8,22 8,50 40,50 40,22" fill="none" stroke="#2a9d8f" strokeWidth="2.5"/>
-          <polygon points="24,6 16,20 32,20" fill="#2a9d8f"/>
-          <rect x="18" y="34" width="12" height="16" fill="#2a9d8f"/>
+        <svg viewBox="0 0 210 64" xmlns="http://www.w3.org/2000/svg" style={{ height: 48, width: "auto" }}>
+          <polygon points="24,6 8,22 8,50 40,50 40,22" fill="none" stroke="#2a9d8f" strokeWidth="2.5" />
+          <polygon points="24,6 16,20 32,20" fill="#2a9d8f" />
+          <rect x="18" y="34" width="12" height="16" fill="#2a9d8f" />
           <text x="50" y="30" fontFamily="Arial Black,sans-serif" fontWeight="900" fontSize="22" fill="#111" letterSpacing="-1">FLEX</text>
           <text x="50" y="46" fontFamily="Arial,sans-serif" fontSize="10" fill="#555" letterSpacing="0.2">property developments</text>
         </svg>
@@ -256,10 +256,10 @@ function ClientLogoCarousel() {
     {
       name: "Ashley HomeStore",
       svg: (
-        <svg viewBox="0 0 210 64" xmlns="http://www.w3.org/2000/svg" style={{height:48,width:"auto"}}>
-          <polygon points="24,4 6,22 6,50 42,50 42,22" fill="none" stroke="#E87722" strokeWidth="2.5"/>
-          <polygon points="24,4 14,18 34,18" fill="#E87722"/>
-          <rect x="16" y="32" width="16" height="18" fill="#E87722"/>
+        <svg viewBox="0 0 210 64" xmlns="http://www.w3.org/2000/svg" style={{ height: 48, width: "auto" }}>
+          <polygon points="24,4 6,22 6,50 42,50 42,22" fill="none" stroke="#E87722" strokeWidth="2.5" />
+          <polygon points="24,4 14,18 34,18" fill="#E87722" />
+          <rect x="16" y="32" width="16" height="18" fill="#E87722" />
           <text x="50" y="28" fontFamily="Arial Black,sans-serif" fontWeight="900" fontSize="17" fill="#111" letterSpacing="-0.5">Ashley.</text>
           <text x="50" y="46" fontFamily="Arial,sans-serif" fontWeight="700" fontSize="12" fill="#E87722" letterSpacing="2">HOMESTORE</text>
         </svg>
@@ -268,11 +268,11 @@ function ClientLogoCarousel() {
     {
       name: "Short & Suite by Flex",
       svg: (
-        <svg viewBox="0 0 210 64" xmlns="http://www.w3.org/2000/svg" style={{height:48,width:"auto"}}>
+        <svg viewBox="0 0 210 64" xmlns="http://www.w3.org/2000/svg" style={{ height: 48, width: "auto" }}>
           <text x="6" y="46" fontFamily="Georgia,serif" fontWeight="700" fontSize="46" fill="#111" fontStyle="italic">S</text>
           <text x="8" y="56" fontFamily="Arial,sans-serif" fontSize="8" fill="#888">°</text>
           <text x="48" y="26" fontFamily="Arial,sans-serif" fontWeight="700" fontSize="11" fill="#bbb" letterSpacing="2">SHORT &amp; SUITE</text>
-          <line x1="48" y1="31" x2="205" y2="31" stroke="#ddd" strokeWidth="0.8"/>
+          <line x1="48" y1="31" x2="205" y2="31" stroke="#ddd" strokeWidth="0.8" />
           <text x="60" y="44" fontFamily="Arial,sans-serif" fontSize="11" fill="#999" letterSpacing="1">— BY FLEX —</text>
         </svg>
       )
@@ -280,13 +280,13 @@ function ClientLogoCarousel() {
     {
       name: "Rent In Ottawa Property Management",
       svg: (
-        <svg viewBox="0 0 220 64" xmlns="http://www.w3.org/2000/svg" style={{height:48,width:"auto"}}>
-          <rect x="4" y="12" width="34" height="42" rx="2" fill="#1D4ED8" opacity="0.9"/>
-          <rect x="11" y="4" width="20" height="12" rx="1" fill="#1D4ED8"/>
-          <rect x="12" y="22" width="8" height="9" rx="1" fill="white"/>
-          <rect x="23" y="22" width="8" height="9" rx="1" fill="white"/>
-          <rect x="12" y="36" width="8" height="9" rx="1" fill="white"/>
-          <rect x="23" y="36" width="8" height="9" rx="1" fill="white"/>
+        <svg viewBox="0 0 220 64" xmlns="http://www.w3.org/2000/svg" style={{ height: 48, width: "auto" }}>
+          <rect x="4" y="12" width="34" height="42" rx="2" fill="#1D4ED8" opacity="0.9" />
+          <rect x="11" y="4" width="20" height="12" rx="1" fill="#1D4ED8" />
+          <rect x="12" y="22" width="8" height="9" rx="1" fill="white" />
+          <rect x="23" y="22" width="8" height="9" rx="1" fill="white" />
+          <rect x="12" y="36" width="8" height="9" rx="1" fill="white" />
+          <rect x="23" y="36" width="8" height="9" rx="1" fill="white" />
           <text x="46" y="25" fontFamily="Arial Black,sans-serif" fontWeight="900" fontSize="12" fill="#111">RENT IN OTTAWA</text>
           <text x="46" y="41" fontFamily="Arial,sans-serif" fontSize="10" fill="#555">Property Management</text>
         </svg>
@@ -295,8 +295,8 @@ function ClientLogoCarousel() {
     {
       name: "Roca Homes",
       svg: (
-        <svg viewBox="0 0 180 64" xmlns="http://www.w3.org/2000/svg" style={{height:48,width:"auto"}}>
-          <rect x="4" y="4" width="42" height="56" rx="3" fill="#DC2626"/>
+        <svg viewBox="0 0 180 64" xmlns="http://www.w3.org/2000/svg" style={{ height: 48, width: "auto" }}>
+          <rect x="4" y="4" width="42" height="56" rx="3" fill="#DC2626" />
           <text x="11" y="42" fontFamily="Arial Black,sans-serif" fontWeight="900" fontSize="28" fill="white">R</text>
           <text x="54" y="28" fontFamily="Arial Black,sans-serif" fontWeight="900" fontSize="18" fill="#111" letterSpacing="-0.5">ROCA</text>
           <text x="54" y="46" fontFamily="Arial,sans-serif" fontSize="13" fill="#555" letterSpacing="2">HOMES</text>
@@ -321,12 +321,12 @@ function ClientLogoCarousel() {
           <div className="flex-1 overflow-hidden relative">
             <div className="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
             <div className="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-            <div className="flex items-center gap-14 animate-marquee" style={{width:"max-content"}}>
+            <div className="flex items-center gap-14 animate-marquee" style={{ width: "max-content" }}>
               {allLogos.map((logo, idx) => (
                 <div
                   key={idx}
                   className="flex-shrink-0 flex items-center justify-center grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300 cursor-default"
-                  style={{height:48}}
+                  style={{ height: 48 }}
                 >
                   {logo.svg}
                 </div>
@@ -408,38 +408,67 @@ export default function ServicePageClient({ service }) {
   };
 
   const [formData, setFormData] = useState({
-    email: "", phone: "", city: "London", bedrooms: "1 Bedroom", bathrooms: "1 Bathroom",
+    email: "", phone: "", city: "London", postalCode: "", propertyType: "House",
+    bedrooms: "1 Bedroom", bathrooms: "1 Bathroom",
     frequency: "Biweekly", firstName: "", lastName: "",
     organization: "", contactPerson: "", serviceNeeded: "Standard Clean",
-    homes: "1 Home"
+    homes: "1 Home", preferredDate: "", preferredTime: "", notes: ""
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState("");
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+    setFormError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+    const fullName = (formData.firstName || formData.lastName)
+      ? `${formData.firstName} ${formData.lastName}`.trim()
+      : formData.contactPerson.trim();
+
+    if (fullName.length < 2) {
+      setFormError("Please enter your full name (at least 2 characters).");
+      return;
+    }
+    if (formData.phone.trim().length < 10) {
+      setFormError("Please enter a valid phone number (at least 10 characters).");
+      return;
+    }
+    const postal = formData.postalCode.trim() || formData.city || "London";
+    if (postal.length < 3) {
+      setFormError("Please enter a valid Postal / ZIP Code.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setFormError("");
     const payload = {
       customer: {
-        full_name: (formData.firstName || formData.lastName) ? `${formData.firstName} ${formData.lastName}` : (formData.contactPerson || "Website User"),
-        email: formData.email,
-        phone: formData.phone
+        full_name: fullName,
+        email: formData.email.trim(),
+        phone: formData.phone.trim()
       },
       address: {
-        postal_code: formData.city || "London",
-        property_type: formData.organization || "Residential"
+        postal_code: postal,
+        property_type: service.slug === "commercial-office-cleaning"
+          ? (formData.organization || "Office")
+          : (formData.propertyType || "Residential"),
+        address_details: formData.city ? `${formData.city}${formData.postalCode ? ` (${formData.postalCode})` : ""}` : postal
       },
       service_type: service.title,
       bedrooms: parseInt(formData.bedrooms) || 0,
       bathrooms: parseInt(formData.bathrooms) || 0,
-      cleaning_frequency: formData.frequency || "One-Time"
+      preferred_date: formData.preferredDate || undefined,
+      preferred_time: formData.preferredTime || undefined,
+      cleaning_frequency: formData.frequency || "One-Time",
+      additional_requirements: formData.notes.trim() || undefined
     };
 
     try {
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://localhost:5000/api`;
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
       const response = await fetch(`${apiBase}/quotes`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -449,13 +478,15 @@ export default function ServicePageClient({ service }) {
       if (response.ok) {
         router.push("/book-now/thank-you");
       } else {
-        const errorData = await response.json();
+        const errorData = await response.json().catch(() => ({}));
         console.error("Submission error:", errorData);
-        alert("Error submitting request. Please try again.");
+        setFormError(errorData.message || "Error submitting request. Please check your details and try again.");
       }
     } catch (error) {
       console.error("Fetch error:", error);
-      alert("Network error. Please check your connection.");
+      setFormError("Network error. Please check your connection.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -472,26 +503,51 @@ export default function ServicePageClient({ service }) {
             <h3 className="font-display font-bold text-lg text-primary-navy">Commercial Estimate</h3>
             <p className="text-neutral-gray text-xs mt-1">Connect with our business team</p>
           </div>
+          {formError && (
+            <div className="bg-red-50 text-red-600 px-3 py-2 rounded-lg text-xs font-semibold border border-red-100">
+              {formError}
+            </div>
+          )}
           <input type="text" name="organization" required value={formData.organization} onChange={handleInputChange} placeholder="Company Name*" className={inputClasses} />
-          <input type="text" name="contactPerson" required value={formData.contactPerson} onChange={handleInputChange} placeholder="Contact Person*" className={inputClasses} />
-          <input type="email" name="email" required value={formData.email} onChange={handleInputChange} placeholder="Email Address*" className={inputClasses} />
-          <input type="tel" name="phone" required value={formData.phone} onChange={handleInputChange} placeholder="Phone Number*" className={inputClasses} />
-          <button type="submit" className="w-full bg-primary-navy text-white font-semibold py-3 rounded-lg hover:bg-accent-teal transition-colors cursor-pointer text-sm">
-            Submit Intake Form
+          <input type="text" name="contactPerson" required value={formData.contactPerson} onChange={handleInputChange} placeholder="Contact Person Full Name*" className={inputClasses} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="email" name="email" required value={formData.email} onChange={handleInputChange} placeholder="Email Address*" className={inputClasses} />
+            <input type="tel" name="phone" required value={formData.phone} onChange={handleInputChange} placeholder="Phone Number*" className={inputClasses} />
+          </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            <select name="city" value={formData.city} onChange={handleInputChange} className={inputClasses}>
+              {CITIES.map(c => <option key={c}>{c}</option>)}
+            </select>
+            <input type="text" name="postalCode" required value={formData.postalCode} onChange={handleInputChange} placeholder="Postal / ZIP Code*" className={inputClasses} />
+          </div>
+          <textarea name="notes" rows={2} value={formData.notes} onChange={handleInputChange} placeholder="Square footage, schedule, or special notes..." className={`${inputClasses} resize-none`} />
+          <button type="submit" disabled={isSubmitting} className="w-full bg-primary-navy text-white font-semibold py-3 rounded-lg hover:bg-accent-teal transition-colors cursor-pointer text-sm disabled:opacity-70">
+            {isSubmitting ? "Submitting..." : "Submit Intake Form"}
           </button>
         </form>
       );
     }
 
     return (
-      <form onSubmit={handleSubmit} className="space-y-3.5">
-        <div className="text-center pb-3 border-b border-neutral-gray/10">
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <div className="text-center pb-2.5 border-b border-neutral-gray/10">
           <h3 className="font-display font-bold text-lg text-primary-navy">Get a Quote Now</h3>
           <p className="text-neutral-gray text-xs mt-1">Request a quote for your next clean</p>
         </div>
-        <input type="email" name="email" required value={formData.email} onChange={handleInputChange} placeholder="example@mail.com" className={inputClasses} />
-        <input type="tel" name="phone" required value={formData.phone} onChange={handleInputChange} placeholder="000-000-0000" className={inputClasses} />
-        <div className="grid grid-cols-3 gap-2">
+        {formError && (
+          <div className="bg-red-50 text-red-600 px-3 py-2 rounded-lg text-xs font-semibold border border-red-100">
+            {formError}
+          </div>
+        )}
+        <div className="grid grid-cols-2 gap-2.5">
+          <input type="text" name="firstName" required value={formData.firstName} onChange={handleInputChange} placeholder="First Name*" className={inputClasses} />
+          <input type="text" name="lastName" required value={formData.lastName} onChange={handleInputChange} placeholder="Last Name*" className={inputClasses} />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input type="email" name="email" required value={formData.email} onChange={handleInputChange} placeholder="Email*" className={inputClasses} />
+          <input type="tel" name="phone" required value={formData.phone} onChange={handleInputChange} placeholder="Phone*" className={inputClasses} />
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
           <div>
             <label className={labelClasses}>City</label>
             <select name="city" value={formData.city} onChange={handleInputChange} className={inputClasses}>
@@ -499,29 +555,48 @@ export default function ServicePageClient({ service }) {
             </select>
           </div>
           <div>
+            <label className={labelClasses}>Postal / ZIP *</label>
+            <input type="text" name="postalCode" required value={formData.postalCode} onChange={handleInputChange} placeholder="e.g. SW1A 1AA" className={inputClasses} />
+          </div>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <div>
+            <label className={labelClasses}>Property</label>
+            <select name="propertyType" value={formData.propertyType} onChange={handleInputChange} className={inputClasses}>
+              {["House", "Apartment", "Office"].map(o => <option key={o}>{o}</option>)}
+            </select>
+          </div>
+          <div>
             <label className={labelClasses}>Bedrooms</label>
             <select name="bedrooms" value={formData.bedrooms} onChange={handleInputChange} className={inputClasses}>
-              {["1 Bed","2 Beds","3 Beds","4 Beds","5+ Beds"].map(o => <option key={o}>{o}</option>)}
+              {["1 Bed", "2 Beds", "3 Beds", "4 Beds", "5+ Beds"].map(o => <option key={o}>{o}</option>)}
             </select>
           </div>
           <div>
             <label className={labelClasses}>Bathrooms</label>
             <select name="bathrooms" value={formData.bathrooms} onChange={handleInputChange} className={inputClasses}>
-              {["1 Bath","2 Baths","3 Baths","4+ Baths"].map(o => <option key={o}>{o}</option>)}
+              {["1 Bath", "2 Baths", "3 Baths", "4+ Baths"].map(o => <option key={o}>{o}</option>)}
             </select>
           </div>
         </div>
-        <div>
-          <label className={labelClasses}>Frequency</label>
-          <select name="frequency" value={formData.frequency} onChange={handleInputChange} className={inputClasses}>
-            <option value="Weekly">Weekly (15% Off)</option>
-            <option value="Biweekly">Biweekly (10% Off)</option>
-            <option value="Monthly">Monthly (5% Off)</option>
-            <option value="One-Time">One-Time (Standard)</option>
-          </select>
+        <div className="grid grid-cols-2 gap-2.5">
+          <div>
+            <label className={labelClasses}>Frequency</label>
+            <select name="frequency" value={formData.frequency} onChange={handleInputChange} className={inputClasses}>
+              <option value="Weekly">Weekly (15% Off)</option>
+              <option value="Biweekly">Biweekly (10% Off)</option>
+              <option value="Monthly">Monthly (5% Off)</option>
+              <option value="One-Time">One-Time</option>
+            </select>
+          </div>
+          <div>
+            <label className={labelClasses}>Preferred Date</label>
+            <input type="date" name="preferredDate" value={formData.preferredDate} onChange={handleInputChange} className={inputClasses} />
+          </div>
         </div>
-        <button type="submit" className="w-full bg-primary-navy text-white font-semibold py-3 rounded-lg hover:bg-accent-teal transition-colors cursor-pointer text-sm">
-          Submit
+        <textarea name="notes" rows={2} value={formData.notes} onChange={handleInputChange} placeholder="Additional requirements (optional)..." className={`${inputClasses} resize-none`} />
+        <button type="submit" disabled={isSubmitting} className="w-full bg-primary-navy text-white font-semibold py-3 rounded-lg hover:bg-accent-teal transition-colors cursor-pointer text-sm disabled:opacity-70">
+          {isSubmitting ? "Submitting..." : "Submit Quote Request"}
         </button>
       </form>
     );
@@ -632,7 +707,7 @@ export default function ServicePageClient({ service }) {
                 Select your bedroom size to compare pricing across all frequency options:
               </p>
               <div className="inline-flex bg-neutral-gray/8 p-1.5 rounded-2xl border border-neutral-gray/10 gap-1">
-                {["1 Bedroom","2 Bedroom","3 Bedroom","4 Bedroom"].map((tab, idx) => (
+                {["1 Bedroom", "2 Bedroom", "3 Bedroom", "4 Bedroom"].map((tab, idx) => (
                   <button key={idx} onClick={() => setSelectedPkgTab(idx)}
                     className="px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer"
                     style={{ backgroundColor: selectedPkgTab === idx ? "white" : "transparent", color: selectedPkgTab === idx ? "#2D2D2D" : "#767676", boxShadow: selectedPkgTab === idx ? "0 1px 4px rgba(0,0,0,0.08)" : "none" }}
@@ -670,7 +745,7 @@ export default function ServicePageClient({ service }) {
                     </div>
                     <p className="text-xs text-neutral-gray leading-relaxed">{pkg.desc}</p>
                   </div>
-                  <button 
+                  <button
                     onClick={() => {
                       const bedsStr = (selectedPkgTab + 1) >= 5 ? "5+" : (selectedPkgTab + 1).toString();
                       const freqStr = pkg.label === "One Time" ? "One time" : pkg.label;
@@ -681,7 +756,7 @@ export default function ServicePageClient({ service }) {
                         price: pkg.price.toString()
                       });
                       router.push(`/book-now/form?${searchParams.toString()}`);
-                    }} 
+                    }}
                     className={`w-full ${pkg.btnColor} hover:bg-primary-navy text-white font-semibold py-2.5 rounded-xl transition-colors text-xs cursor-pointer`}
                   >
                     Book Now
@@ -702,7 +777,7 @@ export default function ServicePageClient({ service }) {
                 <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">Our {service.title} Package</h2>
                 <p className="text-neutral-gray text-base leading-relaxed">Moving is stressful enough. Our {service.title.toLowerCase()} package is designed to handle the deepest scrub of your property so you can focus on settling in or handing over the keys.</p>
                 <ul className="space-y-3">
-                  {["Deep scrubbing of baseboards, window sills, and outlets","Complete sanitization of all kitchen appliances inside and out","Detailed inside-cabinet and closet dusting","Bathroom scrubbing including behind toilet and under sinks","Available same-day or on short notice"].map((t, i) => (
+                  {["Deep scrubbing of baseboards, window sills, and outlets", "Complete sanitization of all kitchen appliances inside and out", "Detailed inside-cabinet and closet dusting", "Bathroom scrubbing including behind toilet and under sinks", "Available same-day or on short notice"].map((t, i) => (
                     <li key={i} className="flex items-start space-x-3 text-sm text-neutral-gray">
                       <Check className="w-4 h-4 text-accent-teal flex-shrink-0 mt-0.5 stroke-[3]" />
                       <span>{t}</span>
@@ -722,14 +797,14 @@ export default function ServicePageClient({ service }) {
                     <p className="text-xs text-neutral-gray">Minimum 2 hours. Our most complete checklist.</p>
                   </div>
                   <ul className="space-y-3 border-t border-b border-neutral-gray/10 py-5">
-                    {["Full clean including all appliances","Inside cabinet cleaning included","Most extensive checklist package"].map((t, i) => (
+                    {["Full clean including all appliances", "Inside cabinet cleaning included", "Most extensive checklist package"].map((t, i) => (
                       <li key={i} className="flex items-start space-x-2.5 text-xs text-neutral-gray">
                         <Check className="w-4 h-4 text-accent-teal flex-shrink-0 mt-0.5" />
                         <span>{t}</span>
                       </li>
                     ))}
                   </ul>
-                  <button onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))} className={`w-full bg-accent-teal hover:bg-primary-navy text-white font-semibold py-3 rounded-xl transition-colors text-sm cursor-pointer`}>
+                  <button onClick={() => router.push(`/book-now/form?service=${service.slug}`)} className={`w-full bg-accent-teal hover:bg-primary-navy text-white font-semibold py-3 rounded-xl transition-colors text-sm cursor-pointer`}>
                     Book Move Clean
                   </button>
                 </motion.div>

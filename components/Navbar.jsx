@@ -133,6 +133,7 @@ export default function Navbar() {
 
   // Quote Modal State
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
+  const [quoteModalPrefill, setQuoteModalPrefill] = useState(null);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
 
   const reviewsData = [
@@ -217,7 +218,8 @@ export default function Navbar() {
       setQuoteForm(prev => ({ ...prev, city: e.detail }));
     };
 
-    const handleOpenQuoteModal = () => {
+    const handleOpenQuoteModal = (e) => {
+      setQuoteModalPrefill(e?.detail || null);
       setQuoteModalOpen(true);
     };
 
@@ -482,7 +484,10 @@ export default function Navbar() {
               <motion.button
                 whileHover={{ scale: 1.04, boxShadow: "0 10px 20px -5px rgba(13, 148, 136, 0.4)" }}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => setQuoteModalOpen(true)}
+                onClick={() => {
+                  setQuoteModalPrefill(null);
+                  setQuoteModalOpen(true);
+                }}
                 className="bg-gradient-to-r from-accent-teal to-accent-teal-light text-white font-semibold text-sm px-6 xl:px-7 py-3.5 rounded-full transition-all shadow-premium cursor-pointer whitespace-nowrap"
               >
                 Get a Free Quote
@@ -492,7 +497,10 @@ export default function Navbar() {
             {/* Mobile menu button & CTAs */}
             <div className="flex items-center lg:hidden space-x-1.5 sm:space-x-3">
               <button
-                onClick={() => setQuoteModalOpen(true)}
+                onClick={() => {
+                  setQuoteModalPrefill(null);
+                  setQuoteModalOpen(true);
+                }}
                 className="bg-accent-teal hover:bg-accent-teal-light text-white font-bold text-[10px] sm:text-xs px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-md transition-colors cursor-pointer shadow-premium"
               >
                 Get a Free Quote
@@ -656,7 +664,15 @@ export default function Navbar() {
         </AnimatePresence>
       </header>
 
-      <MultiStepQuoteModal isOpen={quoteModalOpen} onClose={() => setQuoteModalOpen(false)} />
+      <MultiStepQuoteModal
+        key={quoteModalOpen ? JSON.stringify(quoteModalPrefill || {}) : "closed"}
+        isOpen={quoteModalOpen}
+        onClose={() => {
+          setQuoteModalOpen(false);
+          setQuoteModalPrefill(null);
+        }}
+        initialData={quoteModalPrefill}
+      />
 
       {/* First Visit Force City Selection Modal */}
       <AnimatePresence>

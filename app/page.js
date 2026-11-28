@@ -53,6 +53,75 @@ export default function HomePage() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [activeCity, setActiveCity] = useState("British");
+  const [estimator, setEstimator] = useState({
+    propertyType: "House",
+    cleaningType: "Regular Cleaning",
+    bedrooms: "2",
+    bathrooms: "1",
+    cleaningFrequency: "One-Time",
+  });
+  const [estimateResult, setEstimateResult] = useState({
+    estimated_hours: 4,
+    estimated_price_min: 200,
+    estimated_price_max: 240,
+    frequency_discount_percent: 0,
+    requires_custom_quote: false,
+  });
+  const [estimating, setEstimating] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setEstimating(true);
+      try {
+        const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
+        const res = await fetch(`${apiBase}/quotes/estimate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            service_type: estimator.cleaningType,
+            property_type: estimator.propertyType,
+            bedrooms: parseInt(estimator.bedrooms, 10) || 1,
+            bathrooms: parseInt(estimator.bathrooms, 10) || 1,
+            cleaning_frequency: estimator.cleaningFrequency,
+          }),
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json?.success && json.data) {
+            setEstimateResult(json.data);
+            return;
+          }
+        }
+      } catch (err) {
+        if (err.name === "AbortError") return;
+      } finally {
+        setEstimating(false);
+      }
+      // Fallback calculation if backend is unreachable
+      const beds = parseInt(estimator.bedrooms, 10) || 1;
+      const baths = parseInt(estimator.bathrooms, 10) || 1;
+      const baseHrs = estimator.cleaningType.includes("Deep") || estimator.cleaningType.includes("Move") ? 3 : estimator.cleaningType.includes("Commercial") ? 3.5 : 2;
+      const propHrs = estimator.propertyType === "Office" ? 1 : estimator.propertyType === "House" ? 0.5 : 0;
+      const hours = Number((baseHrs + beds * 0.5 + baths * 0.5 + propHrs).toFixed(1));
+      const basePrice = estimator.cleaningType.includes("Deep") ? 250 : estimator.cleaningType.includes("Move") ? 300 : estimator.cleaningType.includes("Commercial") ? 200 : 120;
+      const disc = estimator.cleaningFrequency === "Weekly" ? 15 : estimator.cleaningFrequency === "Biweekly" ? 10 : estimator.cleaningFrequency === "Monthly" ? 5 : 0;
+      const raw = basePrice + beds * 20 + baths * 15 + (propHrs > 0 ? 25 : 0);
+      const min = Math.round(raw * (1 - disc / 100));
+      setEstimateResult({
+        estimated_hours: hours,
+        estimated_price_min: min,
+        estimated_price_max: Math.round(min * 1.2),
+        frequency_discount_percent: disc,
+        requires_custom_quote: estimator.cleaningType.includes("Commercial") || estimator.cleaningType.includes("Move"),
+      });
+    }, 200);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [estimator]);
 
   // Parallax scroll variables for the "What Defines Clearora" background image
   const whatDefinesRef = useRef(null);
@@ -820,7 +889,7 @@ export default function HomePage() {
                 <motion.button
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
-                  onClick={() => setPageQuoteOpen(true)}
+                  onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
                   className="bg-primary-navy text-white hover:bg-neutral-gray font-semibold px-8 py-3.5 rounded-full transition-colors shadow-md text-sm cursor-pointer"
                 >
                   Book Your Guaranteed Service
@@ -851,43 +920,85 @@ export default function HomePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-primary-navy">Property Type</label>
-                <select className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal">
-                  <option>Apartment</option>
-                  <option>House</option>
-                  <option>Office</option>
+                <select
+                  value={estimator.propertyType}
+                  onChange={(e) => setEstimator((prev) => ({ ...prev, propertyType: e.target.value }))}
+                  className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal"
+                >
+                  <option value="Apartment">Apartment</option>
+                  <option value="House">House</option>
+                  <option value="Office">Office</option>
                 </select>
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-primary-navy">Cleaning Type</label>
-                <select className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal">
-                  <option>Regular Cleaning</option>
-                  <option>Deep Cleaning</option>
-                  <option>Move-In / Move-Out</option>
+                <select
+                  value={estimator.cleaningType}
+                  onChange={(e) => setEstimator((prev) => ({ ...prev, cleaningType: e.target.value }))}
+                  className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal"
+                >
+                  <option value="Regular Cleaning">Regular Cleaning</option>
+                  <option value="Deep Cleaning">Deep Cleaning</option>
+                  <option value="Move-In / Move-Out">Move-In / Move-Out</option>
                 </select>
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-primary-navy">Bedrooms</label>
-                <select className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal">
-                  <option>1 Bedroom</option>
-                  <option>2 Bedrooms</option>
-                  <option>3 Bedrooms</option>
-                  <option>4+ Bedrooms</option>
+                <select
+                  value={estimator.bedrooms}
+                  onChange={(e) => setEstimator((prev) => ({ ...prev, bedrooms: e.target.value }))}
+                  className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal"
+                >
+                  <option value="1">1 Bedroom</option>
+                  <option value="2">2 Bedrooms</option>
+                  <option value="3">3 Bedrooms</option>
+                  <option value="4">4+ Bedrooms</option>
                 </select>
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-primary-navy">Bathrooms</label>
-                <select className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal">
-                  <option>1 Bathroom</option>
-                  <option>2 Bathrooms</option>
-                  <option>3 Bathrooms</option>
-                  <option>4+ Bathrooms</option>
+                <select
+                  value={estimator.bathrooms}
+                  onChange={(e) => setEstimator((prev) => ({ ...prev, bathrooms: e.target.value }))}
+                  className="w-full bg-white border border-neutral-gray/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent-teal"
+                >
+                  <option value="1">1 Bathroom</option>
+                  <option value="2">2 Bathrooms</option>
+                  <option value="3">3 Bathrooms</option>
+                  <option value="4">4+ Bathrooms</option>
                 </select>
               </div>
             </div>
             <div className="text-center">
-              <p className="text-neutral-gray text-sm mb-6">Estimated Time: <span className="font-bold text-accent-teal text-lg">2 - 3 Hours</span></p>
+              <p className="text-neutral-gray text-sm mb-6">
+                Estimated Time:{" "}
+                <span className="font-bold text-accent-teal text-lg">
+                  {estimating ? "Calculating..." : `${estimateResult.estimated_hours} Hours`}
+                </span>
+                {!estimating && estimateResult.estimated_price_min > 0 && (
+                  <span className="text-neutral-gray">
+                    {" "}· Indicative Price: <span className="font-semibold text-primary-navy">£{estimateResult.estimated_price_min} - £{estimateResult.estimated_price_max}</span>
+                  </span>
+                )}
+              </p>
               <button
-                onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
+                onClick={() =>
+                  window.dispatchEvent(
+                    new CustomEvent('clearora_open_quote_modal', {
+                      detail: {
+                        propertyType: estimator.propertyType,
+                        serviceType:
+                          estimator.cleaningType === "Regular Cleaning"
+                            ? "Regular Home Cleaning"
+                            : estimator.cleaningType === "Move-In / Move-Out"
+                              ? "Move-In Cleaning"
+                              : estimator.cleaningType,
+                        bedrooms: estimator.bedrooms === "4" ? "4" : estimator.bedrooms,
+                        bathrooms: estimator.bathrooms === "4" ? "4+" : estimator.bathrooms,
+                      },
+                    })
+                  )
+                }
                 className="bg-primary-navy hover:bg-neutral-gray text-white font-semibold px-8 py-3.5 rounded-full transition-colors shadow-md text-sm cursor-pointer w-full sm:w-auto"
               >
                 Proceed to Personalized Quote

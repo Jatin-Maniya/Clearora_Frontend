@@ -3,53 +3,73 @@
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
+import {
   ChevronDown, Star, Plus, Minus, CheckCircle2, Loader2
 } from "lucide-react";
+import { SERVICES } from "@/data/services";
 
 function BookNowFormContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
 
-  // Form states matching screenshot
-  const [bedrooms, setBedrooms] = useState("3");
-  const [bathrooms, setBathrooms] = useState("2");
+  const paramService = searchParams?.get("service");
+  const matchedInitialService = paramService
+    ? SERVICES.find((s) => s.slug === paramService || s.title === paramService)
+    : null;
+
+  // Form states aligned with backend bookingSchema
+  const [serviceType, setServiceType] = useState(
+    matchedInitialService?.title || "Regular Home Cleaning"
+  );
+  const [propertyType, setPropertyType] = useState(
+    searchParams?.get("propertyType") || "House"
+  );
+  const [bedrooms, setBedrooms] = useState(searchParams?.get("bedrooms") || "3");
+  const [bathrooms, setBathrooms] = useState(searchParams?.get("bathrooms") || "2");
   const [halfBathrooms, setHalfBathrooms] = useState("Select the number of half bathrooms");
-  const [frequency, setFrequency] = useState("One time");
+  const [frequency, setFrequency] = useState(searchParams?.get("frequency") || "One time");
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("Cities");
+  const [postalCode, setPostalCode] = useState("");
+  const [addressDetails, setAddressDetails] = useState("");
 
   // Step 2 states
   const [bookingDate, setBookingDate] = useState("");
   const [bookingTime, setBookingTime] = useState("");
+  const [additionalRequirements, setAdditionalRequirements] = useState("");
 
   // Navigation states
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [services, setServices] = useState([]);
-  const [price, setPrice] = useState(null);
-
-  // Pre-fill form from URL query parameters (e.g. when clicking Book Now on a service page)
-  const searchParams = useSearchParams();
-  useEffect(() => {
-    if (searchParams) {
-      if (searchParams.get('bedrooms')) setBedrooms(searchParams.get('bedrooms'));
-      if (searchParams.get('frequency')) setFrequency(searchParams.get('frequency'));
-      if (searchParams.get('price')) setPrice(searchParams.get('price'));
-    }
-  }, [searchParams]);
+  const [price] = useState(searchParams?.get("price") || null);
 
   useEffect(() => {
+    const controller = new AbortController();
     const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
-    fetch(`${apiBase}/services`)
-      .then(res => res.json())
+    fetch(`${apiBase}/services`, { signal: controller.signal })
+      .then(async res => {
+        if (!res.ok) {
+          console.warn(`Services API returned HTTP ${res.status}; using local fallback.`);
+          return null;
+        }
+        return res.json();
+      })
       .then(data => {
-        if (data.success) {
+        if (data?.success && Array.isArray(data.data) && data.data.length > 0) {
           setServices(data.data);
         }
       })
-      .catch(err => console.error("Error fetching services:", err));
+      .catch(err => {
+        if (err.name !== "AbortError") {
+          console.warn("Could not reach services API; using local fallback.", err);
+        }
+      });
+    return () => controller.abort();
   }, []);
 
   // Accordion toggle states
@@ -92,15 +112,28 @@ function BookNowFormContent() {
   };
 
   const nextStep = () => {
+    setErrorMsg("");
     if (step === 1) {
-      if (!email || !phone || city === "Cities") {
-        alert("Please fill in your Email, Phone and select a City.");
+      if (fullName.trim().length < 2) {
+        setErrorMsg("Please enter your Full Name (at least 2 characters).");
+        return;
+      }
+      if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        setErrorMsg("Please enter a valid Email address.");
+        return;
+      }
+      if (phone.trim().length < 10) {
+        setErrorMsg("Please enter a valid Phone number (at least 10 characters).");
+        return;
+      }
+      if (city === "Cities" || postalCode.trim().length < 3) {
+        setErrorMsg("Please select your City and enter a valid Postal / ZIP Code.");
         return;
       }
       setStep(2);
     } else if (step === 2) {
       if (!bookingDate || !bookingTime) {
-        alert("Please select a date and time.");
+        setErrorMsg("Please select a preferred date and arrival time.");
         return;
       }
       setStep(3);
@@ -110,35 +143,43 @@ function BookNowFormContent() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (step !== 3) return;
-    
+
     setIsSubmitting(true);
+    setErrorMsg("");
     try {
-      // Find a default service or match based on logic. We'll use "Regular Cleaning" by default.
-      const defaultService = services.find(s => s.name === "Regular Cleaning") || services[0];
-      
-      if (!defaultService) {
-        alert("Error: Services not loaded yet.");
-        return;
+      const matchedApiService = services.find(
+        (s) => s.slug === serviceType || s.name === serviceType
+      );
+      const resolvedServiceType = matchedApiService?.name || serviceType || "Regular Home Cleaning";
+
+      const notesParts = [];
+      if (halfBathrooms !== "Select the number of half bathrooms") {
+        notesParts.push(`Half Bathrooms: ${halfBathrooms}`);
+      }
+      if (additionalRequirements.trim()) {
+        notesParts.push(additionalRequirements.trim());
       }
 
       const payload = {
         customer: {
-          full_name: "Online Booker",
-          email,
-          phone
+          full_name: fullName.trim(),
+          email: email.trim(),
+          phone: phone.trim()
         },
         address: {
-          postal_code: city,
-          property_type: "Residential",
-          address_details: city
+          postal_code: postalCode.trim(),
+          property_type: propertyType,
+          address_details: addressDetails.trim()
+            ? `${addressDetails.trim()}, ${city}`
+            : `${city} (${postalCode.trim()})`
         },
-        service_type: defaultService.name,
+        service_type: resolvedServiceType,
         bedrooms: parseInt(bedrooms.replace('+', '')) || 0,
         bathrooms: parseInt(bathrooms.replace('+', '')) || 0,
         booking_date: bookingDate,
         booking_time: bookingTime,
         cleaning_frequency: frequency,
-        additional_requirements: `Half Bathrooms: ${halfBathrooms}`
+        additional_requirements: notesParts.join(" | ")
       };
 
       const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
@@ -147,20 +188,20 @@ function BookNowFormContent() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      
+
       if (response.ok) {
         setSubmitted(true);
         setTimeout(() => {
           router.push("/book-now/thank-you");
         }, 2000);
       } else {
-        const errorData = await response.json();
+        const errorData = await response.json().catch(() => ({}));
         console.error(errorData);
-        alert("There was an error processing your booking. Please try again.");
+        setErrorMsg(errorData.message || "There was an error processing your booking. Please try again.");
       }
     } catch (error) {
       console.error(error);
-      alert("There was an error processing your booking. Please try again.");
+      setErrorMsg("Unable to connect to the booking server. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -172,28 +213,26 @@ function BookNowFormContent() {
         className="max-w-6xl w-full bg-white rounded-[24px] shadow-xl border border-neutral-gray/10 mx-auto flex flex-col md:flex-row items-start"
         style={{ background: 'linear-gradient(to right, #FCFAF7 58%, #ffffff 58%)' }}
       >
-        
+
         {/* LEFT COLUMN: scrolls with the page */}
         <div className="bg-[#FCFAF7] p-6 sm:p-10 pb-16 flex flex-col w-full md:w-[58%]">
-          
+
           {/* Step Indicators */}
           <div className="flex items-center space-x-2 sm:space-x-4 mb-8 pb-6 border-b border-neutral-gray/10">
             {[
               { num: 1, label: "SERVICE" },
               { num: 2, label: "DATE AND EXTRAS" },
-              { num: 3, label: "PAYMENT" }
+              { num: 3, label: "CONFIRM" }
             ].map(s => (
               <div key={s.num} className="flex items-center space-x-1.5 sm:space-x-2">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${
-                  s.num <= step
-                    ? "bg-accent-teal text-white" 
-                    : "bg-white border border-neutral-gray/20 text-neutral-gray"
-                }`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${s.num <= step
+                  ? "bg-accent-teal text-white"
+                  : "bg-white border border-neutral-gray/20 text-neutral-gray"
+                  }`}>
                   {s.num < step ? <CheckCircle2 className="w-4 h-4" /> : s.num}
                 </div>
-                <span className={`text-[10px] font-bold tracking-wider ${
-                  s.num <= step ? "text-accent-teal" : "text-neutral-gray"
-                }`}>
+                <span className={`text-[10px] font-bold tracking-wider ${s.num <= step ? "text-accent-teal" : "text-neutral-gray"
+                  }`}>
                   {s.label}
                 </span>
                 {s.num < 3 && <div className="w-6 sm:w-10 h-px bg-neutral-gray/20"></div>}
@@ -208,26 +247,62 @@ function BookNowFormContent() {
                 <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-6">
                   <CheckCircle2 className="w-10 h-10 text-emerald-600 animate-bounce" />
                 </div>
-                <h3 className="font-display font-bold text-2xl text-primary-navy mb-2">Quote Request Received!</h3>
+                <h3 className="font-display font-bold text-2xl text-primary-navy mb-2">Booking Request Received!</h3>
                 <p className="text-neutral-gray text-sm max-w-sm">
-                  Thank you! Redirecting you to our confirmation page...
+                  Thank you, {fullName}! Redirecting you to our confirmation page...
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="text-left relative">
-                
+                {errorMsg && (
+                  <div className="mb-6 bg-red-50 text-red-600 px-4 py-3 rounded-xl text-sm font-semibold border border-red-100">
+                    {errorMsg}
+                  </div>
+                )}
+
                 {/* STEP 1: SERVICE */}
                 <div className={`space-y-6 transition-all duration-300 ${step === 1 ? 'block opacity-100' : 'hidden opacity-0'}`}>
                   <div>
                     <h3 className="font-display font-black text-2xl text-primary-navy mb-4">
-                      Step 1: How many bedrooms and bathrooms do you have?
+                      Step 1: Select Service &amp; Property Size
                     </h3>
-                    
+
                     <div className="space-y-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">CLEANING SERVICE:</label>
+                          <div className="relative">
+                            <select
+                              value={serviceType}
+                              onChange={(e) => setServiceType(e.target.value)}
+                              className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                            >
+                              {SERVICES.map((s) => (
+                                <option key={s.slug} value={s.title}>{s.title}</option>
+                              ))}
+                            </select>
+                            <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          </div>
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">PROPERTY TYPE:</label>
+                          <div className="relative">
+                            <select
+                              value={propertyType}
+                              onChange={(e) => setPropertyType(e.target.value)}
+                              className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                            >
+                              {["House", "Apartment", "Office"].map(pt => <option key={pt} value={pt}>{pt}</option>)}
+                            </select>
+                            <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          </div>
+                        </div>
+                      </div>
+
                       <div>
                         <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">BEDROOMS:</label>
                         <div className="relative">
-                          <select 
+                          <select
                             value={bedrooms}
                             onChange={(e) => setBedrooms(e.target.value)}
                             className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
@@ -241,7 +316,7 @@ function BookNowFormContent() {
                       <div>
                         <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">BATHROOMS:</label>
                         <div className="relative">
-                          <select 
+                          <select
                             value={bathrooms}
                             onChange={(e) => setBathrooms(e.target.value)}
                             className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
@@ -255,7 +330,7 @@ function BookNowFormContent() {
                       <div>
                         <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">HALF BATHROOMS:</label>
                         <div className="relative">
-                          <select 
+                          <select
                             value={halfBathrooms}
                             onChange={(e) => setHalfBathrooms(e.target.value)}
                             className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
@@ -282,11 +357,10 @@ function BookNowFormContent() {
                                 key={f.id}
                                 type="button"
                                 onClick={() => setFrequency(f.id)}
-                                className={`px-3 py-4 text-xs font-semibold cursor-pointer border-r border-accent-teal/15 last:border-0 transition-colors ${
-                                  isSelected 
-                                    ? "bg-gradient-to-r from-accent-teal to-accent-teal-light text-white" 
-                                    : "bg-white text-primary-navy hover:bg-neutral-gray/5"
-                                }`}
+                                className={`px-3 py-4 text-xs font-semibold cursor-pointer border-r border-accent-teal/15 last:border-0 transition-colors ${isSelected
+                                  ? "bg-gradient-to-r from-accent-teal to-accent-teal-light text-white"
+                                  : "bg-white text-primary-navy hover:bg-neutral-gray/5"
+                                  }`}
                               >
                                 {f.label}
                               </button>
@@ -308,8 +382,19 @@ function BookNowFormContent() {
                       </p>
                     </div>
 
+                    <div>
+                      <input
+                        type="text"
+                        required={step === 1}
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        placeholder="Full Name*"
+                        className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
+                      />
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <input 
+                      <input
                         type="email"
                         required={step === 1}
                         value={email}
@@ -317,7 +402,7 @@ function BookNowFormContent() {
                         placeholder="Email*"
                         className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
                       />
-                      <input 
+                      <input
                         type="tel"
                         required={step === 1}
                         value={phone}
@@ -327,18 +412,38 @@ function BookNowFormContent() {
                       />
                     </div>
 
-                    <div className="relative">
-                      <select 
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
-                        className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal cursor-pointer appearance-none shadow-sm font-semibold"
-                      >
-                        <option value="Cities" disabled>Please select a city</option>
-                        {["London", "Edinburgh", "Bristol", "York", "Manchester"].map(c => (
-                          <option key={c} value={c}>{c}</option>
-                        ))}
-                      </select>
-                      <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="relative">
+                        <select
+                          value={city}
+                          onChange={(e) => setCity(e.target.value)}
+                          className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal cursor-pointer appearance-none shadow-sm font-semibold"
+                        >
+                          <option value="Cities" disabled>Please select a city</option>
+                          {["London", "Edinburgh", "Bristol", "York", "Manchester"].map(c => (
+                            <option key={c} value={c}>{c}</option>
+                          ))}
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      </div>
+                      <input
+                        type="text"
+                        required={step === 1}
+                        value={postalCode}
+                        onChange={(e) => setPostalCode(e.target.value)}
+                        placeholder="Postal / ZIP Code*"
+                        className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
+                      />
+                    </div>
+
+                    <div>
+                      <input
+                        type="text"
+                        value={addressDetails}
+                        onChange={(e) => setAddressDetails(e.target.value)}
+                        placeholder="Street Address / Unit (Optional)"
+                        className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
+                      />
                     </div>
                   </div>
 
@@ -358,13 +463,13 @@ function BookNowFormContent() {
                 <div className={`space-y-6 transition-all duration-300 ${step === 2 ? 'block opacity-100' : 'hidden opacity-0'}`}>
                   <div>
                     <h3 className="font-display font-black text-2xl text-primary-navy mb-4">
-                      Step 2: Choose Date & Time
+                      Step 2: Choose Date &amp; Time
                     </h3>
-                    
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">SERVICE DATE:</label>
-                        <input 
+                        <input
                           type="date"
                           required={step === 2}
                           value={bookingDate}
@@ -375,7 +480,7 @@ function BookNowFormContent() {
                       <div>
                         <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">ARRIVAL TIME:</label>
                         <div className="relative">
-                          <select 
+                          <select
                             required={step === 2}
                             value={bookingTime}
                             onChange={(e) => setBookingTime(e.target.value)}
@@ -384,10 +489,22 @@ function BookNowFormContent() {
                             <option value="" disabled>Select Arrival Time</option>
                             <option value="Morning (8AM - 12PM)">Morning (8AM - 12PM)</option>
                             <option value="Afternoon (12PM - 4PM)">Afternoon (12PM - 4PM)</option>
+                            <option value="Evening (4PM - 8PM)">Evening (4PM - 8PM)</option>
                           </select>
                           <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                       </div>
+                    </div>
+
+                    <div className="mt-4">
+                      <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">ADDITIONAL REQUIREMENTS / SPECIAL INSTRUCTIONS:</label>
+                      <textarea
+                        rows={3}
+                        value={additionalRequirements}
+                        onChange={(e) => setAdditionalRequirements(e.target.value)}
+                        placeholder="Tell us about pets, lockbox/entry instructions, or priority areas..."
+                        className="w-full bg-white border border-neutral-gray/20 rounded-2xl px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-medium placeholder-neutral-gray/50 resize-none"
+                      />
                     </div>
                   </div>
 
@@ -419,22 +536,36 @@ function BookNowFormContent() {
                     </h3>
                     <div className="bg-white border border-accent-teal/20 rounded-2xl p-5 shadow-sm space-y-3 text-sm text-primary-navy">
                       <div className="flex justify-between pb-3 border-b border-neutral-gray/10">
+                        <span className="font-bold text-neutral-gray">Customer</span>
+                        <span className="font-semibold text-right">{fullName}</span>
+                      </div>
+                      <div className="flex justify-between pb-3 border-b border-neutral-gray/10">
+                        <span className="font-bold text-neutral-gray">Service</span>
+                        <span className="font-semibold text-right">{serviceType} ({propertyType})</span>
+                      </div>
+                      <div className="flex justify-between pb-3 border-b border-neutral-gray/10">
                         <span className="font-bold text-neutral-gray">Property</span>
-                        <span className="font-semibold text-right">{bedrooms} Bed, {bathrooms} Bath in {city}</span>
+                        <span className="font-semibold text-right">{bedrooms} Bed, {bathrooms} Bath in {city} ({postalCode})</span>
                       </div>
                       <div className="flex justify-between pb-3 border-b border-neutral-gray/10">
                         <span className="font-bold text-neutral-gray">Schedule</span>
                         <span className="font-semibold text-right">{bookingDate || "TBD"} at {bookingTime || "TBD"} ({frequency})</span>
                       </div>
+                      {additionalRequirements.trim() && (
+                        <div className="flex justify-between pb-3 border-b border-neutral-gray/10 gap-4">
+                          <span className="font-bold text-neutral-gray">Notes</span>
+                          <span className="font-semibold text-right">{additionalRequirements}</span>
+                        </div>
+                      )}
                       {price && (
                         <div className="flex justify-between pb-3 border-b border-neutral-gray/10">
                           <span className="font-bold text-neutral-gray">Estimated Total</span>
-                          <span className="font-black text-accent-teal">${price}</span>
+                          <span className="font-black text-accent-teal">£{price}</span>
                         </div>
                       )}
                       <div className="flex justify-between">
                         <span className="font-bold text-neutral-gray">Contact</span>
-                        <span className="font-semibold text-right">{email}<br/>{phone}</span>
+                        <span className="font-semibold text-right">{email}<br />{phone}</span>
                       </div>
                     </div>
                     <p className="text-xs text-neutral-gray mt-4 text-center">Payment will be collected securely after service completion.</p>
@@ -466,7 +597,7 @@ function BookNowFormContent() {
 
         {/* RIGHT COLUMN: SIDEBAR REVIEWS & FAQS — scrolls with the page */}
         <div className="bg-white p-6 sm:p-8 flex flex-col space-y-6 md:border-l border-neutral-gray/10 w-full md:w-[42%]">
-          
+
           {/* Reviews Banner */}
           <div className="flex items-center space-x-3.5 pb-4 border-b border-neutral-gray/10 text-left">
             <div className="w-11 h-11 rounded-full bg-primary-navy flex items-center justify-center text-white font-bold text-lg select-none">
@@ -494,8 +625,8 @@ function BookNowFormContent() {
               const globalIdx = reviewPage * 3 + idx;
               const isExpanded = expandedReviews[globalIdx];
               const shouldTruncate = rev.text.length > 100;
-              const displayText = shouldTruncate && !isExpanded 
-                ? rev.text.substring(0, 100) + "..." 
+              const displayText = shouldTruncate && !isExpanded
+                ? rev.text.substring(0, 100) + "..."
                 : rev.text;
 
               return (
@@ -525,7 +656,7 @@ function BookNowFormContent() {
                 </div>
               );
             })}
-            
+
             {/* Pagination Button */}
             <div className="flex justify-start">
               <button

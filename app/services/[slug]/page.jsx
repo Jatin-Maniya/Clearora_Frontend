@@ -8,6 +8,18 @@ export function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }) {
+  const resolvedParams = await params;
+  const service = SERVICES.find((s) => s.slug === resolvedParams.slug);
+  if (!service) {
+    return { title: "Service Not Found | Clearora" };
+  }
+  return {
+    title: `${service.title} | Clearora Cleaning Service`,
+    description: service.tagline || service.intro,
+  };
+}
+
 export default async function DynamicServicePage({ params }) {
   const resolvedParams = await params;
   const { slug } = resolvedParams;

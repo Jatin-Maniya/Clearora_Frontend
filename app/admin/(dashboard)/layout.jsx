@@ -2,16 +2,16 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { 
-  LayoutDashboard, 
-  FileText, 
-  CalendarDays, 
-  Users, 
+import {
+  LayoutDashboard,
+  FileText,
+  CalendarDays,
+  Users,
   LogOut,
-  Hexagon,
-  Search,
-  Bell,
-  ChevronDown
+  Briefcase,
+  Star,
+  Mail,
+  Search
 } from "lucide-react";
 
 export default function AdminDashboardLayout({ children }) {
@@ -23,6 +23,9 @@ export default function AdminDashboardLayout({ children }) {
     { name: "Quotes", href: "/admin/quotes", icon: FileText },
     { name: "Bookings", href: "/admin/bookings", icon: CalendarDays },
     { name: "Customers", href: "/admin/customers", icon: Users },
+    { name: "Services", href: "/admin/services", icon: Briefcase },
+    { name: "Reviews", href: "/admin/reviews", icon: Star },
+    { name: "Contacts", href: "/admin/contacts", icon: Mail },
   ];
 
   const handleLogout = async () => {

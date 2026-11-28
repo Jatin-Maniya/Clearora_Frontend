@@ -9,24 +9,28 @@ import Link from "next/link";
 const pricingPlans = [
   {
     name: "Regular Cleaning",
+    modalService: "Regular Home Cleaning",
     pricingDisplay: "Starting price / hourly rate",
     cta: "Get a Quote",
     popular: true,
   },
   {
     name: "Deep Cleaning",
+    modalService: "Deep Cleaning",
     pricingDisplay: "Starting price / customized",
     cta: "Get a Quote",
     popular: false,
   },
   {
     name: "Move-In / Move-Out",
+    modalService: "Move-In Cleaning",
     pricingDisplay: "From price / customized",
     cta: "Get a Quote",
     popular: false,
   },
   {
     name: "Commercial Cleaning",
+    modalService: "Commercial / Office Cleaning",
     pricingDisplay: "Custom quote",
     cta: "Request Quote",
     popular: false,
@@ -36,14 +40,14 @@ const pricingPlans = [
 export default function PricingPage() {
   return (
     <>
-      <PageHero 
+      <PageHero
         title="Simple, Transparent Pricing"
         subtitle="No hidden fees. Just exceptional cleaning services tailored to your space."
       />
-      
+
       <section className="py-20 md:py-24 bg-[#FCFAF7]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
             <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">
               Flexible Pricing Packages
@@ -53,7 +57,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -69,8 +73,8 @@ export default function PricingPage() {
             {/* Table Rows */}
             <div className="divide-y divide-neutral-gray/10">
               {pricingPlans.map((plan, idx) => (
-                <div 
-                  key={idx} 
+                <div
+                  key={idx}
                   className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-4 p-6 sm:p-8 items-center hover:bg-neutral-gray/5 transition-colors relative"
                 >
                   <div className="col-span-1 md:col-span-5 flex items-center space-x-3">
@@ -86,15 +90,21 @@ export default function PricingPage() {
                       </h3>
                     </div>
                   </div>
-                  
+
                   <div className="col-span-1 md:col-span-4 mt-2 md:mt-0">
                     <span className="md:hidden text-xs font-bold uppercase text-neutral-gray mr-2">Pricing:</span>
                     <span className="text-base font-medium text-neutral-gray">{plan.pricingDisplay}</span>
                   </div>
-                  
+
                   <div className="col-span-1 md:col-span-3 mt-4 md:mt-0 text-left md:text-right">
-                    <button 
-                      onClick={() => window.dispatchEvent(new Event("clearora_open_quote_modal"))}
+                    <button
+                      onClick={() =>
+                        window.dispatchEvent(
+                          new CustomEvent("clearora_open_quote_modal", {
+                            detail: { serviceType: plan.modalService },
+                          })
+                        )
+                      }
                       className="inline-flex items-center justify-center space-x-2 bg-accent-teal hover:bg-primary-navy text-white font-semibold py-2.5 px-6 rounded-xl transition-all cursor-pointer text-sm w-full md:w-auto shadow-sm hover:shadow-md"
                     >
                       <span>{plan.cta}</span>

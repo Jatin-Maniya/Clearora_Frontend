@@ -4,27 +4,27 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronRight, ChevronLeft, CheckCircle2, ChevronDown, MapPin, Calendar, Clock, Home, Sparkles, Loader2 } from "lucide-react";
 
-export default function MultiStepQuoteModal({ isOpen, onClose }) {
+export default function MultiStepQuoteModal({ isOpen, onClose, initialData = null }) {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Form Data aligned with Requirement 9
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     postalCode: "",
-    propertyType: "House",
-    bedrooms: "2",
-    bathrooms: "1",
-    serviceType: "Regular Home Cleaning",
-    frequency: "One time",
+    propertyType: initialData?.propertyType || "House",
+    bedrooms: initialData?.bedrooms || "2",
+    bathrooms: initialData?.bathrooms || "1",
+    serviceType: initialData?.serviceType || "Regular Home Cleaning",
+    frequency: initialData?.frequency || "One time",
     date: "",
     time: "",
     name: "",
     email: "",
     phone: "",
     notes: ""
-  });
+  }));
 
   const updateForm = (key, value) => {
     setFormData((prev) => ({ ...prev, [key]: value }));
@@ -33,8 +33,8 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
 
   const validateStep = () => {
     if (step === 1) {
-      if (!formData.postalCode.trim()) {
-        setErrorMsg("Please enter your Postal/ZIP Code.");
+      if (formData.postalCode.trim().length < 3) {
+        setErrorMsg("Please enter a valid Postal/ZIP Code (at least 3 characters).");
         return false;
       }
     }
@@ -45,8 +45,16 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
       }
     }
     if (step === 4) {
-      if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim()) {
-        setErrorMsg("Please fill out all contact fields (Name, Email, Phone).");
+      if (formData.name.trim().length < 2) {
+        setErrorMsg("Please enter your Full Name (at least 2 characters).");
+        return false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+        setErrorMsg("Please enter a valid Email address.");
+        return false;
+      }
+      if (formData.phone.trim().length < 10) {
+        setErrorMsg("Please enter a valid Phone number (at least 10 characters).");
         return false;
       }
     }
@@ -58,7 +66,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
       setStep((prev) => prev + 1);
     }
   };
-  
+
   const prevStep = () => {
     setStep((prev) => prev - 1);
     setErrorMsg("");
@@ -67,18 +75,16 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateStep()) return;
-    
+
     setIsSubmitting(true);
-    // Simulating API call since backend might not be fully updated for the new fields
-    // In a real scenario, this matches the required payload.
     const payload = {
       customer: {
-        full_name: formData.name,
-        email: formData.email,
-        phone: formData.phone
+        full_name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim()
       },
       address: {
-        postal_code: formData.postalCode,
+        postal_code: formData.postalCode.trim(),
         property_type: formData.propertyType
       },
       service_type: formData.serviceType,
@@ -87,13 +93,11 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
       preferred_date: formData.date,
       preferred_time: formData.time,
       cleaning_frequency: formData.frequency,
-      additional_requirements: formData.notes
+      additional_requirements: formData.notes.trim()
     };
 
-    console.log("Submitting quote request:", payload);
-
     try {
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://localhost:5000/api`;
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
       const response = await fetch(`${apiBase}/quotes`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -139,7 +143,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
       {/* Backdrop */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -148,7 +152,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
       ></motion.div>
 
       {/* Modal */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -163,7 +167,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
               <p className="text-xs text-neutral-gray mt-1">Step {step} of 4</p>
             )}
           </div>
-          <button 
+          <button
             onClick={onClose}
             className="p-2 rounded-full hover:bg-neutral-gray/10 text-neutral-gray transition-colors cursor-pointer"
           >
@@ -174,7 +178,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
         {/* Progress Bar */}
         {!submitted && (
           <div className="h-1 bg-neutral-gray/10 w-full">
-            <motion.div 
+            <motion.div
               className="h-full bg-accent-teal"
               initial={{ width: "25%" }}
               animate={{ width: `${(step / 4) * 100}%` }}
@@ -194,7 +198,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
         <div className="p-6 sm:p-8 overflow-y-auto flex-1">
           <AnimatePresence mode="wait">
             {submitted ? (
-              <motion.div 
+              <motion.div
                 key="submitted"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -209,7 +213,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                 </p>
               </motion.div>
             ) : (
-              <motion.div 
+              <motion.div
                 key={step}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -225,11 +229,11 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                       </div>
                       <h3 className="font-bold text-lg">Tell us about your property</h3>
                     </div>
-                    
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Postal / ZIP Code *</label>
-                        <input 
+                        <input
                           type="text"
                           value={formData.postalCode}
                           onChange={(e) => updateForm("postalCode", e.target.value)}
@@ -237,11 +241,11 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                           className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors"
                         />
                       </div>
-                      
+
                       <div>
                         <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Property Type</label>
                         <div className="relative">
-                          <select 
+                          <select
                             value={formData.propertyType}
                             onChange={(e) => updateForm("propertyType", e.target.value)}
                             className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors appearance-none"
@@ -259,7 +263,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                       <div>
                         <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Bedrooms</label>
                         <div className="relative">
-                          <select 
+                          <select
                             value={formData.bedrooms}
                             onChange={(e) => updateForm("bedrooms", e.target.value)}
                             className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors appearance-none"
@@ -272,7 +276,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                       <div>
                         <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Bathrooms</label>
                         <div className="relative">
-                          <select 
+                          <select
                             value={formData.bathrooms}
                             onChange={(e) => updateForm("bathrooms", e.target.value)}
                             className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors appearance-none"
@@ -301,22 +305,21 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                         <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Service Level</label>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {[
-                            "Regular Home Cleaning", 
-                            "Deep Cleaning", 
-                            "Move-In Cleaning", 
-                            "Move-Out Cleaning", 
-                            "Commercial / Office Cleaning", 
+                            "Regular Home Cleaning",
+                            "Deep Cleaning",
+                            "Move-In Cleaning",
+                            "Move-Out Cleaning",
+                            "Commercial / Office Cleaning",
                             "Recurring Cleaning"
                           ].map(service => (
                             <button
                               key={service}
                               type="button"
                               onClick={() => updateForm("serviceType", service)}
-                              className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${
-                                formData.serviceType === service 
-                                  ? "border-accent-teal bg-secondary-mint/30 shadow-sm" 
-                                  : "border-neutral-gray/20 hover:border-accent-teal/50 hover:bg-gray-50"
-                              }`}
+                              className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${formData.serviceType === service
+                                ? "border-accent-teal bg-secondary-mint/30 shadow-sm"
+                                : "border-neutral-gray/20 hover:border-accent-teal/50 hover:bg-gray-50"
+                                }`}
                             >
                               <div className="flex items-center justify-between">
                                 <span className={`text-sm font-semibold ${formData.serviceType === service ? "text-accent-teal" : "text-primary-navy"}`}>
@@ -337,11 +340,10 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                               key={freq}
                               type="button"
                               onClick={() => updateForm("frequency", freq)}
-                              className={`py-3 text-xs font-semibold cursor-pointer transition-colors ${
-                                formData.frequency === freq
-                                  ? "bg-accent-teal text-white"
-                                  : "bg-gray-50 text-neutral-gray hover:bg-gray-100"
-                              }`}
+                              className={`py-3 text-xs font-semibold cursor-pointer transition-colors ${formData.frequency === freq
+                                ? "bg-accent-teal text-white"
+                                : "bg-gray-50 text-neutral-gray hover:bg-gray-100"
+                                }`}
                             >
                               {freq}
                             </button>
@@ -365,7 +367,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Preferred Date *</label>
-                        <input 
+                        <input
                           type="date"
                           value={formData.date}
                           onChange={(e) => updateForm("date", e.target.value)}
@@ -375,7 +377,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                       <div>
                         <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Preferred Time *</label>
                         <div className="relative">
-                          <select 
+                          <select
                             value={formData.time}
                             onChange={(e) => updateForm("time", e.target.value)}
                             className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors appearance-none"
@@ -405,7 +407,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                     <div className="space-y-4">
                       <div>
                         <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Full Name *</label>
-                        <input 
+                        <input
                           type="text"
                           value={formData.name}
                           onChange={(e) => updateForm("name", e.target.value)}
@@ -416,7 +418,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Email *</label>
-                          <input 
+                          <input
                             type="email"
                             value={formData.email}
                             onChange={(e) => updateForm("email", e.target.value)}
@@ -426,7 +428,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                         </div>
                         <div>
                           <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Phone *</label>
-                          <input 
+                          <input
                             type="tel"
                             value={formData.phone}
                             onChange={(e) => updateForm("phone", e.target.value)}
@@ -437,7 +439,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Additional Requirements / Message</label>
-                        <textarea 
+                        <textarea
                           value={formData.notes}
                           onChange={(e) => updateForm("notes", e.target.value)}
                           placeholder="Tell us about pets, access instructions, or special requests..."
@@ -455,19 +457,18 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
         {/* Footer Actions */}
         {!submitted && (
           <div className="p-6 border-t border-neutral-gray/10 bg-gray-50/50 flex items-center justify-between">
-            <button 
+            <button
               onClick={prevStep}
               disabled={step === 1}
-              className={`flex items-center space-x-1 font-semibold text-sm transition-colors cursor-pointer ${
-                step === 1 ? "text-neutral-gray/40 pointer-events-none" : "text-neutral-gray hover:text-primary-navy"
-              }`}
+              className={`flex items-center space-x-1 font-semibold text-sm transition-colors cursor-pointer ${step === 1 ? "text-neutral-gray/40 pointer-events-none" : "text-neutral-gray hover:text-primary-navy"
+                }`}
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Back</span>
             </button>
-            
+
             {step < 4 ? (
-              <button 
+              <button
                 onClick={nextStep}
                 className="premium-button bg-primary-navy text-white font-semibold text-sm px-8 py-3.5 rounded-full flex items-center space-x-2 cursor-pointer shadow-md shadow-primary-navy/20"
               >
@@ -475,7 +476,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose }) {
                 <ChevronRight className="w-4 h-4" />
               </button>
             ) : (
-              <button 
+              <button
                 onClick={handleSubmit}
                 disabled={isSubmitting}
                 className="premium-button bg-gradient-to-r from-accent-teal to-accent-teal-light text-white font-semibold text-sm px-8 py-3.5 rounded-full flex items-center space-x-2 cursor-pointer shadow-premium disabled:opacity-70 disabled:cursor-not-allowed"

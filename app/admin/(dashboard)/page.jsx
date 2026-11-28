@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { 
-  FileText, CalendarDays, Users, Star, 
+import Link from "next/link";
+import {
+  FileText, CalendarDays, Users, Star,
   TrendingUp, TrendingDown, Minus,
   Calendar, ChevronDown, ChevronRight
 } from "lucide-react";
@@ -32,36 +33,40 @@ const chartData = [
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState({ quotes: { value: 0 }, bookings: { value: 0 }, customers: { value: 0 }, reviews: { value: 0 } });
+  const [summary, setSummary] = useState({ newQuotes: 0, upcomingBookings: 0, completedJobs: 0, unreadContacts: 0, pendingReviews: 0 });
   const [chartData, setChartData] = useState([]);
   const [recentQuotes, setRecentQuotes] = useState([]);
   const [recentBookings, setRecentBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
-  
+
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
         const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
-        
+
         const res = await fetch(`${apiBase}/dashboard`, { credentials: "include" });
-        
+
         if (res.status === 401) {
           router.push("/admin/login");
           return;
         }
 
         const json = await res.json();
-        
+
         if (json.success && json.data) {
           setStats(json.data.stats);
+          if (json.data.summary) {
+            setSummary(json.data.summary);
+          }
           setChartData(json.data.chartData);
-          
+
           const calculateAmount = (item) => {
             // Hourly services like move-in/move-out
             if (item.service?.slug?.includes('move') || item.service?.pricing_type === 'hourly') {
               return "£50/hr";
             }
-            
+
             // Tiered pricing based on bedrooms
             const beds = item.bedrooms || 1;
             let activeBasePrice = 156;
@@ -108,30 +113,30 @@ export default function AdminDashboard() {
   }, [router]);
 
   const cards = [
-    { 
-      title: "Total Quotes", value: stats.quotes?.value || 0, icon: FileText, 
-      color: "text-blue-500", bg: "bg-blue-50", 
-      trend: stats.quotes?.trend || "—", trendText: stats.quotes?.trendText || "", trendUp: stats.quotes?.trendUp ?? null 
+    {
+      title: "Total Quotes", value: stats.quotes?.value || 0, icon: FileText,
+      color: "text-blue-500", bg: "bg-blue-50",
+      trend: stats.quotes?.trend || "—", trendText: stats.quotes?.trendText || "", trendUp: stats.quotes?.trendUp ?? null
     },
-    { 
-      title: "Total Bookings", value: stats.bookings?.value || 0, icon: CalendarDays, 
-      color: "text-green-500", bg: "bg-green-50", 
-      trend: stats.bookings?.trend || "—", trendText: stats.bookings?.trendText || "", trendUp: stats.bookings?.trendUp ?? null 
+    {
+      title: "Total Bookings", value: stats.bookings?.value || 0, icon: CalendarDays,
+      color: "text-green-500", bg: "bg-green-50",
+      trend: stats.bookings?.trend || "—", trendText: stats.bookings?.trendText || "", trendUp: stats.bookings?.trendUp ?? null
     },
-    { 
-      title: "Customers", value: stats.customers?.value || 0, icon: Users, 
-      color: "text-purple-500", bg: "bg-purple-50", 
-      trend: stats.customers?.trend || "—", trendText: stats.customers?.trendText || "", trendUp: stats.customers?.trendUp ?? null 
+    {
+      title: "Customers", value: stats.customers?.value || 0, icon: Users,
+      color: "text-purple-500", bg: "bg-purple-50",
+      trend: stats.customers?.trend || "—", trendText: stats.customers?.trendText || "", trendUp: stats.customers?.trendUp ?? null
     },
-    { 
-      title: "Reviews", value: stats.reviews?.value || 0, icon: Star, 
-      color: "text-yellow-500", bg: "bg-yellow-50", 
-      trend: stats.reviews?.trend || "—", trendText: stats.reviews?.trendText || "", trendUp: stats.reviews?.trendUp ?? null 
+    {
+      title: "Reviews", value: stats.reviews?.value || 0, icon: Star,
+      color: "text-yellow-500", bg: "bg-yellow-50",
+      trend: stats.reviews?.trend || "—", trendText: stats.reviews?.trendText || "", trendUp: stats.reviews?.trendUp ?? null
     },
   ];
 
   const getStatusBadge = (status) => {
-    switch(status.toLowerCase()) {
+    switch (status.toLowerCase()) {
       case 'confirmed':
       case 'accepted':
         return <span className="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">{status}</span>;
@@ -146,13 +151,13 @@ export default function AdminDashboard() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      
+
       {/* Header Banner */}
-      <div 
+      <div
         className="relative rounded-2xl p-8 mb-8 overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between min-h-[160px] border border-gray-100 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/header.png')" }}
       >
-        
+
         {/* Content */}
         <div className="relative z-10 flex-1 max-w-xl">
           <h1 className="text-3xl font-poppins font-bold text-[#1a1f37] mb-2">
@@ -163,7 +168,7 @@ export default function AdminDashboard() {
           </p>
         </div>
       </div>
-      
+
       {loading ? (
         <div className="flex items-center justify-center h-64">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
@@ -189,11 +194,10 @@ export default function AdminDashboard() {
                     {card.trendUp === true && <TrendingUp className="w-3 h-3 text-green-500 mr-1" />}
                     {card.trendUp === false && <TrendingDown className="w-3 h-3 text-red-500 mr-1" />}
                     {card.trendUp === null && <Minus className="w-3 h-3 text-gray-400 mr-1" />}
-                    
-                    <span className={`font-semibold mr-1 ${
-                      card.trendUp === true ? 'text-green-600' : 
+
+                    <span className={`font-semibold mr-1 ${card.trendUp === true ? 'text-green-600' :
                       card.trendUp === false ? 'text-red-600' : 'text-gray-500'
-                    }`}>
+                      }`}>
                       {card.trend}
                     </span>
                     <span className="text-gray-400">{card.trendText}</span>
@@ -203,9 +207,33 @@ export default function AdminDashboard() {
             })}
           </div>
 
+          {/* Backend Operational Summary */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <Link href="/admin/quotes" className="bg-white rounded-xl border border-gray-100 p-4 shadow-sm hover:border-blue-200 transition-colors">
+              <p className="text-xs font-semibold text-gray-500 uppercase">New Quotes</p>
+              <p className="text-2xl font-bold text-blue-600 mt-1">{summary.newQuotes ?? 0}</p>
+            </Link>
+            <Link href="/admin/bookings" className="bg-white rounded-xl border border-gray-100 p-4 shadow-sm hover:border-emerald-200 transition-colors">
+              <p className="text-xs font-semibold text-gray-500 uppercase">Upcoming Bookings</p>
+              <p className="text-2xl font-bold text-emerald-600 mt-1">{summary.upcomingBookings ?? 0}</p>
+            </Link>
+            <Link href="/admin/bookings" className="bg-white rounded-xl border border-gray-100 p-4 shadow-sm hover:border-gray-300 transition-colors">
+              <p className="text-xs font-semibold text-gray-500 uppercase">Completed Jobs</p>
+              <p className="text-2xl font-bold text-gray-900 mt-1">{summary.completedJobs ?? 0}</p>
+            </Link>
+            <Link href="/admin/contacts" className="bg-white rounded-xl border border-gray-100 p-4 shadow-sm hover:border-amber-200 transition-colors">
+              <p className="text-xs font-semibold text-gray-500 uppercase">Unread Contacts</p>
+              <p className="text-2xl font-bold text-amber-600 mt-1">{summary.unreadContacts ?? 0}</p>
+            </Link>
+            <Link href="/admin/reviews" className="bg-white rounded-xl border border-gray-100 p-4 shadow-sm hover:border-purple-200 transition-colors col-span-2 sm:col-span-1">
+              <p className="text-xs font-semibold text-gray-500 uppercase">Pending Reviews</p>
+              <p className="text-2xl font-bold text-purple-600 mt-1">{summary.pendingReviews ?? 0}</p>
+            </Link>
+          </div>
+
           {/* Charts Row */}
           <div className="w-full">
-            
+
             {/* Bookings Trend Chart */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
               <div className="flex items-center justify-between mb-6">
@@ -220,39 +248,39 @@ export default function AdminDashboard() {
                   <ChevronDown className="w-4 h-4 text-gray-400" />
                 </div>
               </div>
-              
+
               <div className="h-[250px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                     <defs>
                       <linearGradient id="colorBookings" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.2}/>
-                        <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
+                        <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.2} />
+                        <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                    <XAxis 
-                      dataKey="name" 
-                      axisLine={false} 
-                      tickLine={false} 
-                      tick={{ fill: '#94a3b8', fontSize: 12 }} 
+                    <XAxis
+                      dataKey="name"
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fill: '#94a3b8', fontSize: 12 }}
                       dy={10}
                     />
-                    <YAxis 
-                      axisLine={false} 
-                      tickLine={false} 
+                    <YAxis
+                      axisLine={false}
+                      tickLine={false}
                       tick={{ fill: '#94a3b8', fontSize: 12 }}
                     />
-                    <Tooltip 
+                    <Tooltip
                       contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                     />
-                    <Area 
-                      type="monotone" 
-                      dataKey="bookings" 
-                      stroke="#3b82f6" 
+                    <Area
+                      type="monotone"
+                      dataKey="bookings"
+                      stroke="#3b82f6"
                       strokeWidth={3}
-                      fillOpacity={1} 
-                      fill="url(#colorBookings)" 
+                      fillOpacity={1}
+                      fill="url(#colorBookings)"
                       activeDot={{ r: 6, fill: '#3b82f6', stroke: '#fff', strokeWidth: 2 }}
                     />
                   </AreaChart>
@@ -263,7 +291,7 @@ export default function AdminDashboard() {
 
           {/* Recent Tables Row */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-            
+
             {/* Recent Quotes */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
               <div className="flex items-center justify-between mb-6">
@@ -273,11 +301,11 @@ export default function AdminDashboard() {
                   </div>
                   <h2 className="text-lg font-bold text-gray-900">Recent Quotes</h2>
                 </div>
-                <button className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">
+                <Link href="/admin/quotes" className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">
                   View All
-                </button>
+                </Link>
               </div>
-              
+
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead>
@@ -311,11 +339,11 @@ export default function AdminDashboard() {
                   </div>
                   <h2 className="text-lg font-bold text-gray-900">Recent Bookings</h2>
                 </div>
-                <button className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">
+                <Link href="/admin/bookings" className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">
                   View All
-                </button>
+                </Link>
               </div>
-              
+
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead>

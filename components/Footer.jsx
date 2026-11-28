@@ -129,19 +129,22 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3.5 text-sm text-neutral-gray">
               <li>
-                <Link href="/services/residential-cleaning" className="hover:text-accent-teal-light transition-colors">Residential Cleaning</Link>
+                <Link href="/services/regular-home-cleaning" className="hover:text-accent-teal-light transition-colors">Regular Home Cleaning</Link>
               </li>
               <li>
                 <Link href="/services/deep-cleaning" className="hover:text-accent-teal-light transition-colors">Deep Cleaning Packages</Link>
               </li>
               <li>
-                <Link href="/services/move-in-move-out-cleaning" className="hover:text-accent-teal-light transition-colors">Move-In / Move-Out Service</Link>
+                <Link href="/services/move-in-cleaning" className="hover:text-accent-teal-light transition-colors">Move-In Cleaning</Link>
               </li>
               <li>
-                <Link href="/services/airbnb-cleaning" className="hover:text-accent-teal-light transition-colors">Airbnb Turnovers</Link>
+                <Link href="/services/move-out-cleaning" className="hover:text-accent-teal-light transition-colors">Move-Out Cleaning</Link>
               </li>
               <li>
-                <Link href="/services/commercial-cleaning" className="hover:text-accent-teal-light transition-colors">Office & Commercial Cleaning</Link>
+                <Link href="/services/commercial-office-cleaning" className="hover:text-accent-teal-light transition-colors">Office & Commercial Cleaning</Link>
+              </li>
+              <li>
+                <Link href="/services/recurring-cleaning" className="hover:text-accent-teal-light transition-colors">Recurring Cleaning</Link>
               </li>
             </ul>
           </div>
@@ -154,7 +157,12 @@ export default function Footer() {
             <ul className="space-y-4 text-sm text-neutral-gray">
               <li className="flex items-start space-x-3">
                 <MapPin className="w-4 h-4 text-accent-teal mt-0.5 flex-shrink-0" />
-                <span>Office 401, Premium Business Hub, London, EC1A 1BB, UK</span>
+                <div>
+                  <span>Office 401, Premium Business Hub, London, EC1A 1BB, UK</span>
+                  <span className="block text-xs text-neutral-gray/80 mt-1">
+                    Service Areas: London, Edinburgh, Bristol, York &amp; Manchester
+                  </span>
+                </div>
               </li>
               <li className="flex items-center space-x-3">
                 <Phone className="w-4 h-4 text-accent-teal flex-shrink-0" />
@@ -187,8 +195,9 @@ export default function Footer() {
         <div className="pt-8 border-t border-neutral-gray/10 flex flex-col sm:flex-row justify-between items-center text-xs text-neutral-gray">
           <p>© {new Date().getFullYear()} Clearora Cleaning Services Inc. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 sm:mt-0">
+            <Link href="/privacy" className="hover:text-accent-teal-light transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-accent-teal-light transition-colors">Terms &amp; Conditions</Link>
             <Link href="/gift-certificate" className="hover:text-accent-teal-light transition-colors">Gift Certificates</Link>
-            <Link href="/terms" className="hover:text-accent-teal-light transition-colors">Terms of Service</Link>
             <Link href="/faq" className="hover:text-accent-teal-light transition-colors">Help Center</Link>
           </div>
         </div>

@@ -127,13 +127,36 @@ export default function AdminBookings() {
       });
       
       if (res.ok) {
-        await fetchBookings();
+        setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status: newStatus } : b)));
       } else {
         alert("Failed to update status");
       }
     } catch (err) {
       console.error(err);
       alert("Failed to update status");
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const deleteBooking = async (id) => {
+    if (!confirm("Delete this booking?")) return;
+    setUpdatingId(id);
+    setOpenActionMenu(null);
+    try {
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
+      const res = await fetch(`${apiBase}/bookings/${id}`, {
+        method: "DELETE",
+        credentials: "include"
+      });
+      if (res.ok) {
+        setBookings((prev) => prev.filter((b) => b.id !== id));
+      } else {
+        alert("Failed to delete booking");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Failed to delete booking");
     } finally {
       setUpdatingId(null);
     }
@@ -430,7 +453,15 @@ export default function AdminBookings() {
                       </td>
                       <td className="px-6 py-4">
                         <div className="font-semibold text-gray-900">{booking.service?.name}</div>
-                        <div className="text-gray-500 text-xs mt-0.5">{booking.cleaning_frequency}</div>
+                        <div className="text-gray-500 text-xs mt-0.5">{booking.cleaning_frequency} · {booking.bedrooms} Bed, {booking.bathrooms} Bath</div>
+                        {booking.address?.postal_code && (
+                          <div className="text-gray-400 text-xs mt-0.5">{booking.address.property_type} · {booking.address.postal_code}</div>
+                        )}
+                        {booking.additional_requirements && (
+                          <div className="text-gray-500 text-xs mt-1 max-w-xs line-clamp-2" title={booking.additional_requirements}>
+                            {booking.additional_requirements}
+                          </div>
+                        )}
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center text-gray-900 text-xs mb-1">
@@ -465,17 +496,24 @@ export default function AdminBookings() {
                         {openActionMenu === booking.id && (
                           <>
                             <div className="fixed inset-0 z-10" onClick={() => setOpenActionMenu(null)}></div>
-                            <div className="absolute right-8 top-10 w-40 bg-white rounded-lg shadow-lg border border-gray-100 z-20 py-1 flex flex-col items-start overflow-hidden origin-top-right animate-in fade-in zoom-in-95 duration-100">
+                            <div className="absolute right-8 top-10 w-44 bg-white rounded-lg shadow-lg border border-gray-100 z-20 py-1 flex flex-col items-start overflow-hidden origin-top-right animate-in fade-in zoom-in-95 duration-100">
                               <div className="px-3 py-1.5 text-xs font-bold text-gray-400 uppercase tracking-wider w-full text-left">Update Status</div>
                               {["New", "Contacted", "Confirmed", "Completed", "Cancelled"].map(s => (
                                 <button
                                   key={s}
                                   onClick={() => updateStatus(booking.id, s)}
-                                  className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors ${booking.status === s ? 'text-blue-600 font-medium bg-blue-50/50' : 'text-gray-700'}`}
+                                  className={`w-full text-left px-4 py-1.5 text-sm hover:bg-gray-50 transition-colors ${booking.status === s ? 'text-blue-600 font-medium bg-blue-50/50' : 'text-gray-700'}`}
                                 >
                                   {s}
                                 </button>
                               ))}
+                              <div className="w-full border-t border-gray-100 my-1"></div>
+                              <button
+                                onClick={() => deleteBooking(booking.id)}
+                                className="w-full text-left px-4 py-1.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                              >
+                                Delete Booking
+                              </button>
                             </div>
                           </>
                         )}
