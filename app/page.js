@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import Testimonials from "@/components/Testimonials";
 import { useDatabaseServices } from "@/lib/useDatabaseServices";
+import { validateEmailField } from "@/lib/formValidation";
+import FieldError from "@/components/FieldError";
 
 import bathroomBefore from "@/assets/before/bathroom_before.webp";
 import bathroomAfter from "@/assets/after/bathroom_after.webp";
@@ -53,6 +55,7 @@ export default function HomePage() {
   const { services, loading: servicesLoading } = useDatabaseServices();
   const [activeFaq, setActiveFaq] = useState(null);
   const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterError, setNewsletterError] = useState("");
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [activeCity, setActiveCity] = useState("British");
   const [estimator, setEstimator] = useState({
@@ -181,13 +184,17 @@ export default function HomePage() {
 
   const handleNewsletterSubmit = (e) => {
     e.preventDefault();
-    if (newsletterEmail.trim()) {
-      setNewsletterSubscribed(true);
-      setTimeout(() => {
-        setNewsletterSubscribed(false);
-        setNewsletterEmail("");
-      }, 3000);
+    const err = validateEmailField(newsletterEmail);
+    if (err) {
+      setNewsletterError(err);
+      return;
     }
+    setNewsletterError("");
+    setNewsletterSubscribed(true);
+    setTimeout(() => {
+      setNewsletterSubscribed(false);
+      setNewsletterEmail("");
+    }, 3000);
   };
 
   // Animation variants
@@ -1319,18 +1326,23 @@ export default function HomePage() {
             Subscribe to our seasonal cleaning tips newsletter and unlock a 10% discount code immediately.
           </p>
 
-          <form onSubmit={handleNewsletterSubmit} className="max-w-md mx-auto flex flex-col sm:flex-row gap-3 pt-2">
-            <input
-              type="email"
-              required
-              value={newsletterEmail}
-              onChange={(e) => setNewsletterEmail(e.target.value)}
-              placeholder="Enter your email address"
-              className="flex-grow bg-white text-primary-navy placeholder-neutral-gray/60 px-5 py-3 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-white border border-transparent transition-all"
-            />
+          <form noValidate onSubmit={handleNewsletterSubmit} className="max-w-md mx-auto flex flex-col sm:flex-row gap-3 pt-2">
+            <div className="flex-grow text-left">
+              <input
+                type="email"
+                value={newsletterEmail}
+                onChange={(e) => {
+                  setNewsletterEmail(e.target.value);
+                  if (newsletterError) setNewsletterError("");
+                }}
+                placeholder="Enter your email address"
+                className={`w-full bg-white text-primary-navy placeholder-neutral-gray/60 px-5 py-3 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-white border transition-all ${newsletterError ? "border-red-500" : "border-transparent"}`}
+              />
+              <FieldError message={newsletterError} className="pl-4 !text-red-100" />
+            </div>
             <button
               type="submit"
-              className="bg-primary-navy text-white hover:bg-neutral-gray font-semibold px-6 py-3 rounded-full text-sm transition-all shadow-md cursor-pointer flex-shrink-0"
+              className="bg-primary-navy text-white hover:bg-neutral-gray font-semibold px-6 py-3 rounded-full text-sm transition-all shadow-md cursor-pointer flex-shrink-0 self-start"
             >
               Claim Discount
             </button>

@@ -3,17 +3,31 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
+import { validateEmailField, validateRequired } from "@/lib/formValidation";
+import FieldError from "@/components/FieldError";
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
+    const errors = {};
+    const emailErr = validateEmailField(email);
+    if (emailErr) errors.email = emailErr;
+    const passErr = validateRequired(password, "Password");
+    if (passErr) errors.password = passErr;
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      return;
+    }
+    setFieldErrors({});
     setLoading(true);
 
     try {
@@ -58,7 +72,7 @@ export default function AdminLogin() {
           animate={{ opacity: 1, y: 0 }}
           className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10"
         >
-          <form className="space-y-6" onSubmit={handleLogin}>
+          <form noValidate className="space-y-6" onSubmit={handleLogin}>
             <div>
               <label className="block text-sm font-medium text-gray-700">
                 Email address
@@ -66,12 +80,16 @@ export default function AdminLogin() {
               <div className="mt-1">
                 <input
                   type="email"
-                  required
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-accent-teal focus:border-accent-teal sm:text-sm"
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setFieldErrors((prev) => (prev.email ? { ...prev, email: "" } : prev));
+                    setError("");
+                  }}
+                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-accent-teal focus:border-accent-teal sm:text-sm ${fieldErrors.email ? "border-red-500" : "border-gray-300"}`}
                 />
               </div>
+              <FieldError message={fieldErrors.email} />
             </div>
 
             <div>
@@ -81,12 +99,16 @@ export default function AdminLogin() {
               <div className="mt-1">
                 <input
                   type="password"
-                  required
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-accent-teal focus:border-accent-teal sm:text-sm"
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setFieldErrors((prev) => (prev.password ? { ...prev, password: "" } : prev));
+                    setError("");
+                  }}
+                  className={`appearance-none block w-full px-3 py-2 border rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-accent-teal focus:border-accent-teal sm:text-sm ${fieldErrors.password ? "border-red-500" : "border-gray-300"}`}
                 />
               </div>
+              <FieldError message={fieldErrors.password} />
             </div>
 
             {error && (

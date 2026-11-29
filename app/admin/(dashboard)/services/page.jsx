@@ -4,6 +4,8 @@ import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Pencil, Trash2, Loader2, Briefcase, X } from "lucide-react";
 import { clearServicesCache } from "@/lib/servicesApi";
+import { validateMinText, validateRequired } from "@/lib/formValidation";
+import FieldError from "@/components/FieldError";
 
 const PRICING_TYPES = ["starting_price", "hourly", "custom", "quote_required"];
 
@@ -15,6 +17,7 @@ export default function AdminServicesPage() {
   const [editingService, setEditingService] = useState(null);
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [form, setForm] = useState({
     name: "",
     slug: "",
@@ -74,6 +77,7 @@ export default function AdminServicesPage() {
   const openCreateModal = () => {
     setEditingService(null);
     setErrorMsg("");
+    setFieldErrors({});
     setForm({
       name: "",
       slug: "",
@@ -90,6 +94,7 @@ export default function AdminServicesPage() {
   const openEditModal = (svc) => {
     setEditingService(svc);
     setErrorMsg("");
+    setFieldErrors({});
     setForm({
       name: svc.name || "",
       slug: svc.slug || "",
@@ -105,8 +110,22 @@ export default function AdminServicesPage() {
 
   const handleSave = async (e) => {
     e.preventDefault();
-    setSaving(true);
     setErrorMsg("");
+    const errors = {};
+    const nameErr = validateMinText(form.name, 2, "Service Name");
+    if (nameErr) errors.name = nameErr;
+    const descErr = validateRequired(form.description, "Description");
+    if (descErr) errors.description = descErr;
+    const priceNum = Number(form.base_price);
+    if (!String(form.base_price).trim() || Number.isNaN(priceNum) || priceNum <= 0) {
+      errors.base_price = "Base Price must be greater than 0.";
+    }
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      return;
+    }
+    setFieldErrors({});
+    setSaving(true);
     const slug =
       form.slug.trim() ||
       form.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -284,17 +303,20 @@ export default function AdminServicesPage() {
                 {errorMsg}
               </div>
             )}
-            <form onSubmit={handleSave} className="space-y-4 text-sm">
+            <form noValidate onSubmit={handleSave} className="space-y-4 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-gray-600 mb-1">Name *</label>
                   <input
                     type="text"
-                    required
                     value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2"
+                    onChange={(e) => {
+                      setForm({ ...form, name: e.target.value });
+                      setFieldErrors((prev) => (prev.name ? { ...prev, name: "" } : prev));
+                    }}
+                    className={`w-full border rounded-lg px-3 py-2 ${fieldErrors.name ? "border-red-500" : "border-gray-200"}`}
                   />
+                  <FieldError message={fieldErrors.name} />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-gray-600 mb-1">Slug</label>
@@ -311,11 +333,14 @@ export default function AdminServicesPage() {
                 <label className="block text-xs font-semibold text-gray-600 mb-1">Description *</label>
                 <textarea
                   rows={2}
-                  required
                   value={form.description}
-                  onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2"
+                  onChange={(e) => {
+                    setForm({ ...form, description: e.target.value });
+                    setFieldErrors((prev) => (prev.description ? { ...prev, description: "" } : prev));
+                  }}
+                  className={`w-full border rounded-lg px-3 py-2 ${fieldErrors.description ? "border-red-500" : "border-gray-200"}`}
                 />
+                <FieldError message={fieldErrors.description} />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -324,11 +349,14 @@ export default function AdminServicesPage() {
                     type="number"
                     min="1"
                     step="0.01"
-                    required
                     value={form.base_price}
-                    onChange={(e) => setForm({ ...form, base_price: e.target.value })}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2"
+                    onChange={(e) => {
+                      setForm({ ...form, base_price: e.target.value });
+                      setFieldErrors((prev) => (prev.base_price ? { ...prev, base_price: "" } : prev));
+                    }}
+                    className={`w-full border rounded-lg px-3 py-2 ${fieldErrors.base_price ? "border-red-500" : "border-gray-200"}`}
                   />
+                  <FieldError message={fieldErrors.base_price} />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-gray-600 mb-1">Pricing Type</label>

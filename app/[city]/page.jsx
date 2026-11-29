@@ -5,6 +5,12 @@ import { notFound } from "next/navigation";
 import { CITIES } from "@/data/cities";
 import { useDatabaseServices } from "@/lib/useDatabaseServices";
 import { buildAddressDetails } from "@/lib/formatAddress";
+import {
+  validateMinText,
+  validateEmailField,
+  validatePhoneField,
+} from "@/lib/formValidation";
+import FieldError from "@/components/FieldError";
 import ServiceGrid from "@/components/ServiceGrid";
 import FAQAccordion from "@/components/FAQAccordion";
 import CTASection from "@/components/CTASection";
@@ -47,6 +53,7 @@ export default function CityLocationPage({ params }) {
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [quoteForm, setQuoteForm] = useState({
     name: "",
     email: "",
@@ -84,14 +91,23 @@ export default function CityLocationPage({ params }) {
 
   const handleQuoteSubmit = async (e) => {
     e.preventDefault();
-    if (quoteForm.name.trim().length < 2) {
-      setErrorMsg("Please enter your Full Name (at least 2 characters).");
+    const errors = {};
+    const nameErr = validateMinText(quoteForm.name, 2, "Full Name");
+    if (nameErr) errors.name = nameErr;
+    const emailErr = validateEmailField(quoteForm.email);
+    if (emailErr) errors.email = emailErr;
+    const phoneErr = validatePhoneField(quoteForm.phone);
+    if (phoneErr) errors.phone = phoneErr;
+    const addressErr = validateMinText(quoteForm.addressDetails, 5, "Address");
+    if (addressErr) errors.addressDetails = addressErr;
+    if (quoteForm.postalCode.trim() && quoteForm.postalCode.trim().length < 3) {
+      errors.postalCode = "Postal / ZIP Code must be at least 3 characters.";
+    }
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
       return;
     }
-    if (quoteForm.phone.trim().length < 10) {
-      setErrorMsg("Please enter a valid Phone Number (at least 10 characters).");
-      return;
-    }
+    setFieldErrors({});
     setIsSubmitting(true);
     setErrorMsg("");
 
@@ -434,19 +450,22 @@ export default function CityLocationPage({ params }) {
                       </div>
                     )}
 
-                    <form onSubmit={handleQuoteSubmit} className="space-y-4">
+                    <form noValidate onSubmit={handleQuoteSubmit} className="space-y-4">
                       <div>
                         <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
                           Full Name
                         </label>
                         <input 
                           type="text" 
-                          required
                           value={quoteForm.name}
-                          onChange={(e) => setQuoteForm({...quoteForm, name: e.target.value})}
+                          onChange={(e) => {
+                            setQuoteForm({...quoteForm, name: e.target.value});
+                            setFieldErrors((prev) => (prev.name ? { ...prev, name: "" } : prev));
+                          }}
                           placeholder="Leslie Knope"
-                          className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors"
+                          className={`w-full bg-white border rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors ${fieldErrors.name ? "border-red-500" : "border-neutral-gray/20"}`}
                         />
+                        <FieldError message={fieldErrors.name} />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -456,12 +475,15 @@ export default function CityLocationPage({ params }) {
                           </label>
                           <input 
                             type="email" 
-                            required
                             value={quoteForm.email}
-                            onChange={(e) => setQuoteForm({...quoteForm, email: e.target.value})}
+                            onChange={(e) => {
+                              setQuoteForm({...quoteForm, email: e.target.value});
+                              setFieldErrors((prev) => (prev.email ? { ...prev, email: "" } : prev));
+                            }}
                             placeholder="leslie@pawnee.gov"
-                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors"
+                            className={`w-full bg-white border rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors ${fieldErrors.email ? "border-red-500" : "border-neutral-gray/20"}`}
                           />
+                          <FieldError message={fieldErrors.email} />
                         </div>
                         <div>
                           <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
@@ -469,12 +491,15 @@ export default function CityLocationPage({ params }) {
                           </label>
                           <input 
                             type="tel" 
-                            required
                             value={quoteForm.phone}
-                            onChange={(e) => setQuoteForm({...quoteForm, phone: e.target.value})}
+                            onChange={(e) => {
+                              setQuoteForm({...quoteForm, phone: e.target.value});
+                              setFieldErrors((prev) => (prev.phone ? { ...prev, phone: "" } : prev));
+                            }}
                             placeholder="(555) 019-9234"
-                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors"
+                            className={`w-full bg-white border rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors ${fieldErrors.phone ? "border-red-500" : "border-neutral-gray/20"}`}
                           />
+                          <FieldError message={fieldErrors.phone} />
                         </div>
                       </div>
 
@@ -512,15 +537,19 @@ export default function CityLocationPage({ params }) {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
-                            Address
+                            Address *
                           </label>
                           <input
                             type="text"
                             value={quoteForm.addressDetails}
-                            onChange={(e) => setQuoteForm({...quoteForm, addressDetails: e.target.value})}
+                            onChange={(e) => {
+                              setQuoteForm({...quoteForm, addressDetails: e.target.value});
+                              setFieldErrors((prev) => (prev.addressDetails ? { ...prev, addressDetails: "" } : prev));
+                            }}
                             placeholder="e.g. 221B Baker Street, Flat 2"
-                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors"
+                            className={`w-full bg-white border rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors ${fieldErrors.addressDetails ? "border-red-500" : "border-neutral-gray/20"}`}
                           />
+                          <FieldError message={fieldErrors.addressDetails} />
                         </div>
                         <div>
                           <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
@@ -529,10 +558,14 @@ export default function CityLocationPage({ params }) {
                           <input
                             type="text"
                             value={quoteForm.postalCode}
-                            onChange={(e) => setQuoteForm({...quoteForm, postalCode: e.target.value})}
+                            onChange={(e) => {
+                              setQuoteForm({...quoteForm, postalCode: e.target.value});
+                              setFieldErrors((prev) => (prev.postalCode ? { ...prev, postalCode: "" } : prev));
+                            }}
                             placeholder="e.g. SW1A 1AA"
-                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors"
+                            className={`w-full bg-white border rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors ${fieldErrors.postalCode ? "border-red-500" : "border-neutral-gray/20"}`}
                           />
+                          <FieldError message={fieldErrors.postalCode} />
                         </div>
                       </div>
 

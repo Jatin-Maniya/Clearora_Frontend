@@ -5,6 +5,11 @@ import PageHero from "@/components/PageHero";
 import CTASection from "@/components/CTASection";
 import { motion } from "framer-motion";
 import { Gift, Mail, Calendar, Sparkles, DollarSign, Check } from "lucide-react";
+import {
+  validateMinText,
+  validateEmailField,
+} from "@/lib/formValidation";
+import FieldError from "@/components/FieldError";
 
 const PRESETS = [50, 100, 200];
 
@@ -12,12 +17,16 @@ export default function GiftCertificatePage() {
   const [selectedAmount, setSelectedAmount] = useState(100);
   const [customValue, setCustomValue] = useState("");
   const [isCustomSelected, setIsCustomSelected] = useState(false);
+  const [recipientName, setRecipientName] = useState("");
+  const [recipientEmail, setRecipientEmail] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [purchaseSubmitted, setPurchaseSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handlePresetSelect = (val) => {
     setIsCustomSelected(false);
     setSelectedAmount(val);
+    setFieldErrors((prev) => (prev.customValue ? { ...prev, customValue: "" } : prev));
   };
 
   const handleCustomSelect = () => {
@@ -29,10 +38,30 @@ export default function GiftCertificatePage() {
     const val = e.target.value;
     setCustomValue(val);
     setSelectedAmount(val ? parseFloat(val) : 0);
+    setFieldErrors((prev) => (prev.customValue ? { ...prev, customValue: "" } : prev));
   };
 
   const handlePurchaseSubmit = (e) => {
     e.preventDefault();
+    const errors = {};
+    if (isCustomSelected) {
+      const num = parseFloat(customValue);
+      if (!customValue.trim() || Number.isNaN(num)) {
+        errors.customValue = "Please enter a custom voucher amount.";
+      } else if (num < 25 || num > 1000) {
+        errors.customValue = "Amount must be between $25 and $1,000.";
+      }
+    }
+    const nameErr = validateMinText(recipientName, 2, "Recipient Name");
+    if (nameErr) errors.recipientName = nameErr;
+    const emailErr = validateEmailField(recipientEmail);
+    if (emailErr) errors.recipientEmail = emailErr;
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      return;
+    }
+    setFieldErrors({});
     setIsSubmitting(true);
     // Simulate API delay
     setTimeout(() => {
@@ -43,6 +72,8 @@ export default function GiftCertificatePage() {
         setSelectedAmount(100);
         setCustomValue("");
         setIsCustomSelected(false);
+        setRecipientName("");
+        setRecipientEmail("");
       }, 3000);
     }, 1000);
   };
@@ -85,7 +116,7 @@ export default function GiftCertificatePage() {
                 </p>
               </motion.div>
             ) : (
-              <form onSubmit={handlePurchaseSubmit} className="space-y-6">
+              <form noValidate onSubmit={handlePurchaseSubmit} className="space-y-6">
                 
                 {/* Preset Options Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -143,13 +174,13 @@ export default function GiftCertificatePage() {
                         type="number" 
                         min="25"
                         max="1000"
-                        required
                         value={customValue}
                         onChange={handleCustomChange}
                         placeholder="Custom amount"
-                        className="w-full bg-white border border-neutral-gray/20 rounded-lg pl-9 pr-4 py-2 text-sm text-primary-navy focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal transition-colors"
+                        className={`w-full bg-white border rounded-lg pl-9 pr-4 py-2 text-sm text-primary-navy focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal transition-colors ${fieldErrors.customValue ? "border-red-500" : "border-neutral-gray/20"}`}
                       />
                     </div>
+                    <FieldError message={fieldErrors.customValue} />
                     <span className="text-[10px] text-neutral-gray/70 block mt-1">Minimum amount is $25, maximum is $1,000.</span>
                   </div>
                 )}
@@ -162,10 +193,15 @@ export default function GiftCertificatePage() {
                     </label>
                     <input 
                       type="text" 
-                      required
+                      value={recipientName}
+                      onChange={(e) => {
+                        setRecipientName(e.target.value);
+                        setFieldErrors((prev) => (prev.recipientName ? { ...prev, recipientName: "" } : prev));
+                      }}
                       placeholder="Ann Perkins"
-                      className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal transition-colors"
+                      className={`w-full bg-white border rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal transition-colors ${fieldErrors.recipientName ? "border-red-500" : "border-neutral-gray/20"}`}
                     />
+                    <FieldError message={fieldErrors.recipientName} />
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
@@ -173,10 +209,15 @@ export default function GiftCertificatePage() {
                     </label>
                     <input 
                       type="email" 
-                      required
+                      value={recipientEmail}
+                      onChange={(e) => {
+                        setRecipientEmail(e.target.value);
+                        setFieldErrors((prev) => (prev.recipientEmail ? { ...prev, recipientEmail: "" } : prev));
+                      }}
                       placeholder="ann@pawnee.gov"
-                      className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal transition-colors"
+                      className={`w-full bg-white border rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal transition-colors ${fieldErrors.recipientEmail ? "border-red-500" : "border-neutral-gray/20"}`}
                     />
+                    <FieldError message={fieldErrors.recipientEmail} />
                   </div>
                 </div>
 

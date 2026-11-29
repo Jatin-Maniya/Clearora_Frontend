@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -8,10 +8,19 @@ import {
 } from "lucide-react";
 import { getApiBase, normalizeDbService, getFallbackNormalizedServices } from "@/lib/servicesApi";
 import { buildAddressDetails } from "@/lib/formatAddress";
+import {
+  validateMinText,
+  validateEmailField,
+  validatePhoneField,
+  validateRequired,
+  scrollToFirstFieldError,
+} from "@/lib/formValidation";
+import FieldError from "@/components/FieldError";
 
 function BookNowFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const formTopRef = useRef(null);
 
   const paramService = searchParams?.get("service");
   const fallbackServices = getFallbackNormalizedServices();
@@ -47,6 +56,10 @@ function BookNowFormContent() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
+  const clearFieldError = (field) => {
+    setFieldErrors((prev) => (prev[field] ? { ...prev, [field]: "" } : prev));
+  };
   const [services, setServices] = useState(fallbackServices);
   const [price] = useState(searchParams?.get("price") || null);
 
@@ -120,32 +133,60 @@ function BookNowFormContent() {
     }));
   };
 
+  const scrollToFormTop = () => {
+    requestAnimationFrame(() => {
+      if (formTopRef.current) {
+        formTopRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  };
+
+  const goToStep = (targetStep) => {
+    setErrorMsg("");
+    setStep(targetStep);
+    scrollToFormTop();
+  };
+
   const nextStep = () => {
     setErrorMsg("");
+    const errors = {};
     if (step === 1) {
-      if (fullName.trim().length < 2) {
-        setErrorMsg("Please enter your Full Name (at least 2 characters).");
+      const nameErr = validateMinText(fullName, 2, "Full Name");
+      if (nameErr) errors.fullName = nameErr;
+      const emailErr = validateEmailField(email);
+      if (emailErr) errors.email = emailErr;
+      const phoneErr = validatePhoneField(phone);
+      if (phoneErr) errors.phone = phoneErr;
+      if (city === "Cities") {
+        errors.city = "Please select your city.";
+      }
+      const postalErr = validateMinText(postalCode, 3, "Postal / ZIP Code");
+      if (postalErr) errors.postalCode = postalErr;
+      const addressErr = validateMinText(addressDetails, 5, "Address");
+      if (addressErr) errors.addressDetails = addressErr;
+
+      if (Object.keys(errors).length > 0) {
+        setFieldErrors(errors);
+        scrollToFirstFieldError(formTopRef.current);
         return;
       }
-      if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-        setErrorMsg("Please enter a valid Email address.");
-        return;
-      }
-      if (phone.trim().length < 10) {
-        setErrorMsg("Please enter a valid Phone number (at least 10 characters).");
-        return;
-      }
-      if (city === "Cities" || postalCode.trim().length < 3) {
-        setErrorMsg("Please select your City and enter a valid Postal / ZIP Code.");
-        return;
-      }
-      setStep(2);
+      setFieldErrors({});
+      goToStep(2);
     } else if (step === 2) {
-      if (!bookingDate || !bookingTime) {
-        setErrorMsg("Please select a preferred date and arrival time.");
+      const dateErr = validateRequired(bookingDate, "Service Date");
+      if (dateErr) errors.bookingDate = dateErr;
+      const timeErr = validateRequired(bookingTime, "Arrival Time");
+      if (timeErr) errors.bookingTime = timeErr;
+
+      if (Object.keys(errors).length > 0) {
+        setFieldErrors(errors);
+        scrollToFirstFieldError(formTopRef.current);
         return;
       }
-      setStep(3);
+      setFieldErrors({});
+      goToStep(3);
     }
   };
 
@@ -198,6 +239,7 @@ function BookNowFormContent() {
 
       if (response.ok) {
         setSubmitted(true);
+        scrollToFormTop();
         setTimeout(() => {
           router.push("/book-now/thank-you");
         }, 2000);
@@ -217,7 +259,8 @@ function BookNowFormContent() {
   return (
     <div className="relative bg-[#FCFAF7] min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div
-        className="max-w-6xl w-full bg-white rounded-[24px] shadow-xl border border-neutral-gray/10 mx-auto flex flex-col md:flex-row items-start overflow-hidden"
+        ref={formTopRef}
+        className="max-w-6xl w-full bg-white rounded-[24px] shadow-xl border border-neutral-gray/10 mx-auto flex flex-col md:flex-row items-start overflow-hidden scroll-mt-24"
         style={{ background: 'linear-gradient(to right, #FCFAF7 58%, #ffffff 58%)' }}
       >
 
@@ -225,24 +268,24 @@ function BookNowFormContent() {
         <div className="bg-[#FCFAF7] p-6 sm:p-10 pb-16 flex flex-col w-full md:w-[58%]">
 
           {/* Step Indicators */}
-          <div className="flex items-center space-x-2 sm:space-x-4 mb-8 pb-6 border-b border-neutral-gray/10">
+          <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-4 mb-8 pb-6 border-b border-neutral-gray/10">
             {[
               { num: 1, label: "SERVICE" },
               { num: 2, label: "DATE AND EXTRAS" },
               { num: 3, label: "CONFIRM" }
-            ].map(s => (
-              <div key={s.num} className="flex items-center space-x-1.5 sm:space-x-2">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${s.num <= step
+            ].map((s, idx) => (
+              <div key={s.num} className={`flex items-center gap-1.5 sm:gap-2.5 ${idx < 2 ? "flex-1 sm:flex-initial min-w-0" : "shrink-0"}`}>
+                <div className={`w-7 h-7 sm:w-8 sm:h-8 aspect-square shrink-0 rounded-full flex items-center justify-center font-bold text-xs leading-none ${s.num <= step
                   ? "bg-accent-teal text-white"
                   : "bg-white border border-neutral-gray/20 text-neutral-gray"
                   }`}>
-                  {s.num < step ? <CheckCircle2 className="w-4 h-4" /> : s.num}
+                  {s.num < step ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : s.num}
                 </div>
-                <span className={`text-[10px] font-bold tracking-wider ${s.num <= step ? "text-accent-teal" : "text-neutral-gray"
+                <span className={`text-[9px] sm:text-[10px] font-bold tracking-wider whitespace-nowrap ${s.num <= step ? "text-accent-teal" : "text-neutral-gray"
                   }`}>
                   {s.label}
                 </span>
-                {s.num < 3 && <div className="w-6 sm:w-10 h-px bg-neutral-gray/20"></div>}
+                {s.num < 3 && <div className="flex-1 sm:flex-none min-w-[10px] sm:w-10 h-px bg-neutral-gray/20 shrink-0" />}
               </div>
             ))}
           </div>
@@ -251,8 +294,8 @@ function BookNowFormContent() {
           <div className="flex-grow space-y-6">
             {submitted ? (
               <div className="text-center py-12 flex flex-col items-center justify-center h-full">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-6">
-                  <CheckCircle2 className="w-10 h-10 text-emerald-600 animate-bounce" />
+                <div className="w-16 h-16 aspect-square shrink-0 rounded-full bg-emerald-100 flex items-center justify-center mb-6">
+                  <CheckCircle2 className="w-10 h-10 text-emerald-600 shrink-0" />
                 </div>
                 <h3 className="font-display font-bold text-2xl text-primary-navy mb-2">Booking Request Received!</h3>
                 <p className="text-neutral-gray text-sm max-w-sm">
@@ -396,63 +439,96 @@ function BookNowFormContent() {
                         type="text"
                         required={step === 1}
                         value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
+                        onChange={(e) => {
+                          setFullName(e.target.value);
+                          clearFieldError("fullName");
+                        }}
                         placeholder="Full Name*"
-                        className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
+                        className={`w-full bg-white border rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50 ${fieldErrors.fullName ? "border-red-500" : "border-neutral-gray/20"}`}
                       />
+                      <FieldError message={fieldErrors.fullName} className="pl-3" />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <input
-                        type="email"
-                        required={step === 1}
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="Email*"
-                        className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
-                      />
-                      <input
-                        type="tel"
-                        required={step === 1}
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="Phone*"
-                        className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="relative">
-                        <select
-                          value={city}
-                          onChange={(e) => setCity(e.target.value)}
-                          className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal cursor-pointer appearance-none shadow-sm font-semibold"
-                        >
-                          <option value="Cities" disabled>Please select a city</option>
-                          {["London", "Edinburgh", "Bristol", "York", "Manchester"].map(c => (
-                            <option key={c} value={c}>{c}</option>
-                          ))}
-                        </select>
-                        <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <div>
+                        <input
+                          type="email"
+                          required={step === 1}
+                          value={email}
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                            clearFieldError("email");
+                          }}
+                          placeholder="Email*"
+                          className={`w-full bg-white border rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50 ${fieldErrors.email ? "border-red-500" : "border-neutral-gray/20"}`}
+                        />
+                        <FieldError message={fieldErrors.email} className="pl-3" />
                       </div>
-                      <input
-                        type="text"
-                        required={step === 1}
-                        value={postalCode}
-                        onChange={(e) => setPostalCode(e.target.value)}
-                        placeholder="Postal / ZIP Code*"
-                        className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
-                      />
+                      <div>
+                        <input
+                          type="tel"
+                          required={step === 1}
+                          value={phone}
+                          onChange={(e) => {
+                            setPhone(e.target.value);
+                            clearFieldError("phone");
+                          }}
+                          placeholder="Phone*"
+                          className={`w-full bg-white border rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50 ${fieldErrors.phone ? "border-red-500" : "border-neutral-gray/20"}`}
+                        />
+                        <FieldError message={fieldErrors.phone} className="pl-3" />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <div className="relative">
+                          <select
+                            value={city}
+                            onChange={(e) => {
+                              setCity(e.target.value);
+                              clearFieldError("city");
+                            }}
+                            className={`w-full bg-white border rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal cursor-pointer appearance-none shadow-sm font-semibold ${fieldErrors.city ? "border-red-500" : "border-neutral-gray/20"}`}
+                          >
+                            <option value="Cities" disabled>Please select a city</option>
+                            {["London", "Edinburgh", "Bristol", "York", "Manchester"].map(c => (
+                              <option key={c} value={c}>{c}</option>
+                            ))}
+                          </select>
+                          <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        </div>
+                        <FieldError message={fieldErrors.city} className="pl-3" />
+                      </div>
+                      <div>
+                        <input
+                          type="text"
+                          required={step === 1}
+                          value={postalCode}
+                          onChange={(e) => {
+                            setPostalCode(e.target.value);
+                            clearFieldError("postalCode");
+                          }}
+                          placeholder="Postal / ZIP Code*"
+                          className={`w-full bg-white border rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50 ${fieldErrors.postalCode ? "border-red-500" : "border-neutral-gray/20"}`}
+                        />
+                        <FieldError message={fieldErrors.postalCode} className="pl-3" />
+                      </div>
                     </div>
 
                     <div>
                       <input
                         type="text"
+                        required={step === 1}
                         value={addressDetails}
-                        onChange={(e) => setAddressDetails(e.target.value)}
-                        placeholder="Address (e.g. 221B Baker Street, Flat 2)"
-                        className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
+                        onChange={(e) => {
+                          setAddressDetails(e.target.value);
+                          clearFieldError("addressDetails");
+                        }}
+                        placeholder="Address* (e.g. 221B Baker Street, Flat 2)"
+                        className={`w-full bg-white border rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50 ${fieldErrors.addressDetails ? "border-red-500" : "border-neutral-gray/20"}`}
                       />
+                      <FieldError message={fieldErrors.addressDetails} className="pl-3" />
                     </div>
                   </div>
 
@@ -482,9 +558,13 @@ function BookNowFormContent() {
                           type="date"
                           required={step === 2}
                           value={bookingDate}
-                          onChange={(e) => setBookingDate(e.target.value)}
-                          className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold"
+                          onChange={(e) => {
+                            setBookingDate(e.target.value);
+                            clearFieldError("bookingDate");
+                          }}
+                          className={`w-full bg-white border rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold ${fieldErrors.bookingDate ? "border-red-500" : "border-neutral-gray/20"}`}
                         />
+                        <FieldError message={fieldErrors.bookingDate} className="pl-3" />
                       </div>
                       <div>
                         <label className="block text-[11px] font-bold uppercase text-neutral-gray tracking-wider mb-2">ARRIVAL TIME:</label>
@@ -492,8 +572,11 @@ function BookNowFormContent() {
                           <select
                             required={step === 2}
                             value={bookingTime}
-                            onChange={(e) => setBookingTime(e.target.value)}
-                            className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
+                            onChange={(e) => {
+                              setBookingTime(e.target.value);
+                              clearFieldError("bookingTime");
+                            }}
+                            className={`w-full bg-white border rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold ${fieldErrors.bookingTime ? "border-red-500" : "border-neutral-gray/25"}`}
                           >
                             <option value="" disabled>Select Arrival Time</option>
                             <option value="Morning (8AM - 12PM)">Morning (8AM - 12PM)</option>
@@ -502,6 +585,7 @@ function BookNowFormContent() {
                           </select>
                           <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
+                        <FieldError message={fieldErrors.bookingTime} className="pl-3" />
                       </div>
                     </div>
 
@@ -520,7 +604,7 @@ function BookNowFormContent() {
                   <div className="flex justify-between pt-4 border-t border-neutral-gray/10">
                     <button
                       type="button"
-                      onClick={() => setStep(1)}
+                      onClick={() => goToStep(1)}
                       className="text-neutral-gray font-bold px-6 py-4 rounded-full text-sm hover:bg-neutral-gray/10 transition-all cursor-pointer flex items-center space-x-2"
                     >
                       <span>&larr;</span>
@@ -583,7 +667,7 @@ function BookNowFormContent() {
                   <div className="flex justify-between pt-4 border-t border-neutral-gray/10">
                     <button
                       type="button"
-                      onClick={() => setStep(2)}
+                      onClick={() => goToStep(2)}
                       className="text-neutral-gray font-bold px-6 py-4 rounded-full text-sm hover:bg-neutral-gray/10 transition-all cursor-pointer flex items-center space-x-2"
                     >
                       <span>&larr;</span>

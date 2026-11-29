@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Sparkles, ArrowLeft, Mail, Lock } from "lucide-react";
+import { validateEmailField, validateMinText } from "@/lib/formValidation";
+import FieldError from "@/components/FieldError";
 
 // Custom Logo Icon (House + Shine Sweep)
 const ClearoraLogoIcon = (props) => (
@@ -25,10 +27,22 @@ const ClearoraLogoIcon = (props) => (
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const errors = {};
+    const emailErr = validateEmailField(email);
+    if (emailErr) errors.email = emailErr;
+    const passErr = validateMinText(password, 6, "Password");
+    if (passErr) errors.password = passErr;
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      return;
+    }
+    setFieldErrors({});
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
@@ -73,7 +87,7 @@ export default function LoginPage() {
             </div>
 
             {/* Login Form */}
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form noValidate onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
                 <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide">
                   Email:
@@ -84,13 +98,16 @@ export default function LoginPage() {
                   </span>
                   <input 
                     type="email" 
-                    required
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setFieldErrors((prev) => (prev.email ? { ...prev, email: "" } : prev));
+                    }}
                     placeholder="Enter your Email"
-                    className="w-full bg-white border border-neutral-gray/20 rounded-lg pl-10 pr-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal transition-colors"
+                    className={`w-full bg-white border rounded-lg pl-10 pr-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal transition-colors ${fieldErrors.email ? "border-red-500" : "border-neutral-gray/20"}`}
                   />
                 </div>
+                <FieldError message={fieldErrors.email} />
               </div>
 
               <div className="space-y-1.5">
@@ -103,13 +120,16 @@ export default function LoginPage() {
                   </span>
                   <input 
                     type="password" 
-                    required
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      setFieldErrors((prev) => (prev.password ? { ...prev, password: "" } : prev));
+                    }}
                     placeholder="Enter your Password"
-                    className="w-full bg-white border border-neutral-gray/20 rounded-lg pl-10 pr-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal transition-colors"
+                    className={`w-full bg-white border rounded-lg pl-10 pr-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal focus:ring-1 focus:ring-accent-teal transition-colors ${fieldErrors.password ? "border-red-500" : "border-neutral-gray/20"}`}
                   />
                 </div>
+                <FieldError message={fieldErrors.password} />
               </div>
 
               <button 

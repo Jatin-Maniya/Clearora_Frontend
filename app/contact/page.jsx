@@ -5,6 +5,13 @@ import CTASection from "@/components/CTASection";
 import { motion } from "framer-motion";
 import { Phone, Mail, Clock, MapPin, Send, CheckCircle } from "lucide-react";
 import { useState } from "react";
+import {
+  validateMinText,
+  validateEmailField,
+  validatePhoneField,
+  validateRequired,
+} from "@/lib/formValidation";
+import FieldError from "@/components/FieldError";
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -71,6 +78,8 @@ const CONTACT_CITIES = [
 export default function ContactPage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [activeCityIndex, setActiveCityIndex] = useState(0);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -80,8 +89,33 @@ export default function ContactPage() {
     message: ""
   });
 
+  const updateContactField = (field, value) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    setFieldErrors((prev) => (prev[field] ? { ...prev, [field]: "" } : prev));
+    setSubmitError("");
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const errors = {};
+    const firstErr = validateMinText(formData.firstName, 2, "First Name");
+    if (firstErr) errors.firstName = firstErr;
+    const lastErr = validateRequired(formData.lastName, "Last Name");
+    if (lastErr) errors.lastName = lastErr;
+    const emailErr = validateEmailField(formData.email);
+    if (emailErr) errors.email = emailErr;
+    const phoneErr = validatePhoneField(formData.phone);
+    if (phoneErr) errors.phone = phoneErr;
+    const msgErr = validateMinText(formData.message, 5, "Message");
+    if (msgErr) errors.message = msgErr;
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      return;
+    }
+
+    setFieldErrors({});
+    setSubmitError("");
     setIsSubmitting(true);
     try {
       const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
@@ -89,10 +123,10 @@ export default function ContactPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: `${formData.firstName} ${formData.lastName}`,
-          email: formData.email,
-          phone: formData.phone,
-          message: formData.message
+          name: `${formData.firstName.trim()} ${formData.lastName.trim()}`,
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          message: formData.message.trim()
         }),
       });
       
@@ -103,10 +137,10 @@ export default function ContactPage() {
           setFormData({ firstName: "", lastName: "", email: "", phone: "", message: "" });
         }, 3000);
       } else {
-        alert("There was an error submitting your message. Please try again.");
+        setSubmitError("There was an error submitting your message. Please try again.");
       }
-    } catch (error) {
-      alert("There was an error submitting your message. Please try again.");
+    } catch {
+      setSubmitError("There was an error submitting your message. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -151,9 +185,15 @@ export default function ContactPage() {
                 variants={staggerContainer}
                 initial="hidden"
                 animate="visible"
+                noValidate
                 onSubmit={handleSubmit} 
                 className="space-y-5"
               >
+                {submitError && (
+                  <div className="bg-red-50 text-red-600 px-4 py-3 rounded-lg text-xs font-semibold border border-red-100">
+                    {submitError}
+                  </div>
+                )}
                 {/* Name fields */}
                 <motion.div variants={inputVariant} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -162,12 +202,12 @@ export default function ContactPage() {
                     </label>
                     <input 
                       type="text" 
-                      required
                       value={formData.firstName}
-                      onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                      onChange={(e) => updateContactField("firstName", e.target.value)}
                       placeholder="Leslie"
-                      className="w-full bg-white premium-card border-none rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:ring-2 focus:ring-accent-teal transition-colors shadow-sm"
+                      className={`w-full bg-white premium-card border rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:ring-2 focus:ring-accent-teal transition-colors shadow-sm ${fieldErrors.firstName ? "border-red-500" : "border-transparent"}`}
                     />
+                    <FieldError message={fieldErrors.firstName} />
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
@@ -175,12 +215,12 @@ export default function ContactPage() {
                     </label>
                     <input 
                       type="text" 
-                      required
                       value={formData.lastName}
-                      onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                      onChange={(e) => updateContactField("lastName", e.target.value)}
                       placeholder="Knope"
-                      className="w-full bg-white premium-card border-none rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:ring-2 focus:ring-accent-teal transition-colors shadow-sm"
+                      className={`w-full bg-white premium-card border rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:ring-2 focus:ring-accent-teal transition-colors shadow-sm ${fieldErrors.lastName ? "border-red-500" : "border-transparent"}`}
                     />
+                    <FieldError message={fieldErrors.lastName} />
                   </div>
                 </motion.div>
 
@@ -192,12 +232,12 @@ export default function ContactPage() {
                     </label>
                     <input 
                       type="email" 
-                      required
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      onChange={(e) => updateContactField("email", e.target.value)}
                       placeholder="leslie@pawnee.gov"
-                      className="w-full bg-white premium-card border-none rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:ring-2 focus:ring-accent-teal transition-colors shadow-sm"
+                      className={`w-full bg-white premium-card border rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:ring-2 focus:ring-accent-teal transition-colors shadow-sm ${fieldErrors.email ? "border-red-500" : "border-transparent"}`}
                     />
+                    <FieldError message={fieldErrors.email} />
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
@@ -205,12 +245,12 @@ export default function ContactPage() {
                     </label>
                     <input 
                       type="tel" 
-                      required
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      onChange={(e) => updateContactField("phone", e.target.value)}
                       placeholder="+44 7700 900077"
-                      className="w-full bg-white premium-card border-none rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:ring-2 focus:ring-accent-teal transition-colors shadow-sm"
+                      className={`w-full bg-white premium-card border rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:ring-2 focus:ring-accent-teal transition-colors shadow-sm ${fieldErrors.phone ? "border-red-500" : "border-transparent"}`}
                     />
+                    <FieldError message={fieldErrors.phone} />
                   </div>
                 </motion.div>
 
@@ -220,13 +260,13 @@ export default function ContactPage() {
                     Your Message
                   </label>
                   <textarea 
-                    required
                     rows="5"
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) => updateContactField("message", e.target.value)}
                     placeholder="Tell us about your cleaning needs or questions..."
-                    className="w-full bg-white premium-card border-none rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:ring-2 focus:ring-accent-teal transition-colors shadow-sm"
+                    className={`w-full bg-white premium-card border rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:ring-2 focus:ring-accent-teal transition-colors shadow-sm ${fieldErrors.message ? "border-red-500" : "border-transparent"}`}
                   ></textarea>
+                  <FieldError message={fieldErrors.message} />
                 </motion.div>
 
                 {/* Submit button */}

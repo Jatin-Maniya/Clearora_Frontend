@@ -6,6 +6,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, Star, ShieldCheck, ArrowRight, ChevronDown, ChevronUp, Sparkles, Heart, Clock, RefreshCw, CalendarCheck, Repeat, Home, Key, Layers, Briefcase } from "lucide-react";
 import CTASection from "@/components/CTASection";
 import { buildAddressDetails } from "@/lib/formatAddress";
+import {
+  validateMinText,
+  validateEmailField,
+  validatePhoneField,
+} from "@/lib/formValidation";
+import FieldError from "@/components/FieldError";
 
 const CITIES = ["London", "Edinburgh", "Bristol", "York", "Manchester"];
 
@@ -417,33 +423,49 @@ export default function ServicePageClient({ service }) {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+    setFieldErrors(prev => (prev[name] ? { ...prev, [name]: "" } : prev));
     setFormError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const errors = {};
+    if (service.slug === "commercial-office-cleaning") {
+      const orgErr = validateMinText(formData.organization, 2, "Company Name");
+      if (orgErr) errors.organization = orgErr;
+      const contactErr = validateMinText(formData.contactPerson, 2, "Contact Person Full Name");
+      if (contactErr) errors.contactPerson = contactErr;
+    } else {
+      const firstErr = validateMinText(formData.firstName, 2, "First Name");
+      if (firstErr) errors.firstName = firstErr;
+      const lastErr = validateMinText(formData.lastName, 1, "Last Name");
+      if (lastErr) errors.lastName = lastErr;
+    }
+    const emailErr = validateEmailField(formData.email);
+    if (emailErr) errors.email = emailErr;
+    const phoneErr = validatePhoneField(formData.phone);
+    if (phoneErr) errors.phone = phoneErr;
+    const postalErr = validateMinText(formData.postalCode, 3, "Postal / ZIP Code");
+    if (postalErr) errors.postalCode = postalErr;
+    const addressErr = validateMinText(formData.addressDetails, 5, "Address");
+    if (addressErr) errors.addressDetails = addressErr;
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      return;
+    }
+
     const fullName = (formData.firstName || formData.lastName)
       ? `${formData.firstName} ${formData.lastName}`.trim()
       : formData.contactPerson.trim();
-
-    if (fullName.length < 2) {
-      setFormError("Please enter your full name (at least 2 characters).");
-      return;
-    }
-    if (formData.phone.trim().length < 10) {
-      setFormError("Please enter a valid phone number (at least 10 characters).");
-      return;
-    }
     const postal = formData.postalCode.trim() || formData.city || "London";
-    if (postal.length < 3) {
-      setFormError("Please enter a valid Postal / ZIP Code.");
-      return;
-    }
 
+    setFieldErrors({});
     setIsSubmitting(true);
     setFormError("");
     const payload = {
@@ -499,7 +521,7 @@ export default function ServicePageClient({ service }) {
 
     if (service.slug === "commercial-office-cleaning") {
       return (
-        <form onSubmit={handleSubmit} className="space-y-3.5">
+        <form noValidate onSubmit={handleSubmit} className="space-y-3.5">
           <div className="text-center pb-3 border-b border-neutral-gray/10">
             <h3 className="font-display font-bold text-lg text-primary-navy">Commercial Estimate</h3>
             <p className="text-neutral-gray text-xs mt-1">Connect with our business team</p>
@@ -509,19 +531,37 @@ export default function ServicePageClient({ service }) {
               {formError}
             </div>
           )}
-          <input type="text" name="organization" required value={formData.organization} onChange={handleInputChange} placeholder="Company Name*" className={inputClasses} />
-          <input type="text" name="contactPerson" required value={formData.contactPerson} onChange={handleInputChange} placeholder="Contact Person Full Name*" className={inputClasses} />
+          <div>
+            <input type="text" name="organization" value={formData.organization} onChange={handleInputChange} placeholder="Company Name*" className={`${inputClasses} ${fieldErrors.organization ? "!border-red-500" : ""}`} />
+            <FieldError message={fieldErrors.organization} />
+          </div>
+          <div>
+            <input type="text" name="contactPerson" value={formData.contactPerson} onChange={handleInputChange} placeholder="Contact Person Full Name*" className={`${inputClasses} ${fieldErrors.contactPerson ? "!border-red-500" : ""}`} />
+            <FieldError message={fieldErrors.contactPerson} />
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input type="email" name="email" required value={formData.email} onChange={handleInputChange} placeholder="Email Address*" className={inputClasses} />
-            <input type="tel" name="phone" required value={formData.phone} onChange={handleInputChange} placeholder="Phone Number*" className={inputClasses} />
+            <div>
+              <input type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="Email Address*" className={`${inputClasses} ${fieldErrors.email ? "!border-red-500" : ""}`} />
+              <FieldError message={fieldErrors.email} />
+            </div>
+            <div>
+              <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} placeholder="Phone Number*" className={`${inputClasses} ${fieldErrors.phone ? "!border-red-500" : ""}`} />
+              <FieldError message={fieldErrors.phone} />
+            </div>
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <select name="city" value={formData.city} onChange={handleInputChange} className={inputClasses}>
               {CITIES.map(c => <option key={c}>{c}</option>)}
             </select>
-            <input type="text" name="postalCode" required value={formData.postalCode} onChange={handleInputChange} placeholder="Postal / ZIP Code*" className={inputClasses} />
+            <div>
+              <input type="text" name="postalCode" value={formData.postalCode} onChange={handleInputChange} placeholder="Postal / ZIP Code*" className={`${inputClasses} ${fieldErrors.postalCode ? "!border-red-500" : ""}`} />
+              <FieldError message={fieldErrors.postalCode} />
+            </div>
           </div>
-          <input type="text" name="addressDetails" value={formData.addressDetails} onChange={handleInputChange} placeholder="Address (e.g. 221B Baker Street, Suite 4)" className={inputClasses} />
+          <div>
+            <input type="text" name="addressDetails" value={formData.addressDetails} onChange={handleInputChange} placeholder="Address* (e.g. 221B Baker Street, Suite 4)" className={`${inputClasses} ${fieldErrors.addressDetails ? "!border-red-500" : ""}`} />
+            <FieldError message={fieldErrors.addressDetails} />
+          </div>
           <textarea name="notes" rows={2} value={formData.notes} onChange={handleInputChange} placeholder="Square footage, schedule, or special notes..." className={`${inputClasses} resize-none`} />
           <button type="submit" disabled={isSubmitting} className="w-full bg-primary-navy text-white font-semibold py-3 rounded-lg hover:bg-accent-teal transition-colors cursor-pointer text-sm disabled:opacity-70">
             {isSubmitting ? "Submitting..." : "Submit Intake Form"}
@@ -531,7 +571,7 @@ export default function ServicePageClient({ service }) {
     }
 
     return (
-      <form onSubmit={handleSubmit} className="space-y-3">
+      <form noValidate onSubmit={handleSubmit} className="space-y-3">
         <div className="text-center pb-2.5 border-b border-neutral-gray/10">
           <h3 className="font-display font-bold text-lg text-primary-navy">Get a Quote Now</h3>
           <p className="text-neutral-gray text-xs mt-1">Request a quote for your next clean</p>
@@ -542,12 +582,24 @@ export default function ServicePageClient({ service }) {
           </div>
         )}
         <div className="grid grid-cols-2 gap-2.5">
-          <input type="text" name="firstName" required value={formData.firstName} onChange={handleInputChange} placeholder="First Name*" className={inputClasses} />
-          <input type="text" name="lastName" required value={formData.lastName} onChange={handleInputChange} placeholder="Last Name*" className={inputClasses} />
+          <div>
+            <input type="text" name="firstName" value={formData.firstName} onChange={handleInputChange} placeholder="First Name*" className={`${inputClasses} ${fieldErrors.firstName ? "!border-red-500" : ""}`} />
+            <FieldError message={fieldErrors.firstName} />
+          </div>
+          <div>
+            <input type="text" name="lastName" value={formData.lastName} onChange={handleInputChange} placeholder="Last Name*" className={`${inputClasses} ${fieldErrors.lastName ? "!border-red-500" : ""}`} />
+            <FieldError message={fieldErrors.lastName} />
+          </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <input type="email" name="email" required value={formData.email} onChange={handleInputChange} placeholder="Email*" className={inputClasses} />
-          <input type="tel" name="phone" required value={formData.phone} onChange={handleInputChange} placeholder="Phone*" className={inputClasses} />
+          <div>
+            <input type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="Email*" className={`${inputClasses} ${fieldErrors.email ? "!border-red-500" : ""}`} />
+            <FieldError message={fieldErrors.email} />
+          </div>
+          <div>
+            <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} placeholder="Phone*" className={`${inputClasses} ${fieldErrors.phone ? "!border-red-500" : ""}`} />
+            <FieldError message={fieldErrors.phone} />
+          </div>
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           <div>
@@ -558,12 +610,14 @@ export default function ServicePageClient({ service }) {
           </div>
           <div>
             <label className={labelClasses}>Postal / ZIP *</label>
-            <input type="text" name="postalCode" required value={formData.postalCode} onChange={handleInputChange} placeholder="e.g. SW1A 1AA" className={inputClasses} />
+            <input type="text" name="postalCode" value={formData.postalCode} onChange={handleInputChange} placeholder="e.g. SW1A 1AA" className={`${inputClasses} ${fieldErrors.postalCode ? "!border-red-500" : ""}`} />
+            <FieldError message={fieldErrors.postalCode} />
           </div>
         </div>
         <div>
-          <label className={labelClasses}>Address</label>
-          <input type="text" name="addressDetails" value={formData.addressDetails} onChange={handleInputChange} placeholder="e.g. 221B Baker Street, Flat 2" className={inputClasses} />
+          <label className={labelClasses}>Address *</label>
+          <input type="text" name="addressDetails" value={formData.addressDetails} onChange={handleInputChange} placeholder="e.g. 221B Baker Street, Flat 2" className={`${inputClasses} ${fieldErrors.addressDetails ? "!border-red-500" : ""}`} />
+          <FieldError message={fieldErrors.addressDetails} />
         </div>
         <div className="grid grid-cols-3 gap-2">
           <div>

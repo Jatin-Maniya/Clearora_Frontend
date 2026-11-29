@@ -5,12 +5,21 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronRight, ChevronLeft, CheckCircle2, ChevronDown, MapPin, Calendar, Clock, Home, Sparkles, Loader2 } from "lucide-react";
 import { useDatabaseServices } from "@/lib/useDatabaseServices";
 import { buildAddressDetails } from "@/lib/formatAddress";
+import {
+  validateMinText,
+  validateEmailField,
+  validatePhoneField,
+  validateRequired,
+  scrollToFirstFieldError,
+} from "@/lib/formValidation";
+import FieldError from "@/components/FieldError";
 
 export default function MultiStepQuoteModal({ isOpen, onClose, initialData = null }) {
   const { services } = useDatabaseServices();
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Form Data aligned with Requirement 9
@@ -32,36 +41,38 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
 
   const updateForm = (key, value) => {
     setFormData((prev) => ({ ...prev, [key]: value }));
+    setFieldErrors((prev) => (prev[key] ? { ...prev, [key]: "" } : prev));
     setErrorMsg("");
   };
 
   const validateStep = () => {
+    const errors = {};
     if (step === 1) {
-      if (formData.postalCode.trim().length < 3) {
-        setErrorMsg("Please enter a valid Postal/ZIP Code (at least 3 characters).");
-        return false;
-      }
+      const postalErr = validateMinText(formData.postalCode, 3, "Postal / ZIP Code");
+      if (postalErr) errors.postalCode = postalErr;
+      const addressErr = validateMinText(formData.addressDetails, 5, "Address");
+      if (addressErr) errors.addressDetails = addressErr;
     }
     if (step === 3) {
-      if (!formData.date || !formData.time) {
-        setErrorMsg("Please select a preferred date and time.");
-        return false;
-      }
+      const dateErr = validateRequired(formData.date, "Preferred Date");
+      if (dateErr) errors.date = dateErr;
+      const timeErr = validateRequired(formData.time, "Preferred Time");
+      if (timeErr) errors.time = timeErr;
     }
     if (step === 4) {
-      if (formData.name.trim().length < 2) {
-        setErrorMsg("Please enter your Full Name (at least 2 characters).");
-        return false;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-        setErrorMsg("Please enter a valid Email address.");
-        return false;
-      }
-      if (formData.phone.trim().length < 10) {
-        setErrorMsg("Please enter a valid Phone number (at least 10 characters).");
-        return false;
-      }
+      const nameErr = validateMinText(formData.name, 2, "Full Name");
+      if (nameErr) errors.name = nameErr;
+      const emailErr = validateEmailField(formData.email);
+      if (emailErr) errors.email = emailErr;
+      const phoneErr = validatePhoneField(formData.phone);
+      if (phoneErr) errors.phone = phoneErr;
     }
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      scrollToFirstFieldError();
+      return false;
+    }
+    setFieldErrors({});
     return true;
   };
 
@@ -244,8 +255,9 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
                           value={formData.postalCode}
                           onChange={(e) => updateForm("postalCode", e.target.value)}
                           placeholder="e.g. SW1A 1AA"
-                          className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors"
+                          className={`w-full bg-gray-50 border rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors ${fieldErrors.postalCode ? "border-red-500" : "border-neutral-gray/20"}`}
                         />
+                        <FieldError message={fieldErrors.postalCode} />
                       </div>
 
                       <div>
@@ -266,14 +278,15 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Address</label>
+                      <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Address *</label>
                       <input
                         type="text"
                         value={formData.addressDetails}
                         onChange={(e) => updateForm("addressDetails", e.target.value)}
                         placeholder="e.g. 221B Baker Street, Flat 2, London"
-                        className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors"
+                        className={`w-full bg-gray-50 border rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors ${fieldErrors.addressDetails ? "border-red-500" : "border-neutral-gray/20"}`}
                       />
+                      <FieldError message={fieldErrors.addressDetails} />
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
@@ -384,8 +397,9 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
                           type="date"
                           value={formData.date}
                           onChange={(e) => updateForm("date", e.target.value)}
-                          className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors"
+                          className={`w-full bg-gray-50 border rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors ${fieldErrors.date ? "border-red-500" : "border-neutral-gray/20"}`}
                         />
+                        <FieldError message={fieldErrors.date} />
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Preferred Time *</label>
@@ -393,7 +407,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
                           <select
                             value={formData.time}
                             onChange={(e) => updateForm("time", e.target.value)}
-                            className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors appearance-none"
+                            className={`w-full bg-gray-50 border rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors appearance-none ${fieldErrors.time ? "border-red-500" : "border-neutral-gray/20"}`}
                           >
                             <option value="">Select a time</option>
                             <option value="Morning (8am - 12pm)">Morning (8am - 12pm)</option>
@@ -402,6 +416,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
                           </select>
                           <ChevronDown className="absolute right-4 top-3.5 w-4 h-4 text-neutral-gray pointer-events-none" />
                         </div>
+                        <FieldError message={fieldErrors.time} />
                       </div>
                     </div>
                   </div>
@@ -425,8 +440,9 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
                           value={formData.name}
                           onChange={(e) => updateForm("name", e.target.value)}
                           placeholder="John Doe"
-                          className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors"
+                          className={`w-full bg-gray-50 border rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors ${fieldErrors.name ? "border-red-500" : "border-neutral-gray/20"}`}
                         />
+                        <FieldError message={fieldErrors.name} />
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
@@ -436,8 +452,9 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
                             value={formData.email}
                             onChange={(e) => updateForm("email", e.target.value)}
                             placeholder="john@example.com"
-                            className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors"
+                            className={`w-full bg-gray-50 border rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors ${fieldErrors.email ? "border-red-500" : "border-neutral-gray/20"}`}
                           />
+                          <FieldError message={fieldErrors.email} />
                         </div>
                         <div>
                           <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Phone *</label>
@@ -446,8 +463,9 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
                             value={formData.phone}
                             onChange={(e) => updateForm("phone", e.target.value)}
                             placeholder="(555) 000-0000"
-                            className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors"
+                            className={`w-full bg-gray-50 border rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors ${fieldErrors.phone ? "border-red-500" : "border-neutral-gray/20"}`}
                           />
+                          <FieldError message={fieldErrors.phone} />
                         </div>
                       </div>
                       <div>

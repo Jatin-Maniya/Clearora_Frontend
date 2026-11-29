@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import { Star, ArrowRight, MessageSquarePlus, X, CheckCircle2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { validateMinText, validateRequired } from "@/lib/formValidation";
+import FieldError from "@/components/FieldError";
 
 const REVIEWS_DATA = [
   {
@@ -182,6 +184,7 @@ export default function Testimonials({ cityName = "UK" }) {
   const [reviewSubmitting, setReviewSubmitting] = useState(false);
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
   const [reviewError, setReviewError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
 
   useEffect(() => {
     const controller = new AbortController();
@@ -215,15 +218,20 @@ export default function Testimonials({ cityName = "UK" }) {
 
   const handleReviewSubmit = async (e) => {
     e.preventDefault();
-    if (reviewForm.customer_name.trim().length < 2) {
-      setReviewError("Please enter your name (at least 2 characters).");
-      return;
-    }
-    if (reviewForm.review_text.trim().length < 10) {
-      setReviewError("Please write at least 10 characters in your review.");
+    const errors = {};
+    const nameErr = validateMinText(reviewForm.customer_name, 2, "Your Name");
+    if (nameErr) errors.customer_name = nameErr;
+    const locErr = validateRequired(reviewForm.location, "City");
+    if (locErr) errors.location = locErr;
+    const textErr = validateMinText(reviewForm.review_text, 10, "Review");
+    if (textErr) errors.review_text = textErr;
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
       return;
     }
 
+    setFieldErrors({});
     setReviewSubmitting(true);
     setReviewError("");
     try {
@@ -398,7 +406,7 @@ export default function Testimonials({ cityName = "UK" }) {
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleReviewSubmit} className="space-y-4">
+                <form noValidate onSubmit={handleReviewSubmit} className="space-y-4">
                   <h3 className="font-display font-bold text-xl text-primary-navy">Share Your Experience</h3>
                   {reviewError && (
                     <div className="bg-red-50 text-red-600 px-3 py-2 rounded-lg text-xs font-semibold border border-red-100">
@@ -409,24 +417,30 @@ export default function Testimonials({ cityName = "UK" }) {
                     <label className="block text-xs font-semibold text-neutral-gray uppercase mb-1">Your Name *</label>
                     <input
                       type="text"
-                      required
                       value={reviewForm.customer_name}
-                      onChange={(e) => setReviewForm((p) => ({ ...p, customer_name: e.target.value }))}
+                      onChange={(e) => {
+                        setReviewForm((p) => ({ ...p, customer_name: e.target.value }));
+                        setFieldErrors((prev) => (prev.customer_name ? { ...prev, customer_name: "" } : prev));
+                      }}
                       placeholder="e.g. Sarah L."
-                      className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal"
+                      className={`w-full bg-gray-50 border rounded-xl px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal ${fieldErrors.customer_name ? "border-red-500" : "border-neutral-gray/20"}`}
                     />
+                    <FieldError message={fieldErrors.customer_name} />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-semibold text-neutral-gray uppercase mb-1">City *</label>
                       <input
                         type="text"
-                        required
                         value={reviewForm.location}
-                        onChange={(e) => setReviewForm((p) => ({ ...p, location: e.target.value }))}
+                        onChange={(e) => {
+                          setReviewForm((p) => ({ ...p, location: e.target.value }));
+                          setFieldErrors((prev) => (prev.location ? { ...prev, location: "" } : prev));
+                        }}
                         placeholder="London"
-                        className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal"
+                        className={`w-full bg-gray-50 border rounded-xl px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal ${fieldErrors.location ? "border-red-500" : "border-neutral-gray/20"}`}
                       />
+                      <FieldError message={fieldErrors.location} />
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-neutral-gray uppercase mb-1">Rating</label>
@@ -444,13 +458,16 @@ export default function Testimonials({ cityName = "UK" }) {
                   <div>
                     <label className="block text-xs font-semibold text-neutral-gray uppercase mb-1">Review *</label>
                     <textarea
-                      required
                       rows={4}
                       value={reviewForm.review_text}
-                      onChange={(e) => setReviewForm((p) => ({ ...p, review_text: e.target.value }))}
+                      onChange={(e) => {
+                        setReviewForm((p) => ({ ...p, review_text: e.target.value }));
+                        setFieldErrors((prev) => (prev.review_text ? { ...prev, review_text: "" } : prev));
+                      }}
                       placeholder="Tell us about your cleaning service..."
-                      className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal resize-none"
+                      className={`w-full bg-gray-50 border rounded-xl px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal resize-none ${fieldErrors.review_text ? "border-red-500" : "border-neutral-gray/20"}`}
                     />
+                    <FieldError message={fieldErrors.review_text} />
                   </div>
                   <button
                     type="submit"
