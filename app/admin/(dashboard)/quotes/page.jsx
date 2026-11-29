@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { getApiBase, getFallbackNormalizedServices } from "@/lib/servicesApi";
 import { formatAddressParts } from "@/lib/formatAddress";
+import AdminDeleteModal from "@/components/AdminDeleteModal";
 
 let cache = {
   data: [],
@@ -37,6 +38,9 @@ export default function AdminQuotes() {
   const [stats, setStats] = useState(cache.stats);
   const [pagination, setPagination] = useState(cache.pagination);
   const [loading, setLoading] = useState(cache.data.length === 0);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
   const lastFetchedPage = useRef(cache.lastFetchedPage);
   
   const observer = useRef();
@@ -161,25 +165,46 @@ export default function AdminQuotes() {
     }
   };
 
-  const deleteQuote = async (id) => {
-    if (!confirm("Delete this quote?")) return;
-    setUpdatingId(id);
+  const openDeleteModal = (quote) => {
     setOpenActionMenu(null);
+    setDeleteError("");
+    const customerName = quote.customer?.full_name || "Customer";
+    const serviceName = quote.service?.name || "Quote";
+    setDeleteTarget({
+      id: quote.id,
+      label: `${customerName} — ${serviceName}`,
+    });
+  };
+
+  const closeDeleteModal = () => {
+    if (isDeleting) return;
+    setDeleteTarget(null);
+    setDeleteError("");
+  };
+
+  const confirmDeleteQuote = async () => {
+    if (!deleteTarget) return;
+    setIsDeleting(true);
+    setDeleteError("");
+    setUpdatingId(deleteTarget.id);
     try {
       const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
-      const res = await fetch(`${apiBase}/quotes/${id}`, {
+      const res = await fetch(`${apiBase}/quotes/${deleteTarget.id}`, {
         method: "DELETE",
         credentials: "include"
       });
       if (res.ok) {
-        setQuotes((prev) => prev.filter((q) => q.id !== id));
+        setQuotes((prev) => prev.filter((q) => q.id !== deleteTarget.id));
+        setDeleteTarget(null);
       } else {
-        alert("Failed to delete quote");
+        const data = await res.json().catch(() => ({}));
+        setDeleteError(data.message || "Failed to delete quote.");
       }
     } catch (err) {
       console.error(err);
-      alert("Failed to delete quote");
+      setDeleteError("Network error while deleting quote.");
     } finally {
+      setIsDeleting(false);
       setUpdatingId(null);
     }
   };
@@ -514,8 +539,8 @@ export default function AdminQuotes() {
                               ))}
                               <div className="w-full border-t border-gray-100 my-1"></div>
                               <button
-                                onClick={() => deleteQuote(quote.id)}
-                                className="w-full text-left px-4 py-1.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                                onClick={() => openDeleteModal(quote)}
+                                className="w-full text-left px-4 py-1.5 text-sm text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                               >
                                 Delete Quote
                               </button>
@@ -575,6 +600,18 @@ export default function AdminQuotes() {
           </div>
         )}
       </div>
+
+      <AdminDeleteModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Quote"
+        message="Are you sure you want to delete this quote request? This action cannot be undone."
+        itemLabel={deleteTarget?.label || ""}
+        confirmText="Delete Quote"
+        isDeleting={isDeleting}
+        error={deleteError}
+        onConfirm={confirmDeleteQuote}
+        onCancel={closeDeleteModal}
+      />
     </div>
   );
 }

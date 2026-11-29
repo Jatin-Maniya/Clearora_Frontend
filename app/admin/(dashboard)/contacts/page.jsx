@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Trash2, Loader2, Mail } from "lucide-react";
+import AdminDeleteModal from "@/components/AdminDeleteModal";
 
 const CONTACT_STATUSES = ["New", "Read", "Replied", "Resolved", "Archived"];
 
@@ -13,6 +14,9 @@ export default function AdminContactsPage() {
   const [statusFilter, setStatusFilter] = useState("All");
   const [search, setSearch] = useState("");
   const [updatingId, setUpdatingId] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   const fetchMessages = useCallback(async () => {
     try {
@@ -86,21 +90,43 @@ export default function AdminContactsPage() {
     }
   };
 
-  const deleteMessage = async (id) => {
-    if (!confirm("Delete this contact inquiry?")) return;
-    setUpdatingId(id);
+  const openDeleteModal = (msg) => {
+    setDeleteError("");
+    setDeleteTarget({
+      id: msg.id,
+      label: `${msg.name || "Contact"}${msg.email ? ` (${msg.email})` : ""}`,
+    });
+  };
+
+  const closeDeleteModal = () => {
+    if (isDeleting) return;
+    setDeleteTarget(null);
+    setDeleteError("");
+  };
+
+  const confirmDeleteMessage = async () => {
+    if (!deleteTarget) return;
+    setIsDeleting(true);
+    setDeleteError("");
+    setUpdatingId(deleteTarget.id);
     try {
       const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
-      const res = await fetch(`${apiBase}/contact/${id}`, {
+      const res = await fetch(`${apiBase}/contact/${deleteTarget.id}`, {
         method: "DELETE",
         credentials: "include",
       });
       if (res.ok) {
+        setDeleteTarget(null);
         await fetchMessages();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setDeleteError(data.message || "Failed to delete contact inquiry.");
       }
     } catch (err) {
       console.error(err);
+      setDeleteError("Network error while deleting contact inquiry.");
     } finally {
+      setIsDeleting(false);
       setUpdatingId(null);
     }
   };
@@ -196,7 +222,7 @@ export default function AdminContactsPage() {
                     </td>
                     <td className="px-6 py-4 text-center">
                       <button
-                        onClick={() => deleteMessage(msg.id)}
+                        onClick={() => openDeleteModal(msg)}
                         disabled={updatingId === msg.id}
                         className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
                         title="Delete"
@@ -211,6 +237,18 @@ export default function AdminContactsPage() {
           </table>
         </div>
       </div>
+
+      <AdminDeleteModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Contact Inquiry"
+        message="Are you sure you want to delete this contact inquiry? This action cannot be undone."
+        itemLabel={deleteTarget?.label || ""}
+        confirmText="Delete Inquiry"
+        isDeleting={isDeleting}
+        error={deleteError}
+        onConfirm={confirmDeleteMessage}
+        onCancel={closeDeleteModal}
+      />
     </div>
   );
 }

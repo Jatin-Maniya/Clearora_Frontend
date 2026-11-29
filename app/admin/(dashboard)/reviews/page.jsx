@@ -3,12 +3,16 @@
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Star, CheckCircle2, XCircle, Trash2, Loader2 } from "lucide-react";
+import AdminDeleteModal from "@/components/AdminDeleteModal";
 
 export default function AdminReviewsPage() {
   const router = useRouter();
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   const fetchReviews = useCallback(async () => {
     try {
@@ -74,21 +78,43 @@ export default function AdminReviewsPage() {
     }
   };
 
-  const deleteReview = async (id) => {
-    if (!confirm("Delete this review?")) return;
-    setUpdatingId(id);
+  const openDeleteModal = (rev) => {
+    setDeleteError("");
+    setDeleteTarget({
+      id: rev.id,
+      label: `${rev.customer_name || "Customer"}${rev.location ? ` (${rev.location})` : ""}`,
+    });
+  };
+
+  const closeDeleteModal = () => {
+    if (isDeleting) return;
+    setDeleteTarget(null);
+    setDeleteError("");
+  };
+
+  const confirmDeleteReview = async () => {
+    if (!deleteTarget) return;
+    setIsDeleting(true);
+    setDeleteError("");
+    setUpdatingId(deleteTarget.id);
     try {
       const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
-      const res = await fetch(`${apiBase}/reviews/${id}`, {
+      const res = await fetch(`${apiBase}/reviews/${deleteTarget.id}`, {
         method: "DELETE",
         credentials: "include",
       });
       if (res.ok) {
+        setDeleteTarget(null);
         await fetchReviews();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setDeleteError(data.message || "Failed to delete review.");
       }
     } catch (err) {
       console.error(err);
+      setDeleteError("Network error while deleting review.");
     } finally {
+      setIsDeleting(false);
       setUpdatingId(null);
     }
   };
@@ -169,7 +195,7 @@ export default function AdminReviewsPage() {
                               {rev.is_approved ? <XCircle className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
                             </button>
                             <button
-                              onClick={() => deleteReview(rev.id)}
+                              onClick={() => openDeleteModal(rev)}
                               className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
                               title="Delete"
                             >
@@ -186,6 +212,18 @@ export default function AdminReviewsPage() {
           </table>
         </div>
       </div>
+
+      <AdminDeleteModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Review"
+        message="Are you sure you want to delete this customer review? This action cannot be undone."
+        itemLabel={deleteTarget?.label || ""}
+        confirmText="Delete Review"
+        isDeleting={isDeleting}
+        error={deleteError}
+        onConfirm={confirmDeleteReview}
+        onCancel={closeDeleteModal}
+      />
     </div>
   );
 }

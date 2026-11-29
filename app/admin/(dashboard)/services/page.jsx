@@ -6,6 +6,7 @@ import { Plus, Pencil, Trash2, Loader2, Briefcase, X } from "lucide-react";
 import { clearServicesCache } from "@/lib/servicesApi";
 import { validateMinText, validateRequired } from "@/lib/formValidation";
 import FieldError from "@/components/FieldError";
+import AdminDeleteModal from "@/components/AdminDeleteModal";
 
 const PRICING_TYPES = ["starting_price", "hourly", "custom", "quote_required"];
 
@@ -18,6 +19,9 @@ export default function AdminServicesPage() {
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
   const [form, setForm] = useState({
     name: "",
     slug: "",
@@ -171,20 +175,43 @@ export default function AdminServicesPage() {
     }
   };
 
-  const handleDelete = async (id) => {
-    if (!confirm("Delete this service?")) return;
+  const openDeleteModal = (svc) => {
+    setDeleteError("");
+    setDeleteTarget({
+      id: svc.id,
+      label: svc.name || "Service",
+    });
+  };
+
+  const closeDeleteModal = () => {
+    if (isDeleting) return;
+    setDeleteTarget(null);
+    setDeleteError("");
+  };
+
+  const confirmDeleteService = async () => {
+    if (!deleteTarget) return;
+    setIsDeleting(true);
+    setDeleteError("");
     try {
       const apiBase = process.env.NEXT_PUBLIC_API_URL || `http://${window.location.hostname}:5000/api`;
-      const res = await fetch(`${apiBase}/services/${id}`, {
+      const res = await fetch(`${apiBase}/services/${deleteTarget.id}`, {
         method: "DELETE",
         credentials: "include",
       });
       if (res.ok) {
         clearServicesCache();
+        setDeleteTarget(null);
         await fetchServices();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setDeleteError(data.message || "Failed to delete service.");
       }
     } catch (err) {
       console.error(err);
+      setDeleteError("Network error while deleting service.");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -270,7 +297,7 @@ export default function AdminServicesPage() {
                           <Pencil className="w-4 h-4" />
                         </button>
                         <button
-                          onClick={() => handleDelete(svc.id)}
+                          onClick={() => openDeleteModal(svc)}
                           className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
                           title="Delete"
                         >
@@ -410,6 +437,18 @@ export default function AdminServicesPage() {
           </div>
         </div>
       )}
+
+      <AdminDeleteModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Service"
+        message="Are you sure you want to delete this service? This action cannot be undone."
+        itemLabel={deleteTarget?.label || ""}
+        confirmText="Delete Service"
+        isDeleting={isDeleting}
+        error={deleteError}
+        onConfirm={confirmDeleteService}
+        onCancel={closeDeleteModal}
+      />
     </div>
   );
 }
