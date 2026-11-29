@@ -17,8 +17,10 @@ import {
   TrendingUp,
   TrendingDown,
   Building2,
+  MapPin,
   Loader2
 } from "lucide-react";
+import { formatUniqueAddresses } from "@/lib/formatAddress";
 
 const AVATAR_COLORS = [
   'bg-blue-100 text-blue-600',
@@ -100,7 +102,25 @@ export default function AdminCustomers() {
 
       const data = await res.json();
       if (data.success) {
-        setCustomers(prev => pagination.page === 1 ? data.data : [...prev, ...data.data]);
+        const rawCustomers = Array.isArray(data.data) ? data.data : [];
+        const enrichedCustomers = await Promise.all(
+          rawCustomers.map(async (c) => {
+            if (Array.isArray(c.addresses) || c._count?.addresses === 0) return c;
+            try {
+              const detailRes = await fetch(`${apiBase}/customers/${c.id}`, { credentials: "include" });
+              if (detailRes.ok) {
+                const detailJson = await detailRes.json();
+                if (detailJson?.success && Array.isArray(detailJson.data?.addresses)) {
+                  return { ...c, addresses: detailJson.data.addresses };
+                }
+              }
+            } catch {
+              // Fallback gracefully if individual address fetch fails
+            }
+            return c;
+          })
+        );
+        setCustomers(prev => pagination.page === 1 ? enrichedCustomers : [...prev, ...enrichedCustomers]);
         if (data.meta) {
           setPagination(data.meta.pagination);
           setStats(data.meta.stats);
@@ -365,6 +385,7 @@ export default function AdminCustomers() {
                   const charCode = customer.full_name?.charCodeAt(0) || 0;
                   const colorClass = AVATAR_COLORS[charCode % AVATAR_COLORS.length];
                   const initial = customer.full_name?.charAt(0).toUpperCase() || '?';
+                  const uniqueAddresses = formatUniqueAddresses(customer.addresses);
 
                   return (
                     <tr key={`${customer.id}-${idx}`} className="hover:bg-gray-50 transition-colors">
@@ -387,10 +408,31 @@ export default function AdminCustomers() {
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <div className="flex items-center text-gray-600 font-medium">
-                          <Building2 className="w-4 h-4 mr-1.5 text-gray-400" />
-                          {customer._count?.addresses || 0}
-                        </div>
+                        {uniqueAddresses.length > 0 ? (
+                          <div className="space-y-1.5 max-w-xs">
+                            {uniqueAddresses.slice(0, 2).map((addr, aIdx) => (
+                              <div key={aIdx} className="flex items-start text-xs text-gray-600">
+                                <MapPin className="w-3.5 h-3.5 mr-1.5 mt-0.5 text-gray-400 shrink-0" />
+                                <div>
+                                  {addr.propertyType && (
+                                    <span className="font-semibold text-gray-700">{addr.propertyType} · </span>
+                                  )}
+                                  <span>{addr.formattedAddress}</span>
+                                </div>
+                              </div>
+                            ))}
+                            {uniqueAddresses.length > 2 && (
+                              <div className="text-[11px] text-gray-400 pl-5">
+                                +{uniqueAddresses.length - 2} more
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <div className="flex items-center text-gray-400 text-xs">
+                            <Building2 className="w-4 h-4 mr-1.5 text-gray-300 shrink-0" />
+                            <span>{customer._count?.addresses ? `${customer._count.addresses} on file` : "No address"}</span>
+                          </div>
+                        )}
                       </td>
                       <td className="px-6 py-4">
                         <span className="px-3 py-1 inline-flex text-xs font-semibold rounded-full bg-green-100 text-green-700">

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Star, ShieldCheck, ArrowRight, ChevronDown, ChevronUp, Sparkles, Heart, Clock, RefreshCw, CalendarCheck, Repeat, Home, Key, Layers, Briefcase } from "lucide-react";
 import CTASection from "@/components/CTASection";
+import { buildAddressDetails } from "@/lib/formatAddress";
 
 const CITIES = ["London", "Edinburgh", "Bristol", "York", "Manchester"];
 
@@ -408,7 +409,7 @@ export default function ServicePageClient({ service }) {
   };
 
   const [formData, setFormData] = useState({
-    email: "", phone: "", city: "London", postalCode: "", propertyType: "House",
+    email: "", phone: "", city: "London", postalCode: "", addressDetails: "", propertyType: "House",
     bedrooms: "1 Bedroom", bathrooms: "1 Bathroom",
     frequency: "Biweekly", firstName: "", lastName: "",
     organization: "", contactPerson: "", serviceNeeded: "Standard Clean",
@@ -456,7 +457,7 @@ export default function ServicePageClient({ service }) {
         property_type: service.slug === "commercial-office-cleaning"
           ? (formData.organization || "Office")
           : (formData.propertyType || "Residential"),
-        address_details: formData.city ? `${formData.city}${formData.postalCode ? ` (${formData.postalCode})` : ""}` : postal
+        address_details: buildAddressDetails(formData.addressDetails, formData.city, postal)
       },
       service_type: service.title,
       bedrooms: parseInt(formData.bedrooms) || 0,
@@ -520,6 +521,7 @@ export default function ServicePageClient({ service }) {
             </select>
             <input type="text" name="postalCode" required value={formData.postalCode} onChange={handleInputChange} placeholder="Postal / ZIP Code*" className={inputClasses} />
           </div>
+          <input type="text" name="addressDetails" value={formData.addressDetails} onChange={handleInputChange} placeholder="Address (e.g. 221B Baker Street, Suite 4)" className={inputClasses} />
           <textarea name="notes" rows={2} value={formData.notes} onChange={handleInputChange} placeholder="Square footage, schedule, or special notes..." className={`${inputClasses} resize-none`} />
           <button type="submit" disabled={isSubmitting} className="w-full bg-primary-navy text-white font-semibold py-3 rounded-lg hover:bg-accent-teal transition-colors cursor-pointer text-sm disabled:opacity-70">
             {isSubmitting ? "Submitting..." : "Submit Intake Form"}
@@ -558,6 +560,10 @@ export default function ServicePageClient({ service }) {
             <label className={labelClasses}>Postal / ZIP *</label>
             <input type="text" name="postalCode" required value={formData.postalCode} onChange={handleInputChange} placeholder="e.g. SW1A 1AA" className={inputClasses} />
           </div>
+        </div>
+        <div>
+          <label className={labelClasses}>Address</label>
+          <input type="text" name="addressDetails" value={formData.addressDetails} onChange={handleInputChange} placeholder="e.g. 221B Baker Street, Flat 2" className={inputClasses} />
         </div>
         <div className="grid grid-cols-3 gap-2">
           <div>
@@ -682,6 +688,22 @@ export default function ServicePageClient({ service }) {
                     </span>
                   ))}
                 </div>
+                <div className="flex flex-wrap items-center gap-3 mt-6">
+                  <button
+                    type="button"
+                    onClick={() => router.push(`/book-now/form?service=${encodeURIComponent(service.slug)}`)}
+                    className="bg-accent-teal hover:bg-primary-navy text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm shadow-md cursor-pointer inline-flex items-center space-x-2"
+                  >
+                    <span>Book Now</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <a
+                    href="#pricing"
+                    className="bg-white hover:bg-clearora-bg text-primary-navy font-semibold px-5 py-3 rounded-xl border border-neutral-gray/20 transition-colors text-sm cursor-pointer"
+                  >
+                    View Pricing &amp; Packages
+                  </a>
+                </div>
               </motion.div>
             </motion.div>
 
@@ -700,7 +722,7 @@ export default function ServicePageClient({ service }) {
       <ClientLogoCarousel />
 
       {/* ===== RECURRING / REGULAR / DEEP PRICING ===== */}
-      {(service.pricing_type === "starting_price" || ["regular-home-cleaning", "recurring-cleaning", "deep-cleaning"].includes(service.slug)) && service.pricing_type !== "hourly" && service.pricing_type !== "quote_required" && (
+      {(service.pricing_type === "starting_price" || ["regular-home-cleaning", "recurring-cleaning", "deep-cleaning"].includes(service.slug)) && service.pricing_type !== "hourly" && service.pricing_type !== "quote_required" && service.pricing_type !== "custom" ? (
         <section id="pricing" className="py-20 bg-clearora-bg/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center space-y-6 max-w-2xl mx-auto">
@@ -769,18 +791,29 @@ export default function ServicePageClient({ service }) {
             </div>
           </div>
         </section>
-      )}
-
-      {/* ===== MOVE-IN / MOVE-OUT / HOURLY: Single pricing card ===== */}
-      {(service.pricing_type === "hourly" || ["move-in-cleaning", "move-out-cleaning"].includes(service.slug)) && (
-        <section className="py-20 bg-white border-b border-neutral-gray/10">
+      ) : (
+        /* ===== HOURLY / CUSTOM / QUOTE-REQUIRED: Direct booking package card ===== */
+        <section id="pricing" className="py-20 bg-white border-b border-neutral-gray/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-7 space-y-5">
                 <h2 className="font-display font-black text-3xl sm:text-4xl text-primary-navy">Our {service.title} Package</h2>
-                <p className="text-neutral-gray text-base leading-relaxed">Moving is stressful enough. Our {service.title.toLowerCase()} package is designed to handle the deepest scrub of your property so you can focus on settling in or handing over the keys.</p>
+                <p className="text-neutral-gray text-base leading-relaxed">
+                  {["move-in-cleaning", "move-out-cleaning"].includes(service.slug)
+                    ? `Moving is stressful enough. Our ${service.title.toLowerCase()} package is designed to handle the deepest scrub of your property so you can focus on settling in or handing over the keys.`
+                    : service.description || `Our ${service.title.toLowerCase()} package is tailored to deliver thorough, reliable results for your space.`}
+                </p>
                 <ul className="space-y-3">
-                  {["Deep scrubbing of baseboards, window sills, and outlets", "Complete sanitization of all kitchen appliances inside and out", "Detailed inside-cabinet and closet dusting", "Bathroom scrubbing including behind toilet and under sinks", "Available same-day or on short notice"].map((t, i) => (
+                  {(Array.isArray(service.included) && service.included.length > 0
+                    ? service.included.slice(0, 5)
+                    : [
+                        "Deep scrubbing of baseboards, window sills, and outlets",
+                        "Complete sanitization of high-touch surfaces and fixtures",
+                        "Experienced, background-checked Clearora cleaning team",
+                        "Eco-friendly supplies and equipment included",
+                        "Available for flexible direct scheduling",
+                      ]
+                  ).map((t, i) => (
                     <li key={i} className="flex items-start space-x-3 text-sm text-neutral-gray">
                       <Check className="w-4 h-4 text-accent-teal flex-shrink-0 mt-0.5 stroke-[3]" />
                       <span>{t}</span>
@@ -797,20 +830,53 @@ export default function ServicePageClient({ service }) {
                   <div className="text-center space-y-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-accent-teal bg-accent-teal/8 px-3 py-1 rounded-full border border-accent-teal/15">{service.title}</span>
                     <h3 className="font-display font-black text-4xl text-primary-navy mt-2">
-                      £{Number(service.base_price) > 0 ? Math.round(Number(service.base_price)) : 50}{" "}
-                      <span className="text-base font-semibold text-neutral-gray">/ per hour</span>
+                      {service.pricing_type === "hourly" || ["move-in-cleaning", "move-out-cleaning"].includes(service.slug) ? (
+                        <>
+                          £{Number(service.base_price) > 0 ? Math.round(Number(service.base_price)) : 50}{" "}
+                          <span className="text-base font-semibold text-neutral-gray">/ per hour</span>
+                        </>
+                      ) : Number(service.base_price) > 0 ? (
+                        <>
+                          £{Math.round(Number(service.base_price))}{" "}
+                          <span className="text-base font-semibold text-neutral-gray">
+                            {service.pricing_type === "custom" ? "/ custom" : "starting"}
+                          </span>
+                        </>
+                      ) : (
+                        "Custom Quote"
+                      )}
                     </h3>
-                    <p className="text-xs text-neutral-gray">Minimum 2 hours. Our most complete checklist.</p>
+                    <p className="text-xs text-neutral-gray">
+                      {service.pricing_type === "hourly" || ["move-in-cleaning", "move-out-cleaning"].includes(service.slug)
+                        ? "Minimum 2 hours. Our most complete checklist."
+                        : "Book directly online or customize your cleaning scope."}
+                    </p>
                   </div>
                   <ul className="space-y-3 border-t border-b border-neutral-gray/10 py-5">
-                    {["Full clean including all appliances", "Inside cabinet cleaning included", "Most extensive checklist package"].map((t, i) => (
+                    {(Array.isArray(service.included) && service.included.length > 0
+                      ? service.included.slice(0, 3)
+                      : [
+                          "Eco-friendly cleaning supplies included",
+                          "Vetted and insured professionals",
+                          "Flexible scheduling & 100% satisfaction guarantee",
+                        ]
+                    ).map((t, i) => (
                       <li key={i} className="flex items-start space-x-2.5 text-xs text-neutral-gray">
                         <Check className="w-4 h-4 text-accent-teal flex-shrink-0 mt-0.5" />
                         <span>{t}</span>
                       </li>
                     ))}
                   </ul>
-                  <button onClick={() => router.push(`/book-now/form?service=${service.slug}`)} className={`w-full bg-accent-teal hover:bg-primary-navy text-white font-semibold py-3 rounded-xl transition-colors text-sm cursor-pointer`}>
+                  <button
+                    onClick={() => {
+                      const params = new URLSearchParams({ service: service.slug });
+                      if (Number(service.base_price) > 0) {
+                        params.set("price", String(Math.round(Number(service.base_price))));
+                      }
+                      router.push(`/book-now/form?${params.toString()}`);
+                    }}
+                    className="w-full bg-accent-teal hover:bg-primary-navy text-white font-semibold py-3 rounded-xl transition-colors text-sm cursor-pointer"
+                  >
                     Book {service.title}
                   </button>
                 </motion.div>

@@ -76,7 +76,7 @@ const CITIES = ["London", "Edinburgh", "Bristol", "York", "Manchester"];
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { services } = useDatabaseServices();
+  const { services, loading: servicesLoading } = useDatabaseServices();
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -91,7 +91,7 @@ export default function Navbar() {
   const [modalStep, setModalStep] = useState(1);
   const [modalBedrooms, setModalBedrooms] = useState("3");
   const [modalBathrooms, setModalBathrooms] = useState("2");
-  const [modalHalfBathrooms, setModalHalfBathrooms] = useState("Select the number of half bathrooms");
+  const [modalHalfBathrooms, setModalHalfBathrooms] = useState("0");
   const [modalFrequency, setModalFrequency] = useState("One time");
 
   // Modal contact data
@@ -422,17 +422,32 @@ export default function Navbar() {
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 10 }}
-                          className="absolute left-0 mt-2.5 w-64 bg-white border border-neutral-gray/10 rounded-lg shadow-xl py-0 overflow-hidden z-50"
+                          className="absolute left-0 mt-2.5 w-64 bg-white border border-neutral-gray/10 rounded-lg shadow-xl py-1.5 overflow-hidden z-50"
                         >
-                          {services.map((svc) => (
+                          {services.length > 0 ? (
+                            services.map((svc) => (
+                              <Link
+                                key={svc.id || svc.slug}
+                                href={`/services/${svc.slug}`}
+                                className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === `/services/${svc.slug}` ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"}`}
+                              >
+                                {svc.name}
+                              </Link>
+                            ))
+                          ) : servicesLoading ? (
+                            <div className="px-4 py-2 space-y-2.5">
+                              {[1, 2, 3, 4].map((item) => (
+                                <div key={item} className="h-4 bg-neutral-gray/15 rounded animate-pulse" />
+                              ))}
+                            </div>
+                          ) : (
                             <Link
-                              key={svc.id || svc.slug}
-                              href={`/services/${svc.slug}`}
-                              className={`block px-4 py-2 hover:bg-clearora-bg text-sm transition-colors cursor-pointer ${pathname === `/services/${svc.slug}` ? "text-accent-teal bg-clearora-bg font-bold" : "text-primary-navy hover:text-accent-teal"}`}
+                              href="/services"
+                              className="block px-4 py-2 hover:bg-clearora-bg text-sm text-primary-navy hover:text-accent-teal transition-colors cursor-pointer"
                             >
-                              {svc.name}
+                              All Cleaning Services
                             </Link>
-                          ))}
+                          )}
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -562,15 +577,23 @@ export default function Navbar() {
                             <Link href="/services" className="block px-4 py-3 text-xs font-bold uppercase tracking-wider text-neutral-gray hover:text-accent-teal">
                               Services Hub
                             </Link>
-                            {services.map((svc) => (
-                              <Link
-                                key={svc.id || svc.slug}
-                                href={`/services/${svc.slug}`}
-                                className={`block px-4 py-2.5 text-sm transition-colors ${pathname === `/services/${svc.slug}` ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"}`}
-                              >
-                                {svc.name}
-                              </Link>
-                            ))}
+                            {services.length > 0 ? (
+                              services.map((svc) => (
+                                <Link
+                                  key={svc.id || svc.slug}
+                                  href={`/services/${svc.slug}`}
+                                  className={`block px-4 py-2.5 text-sm transition-colors ${pathname === `/services/${svc.slug}` ? "text-accent-teal bg-accent-teal/5 font-bold" : "text-primary-navy hover:text-accent-teal"}`}
+                                >
+                                  {svc.name}
+                                </Link>
+                              ))
+                            ) : servicesLoading ? (
+                              <div className="px-4 py-2 space-y-2.5">
+                                {[1, 2, 3].map((item) => (
+                                  <div key={item} className="h-4 bg-neutral-gray/15 rounded animate-pulse" />
+                                ))}
+                              </div>
+                            ) : null}
                           </motion.div>
                         )}
                       </AnimatePresence>

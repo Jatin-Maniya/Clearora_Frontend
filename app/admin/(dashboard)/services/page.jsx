@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Pencil, Trash2, Loader2, Briefcase, X } from "lucide-react";
+import { clearServicesCache } from "@/lib/servicesApi";
 
 const PRICING_TYPES = ["starting_price", "hourly", "custom", "quote_required"];
 
@@ -137,6 +138,7 @@ export default function AdminServicesPage() {
       }
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
+        clearServicesCache();
         setModalOpen(false);
         await fetchServices();
       } else {
@@ -159,6 +161,7 @@ export default function AdminServicesPage() {
         credentials: "include",
       });
       if (res.ok) {
+        clearServicesCache();
         await fetchServices();
       }
     } catch (err) {

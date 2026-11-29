@@ -16,9 +16,11 @@ import {
   MoreVertical,
   Loader2,
   ArrowUp,
-  ArrowDown
+  ArrowDown,
+  MapPin
 } from "lucide-react";
 import { getApiBase, getFallbackNormalizedServices } from "@/lib/servicesApi";
+import { formatAddressParts } from "@/lib/formatAddress";
 
 let cache = {
   data: [],
@@ -460,6 +462,7 @@ export default function AdminBookings() {
             </thead>
             <tbody className="divide-y divide-gray-100">
               {bookings.map((booking, idx) => {
+                  const { propertyType, formattedAddress } = formatAddressParts(booking.address);
                   return (
                     <tr key={`${booking.id}-${idx}`} className="hover:bg-gray-50 transition-colors">
                       <td className="px-6 py-4">
@@ -473,9 +476,14 @@ export default function AdminBookings() {
                       </td>
                       <td className="px-6 py-4">
                         <div className="font-semibold text-gray-900">{booking.service?.name}</div>
-                        <div className="text-gray-500 text-xs mt-0.5">{booking.cleaning_frequency} · {booking.bedrooms} Bed, {booking.bathrooms} Bath</div>
-                        {booking.address?.postal_code && (
-                          <div className="text-gray-400 text-xs mt-0.5">{booking.address.property_type} · {booking.address.postal_code}</div>
+                        <div className="text-gray-500 text-xs mt-0.5">
+                          {booking.cleaning_frequency} · {booking.bedrooms} Bed, {booking.bathrooms} Bath{propertyType ? ` · ${propertyType}` : ""}
+                        </div>
+                        {formattedAddress && (
+                          <div className="flex items-start text-gray-500 text-xs mt-1 max-w-xs">
+                            <MapPin className="w-3.5 h-3.5 mr-1 mt-0.5 text-gray-400 shrink-0" />
+                            <span>{formattedAddress}</span>
+                          </div>
                         )}
                         {booking.additional_requirements && (
                           <div className="text-gray-500 text-xs mt-1 max-w-xs line-clamp-2" title={booking.additional_requirements}>

@@ -4,6 +4,7 @@ import { useState, useEffect, use } from "react";
 import { notFound } from "next/navigation";
 import { CITIES } from "@/data/cities";
 import { useDatabaseServices } from "@/lib/useDatabaseServices";
+import { buildAddressDetails } from "@/lib/formatAddress";
 import ServiceGrid from "@/components/ServiceGrid";
 import FAQAccordion from "@/components/FAQAccordion";
 import CTASection from "@/components/CTASection";
@@ -51,6 +52,8 @@ export default function CityLocationPage({ params }) {
     email: "",
     phone: "",
     city: "London",
+    postalCode: "",
+    addressDetails: "",
     service: "Regular Home Cleaning",
   });
 
@@ -92,6 +95,9 @@ export default function CityLocationPage({ params }) {
     setIsSubmitting(true);
     setErrorMsg("");
 
+    const selectedCity = quoteForm.city || city.name;
+    const postal = quoteForm.postalCode.trim() || selectedCity;
+
     const payload = {
       customer: {
         full_name: quoteForm.name.trim(),
@@ -99,9 +105,9 @@ export default function CityLocationPage({ params }) {
         phone: quoteForm.phone.trim(),
       },
       address: {
-        postal_code: quoteForm.city || city.name,
+        postal_code: postal,
         property_type: "Residential",
-        address_details: city.name,
+        address_details: buildAddressDetails(quoteForm.addressDetails, selectedCity, postal),
       },
       service_type: quoteForm.service,
       bedrooms: 0,
@@ -127,7 +133,9 @@ export default function CityLocationPage({ params }) {
             email: "",
             phone: "",
             city: city.name,
-            service: "Residential Cleaning",
+            postalCode: "",
+            addressDetails: "",
+            service: services[0]?.name || "Regular Home Cleaning",
           });
         }, 2500);
       } else {
@@ -498,6 +506,33 @@ export default function CityLocationPage({ params }) {
                               <option key={c.slug} value={c.name}>{c.name}</option>
                             ))}
                           </select>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
+                            Address
+                          </label>
+                          <input
+                            type="text"
+                            value={quoteForm.addressDetails}
+                            onChange={(e) => setQuoteForm({...quoteForm, addressDetails: e.target.value})}
+                            placeholder="e.g. 221B Baker Street, Flat 2"
+                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-bold uppercase text-neutral-gray tracking-wide mb-1.5">
+                            Postal / ZIP Code
+                          </label>
+                          <input
+                            type="text"
+                            value={quoteForm.postalCode}
+                            onChange={(e) => setQuoteForm({...quoteForm, postalCode: e.target.value})}
+                            placeholder="e.g. SW1A 1AA"
+                            className="w-full bg-white border border-neutral-gray/20 rounded-lg px-4 py-2.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors"
+                          />
                         </div>
                       </div>
 

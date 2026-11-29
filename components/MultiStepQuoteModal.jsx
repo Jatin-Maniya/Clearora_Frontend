@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronRight, ChevronLeft, CheckCircle2, ChevronDown, MapPin, Calendar, Clock, Home, Sparkles, Loader2 } from "lucide-react";
 import { useDatabaseServices } from "@/lib/useDatabaseServices";
+import { buildAddressDetails } from "@/lib/formatAddress";
 
 export default function MultiStepQuoteModal({ isOpen, onClose, initialData = null }) {
   const { services } = useDatabaseServices();
@@ -15,6 +16,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
   // Form Data aligned with Requirement 9
   const [formData, setFormData] = useState(() => ({
     postalCode: "",
+    addressDetails: "",
     propertyType: initialData?.propertyType || "House",
     bedrooms: initialData?.bedrooms || "2",
     bathrooms: initialData?.bathrooms || "1",
@@ -87,7 +89,8 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
       },
       address: {
         postal_code: formData.postalCode.trim(),
-        property_type: formData.propertyType
+        property_type: formData.propertyType,
+        address_details: buildAddressDetails(formData.addressDetails, "", formData.postalCode)
       },
       service_type: formData.serviceType,
       bedrooms: parseInt(formData.bedrooms) || 0,
@@ -113,6 +116,7 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
           setStep(1);
           setFormData({
             postalCode: "",
+            addressDetails: "",
             propertyType: "House",
             bedrooms: "2",
             bathrooms: "1",
@@ -259,6 +263,17 @@ export default function MultiStepQuoteModal({ isOpen, onClose, initialData = nul
                           <ChevronDown className="absolute right-4 top-3.5 w-4 h-4 text-neutral-gray pointer-events-none" />
                         </div>
                       </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-neutral-gray uppercase tracking-wider mb-2">Address</label>
+                      <input
+                        type="text"
+                        value={formData.addressDetails}
+                        onChange={(e) => updateForm("addressDetails", e.target.value)}
+                        placeholder="e.g. 221B Baker Street, Flat 2, London"
+                        className="w-full bg-gray-50 border border-neutral-gray/20 rounded-xl px-4 py-3.5 text-sm text-primary-navy focus:border-accent-teal outline-none transition-colors"
+                      />
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">

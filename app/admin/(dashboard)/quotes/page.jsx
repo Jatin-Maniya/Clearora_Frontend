@@ -15,9 +15,11 @@ import {
   Hourglass,
   FileText,
   MoreVertical,
-  Loader2
+  Loader2,
+  MapPin
 } from "lucide-react";
 import { getApiBase, getFallbackNormalizedServices } from "@/lib/servicesApi";
+import { formatAddressParts } from "@/lib/formatAddress";
 
 let cache = {
   data: [],
@@ -440,6 +442,7 @@ export default function AdminQuotes() {
               {quotes.map((quote, idx) => {
                   // Fake ID logic if real ID is UUID
                   const displayId = "Q-" + String(pagination.total - idx).padStart(3, '0');
+                  const { propertyType, formattedAddress } = formatAddressParts(quote.address);
                   
                   return (
                     <tr key={`${quote.id}-${idx}`} className="hover:bg-gray-50 transition-colors">
@@ -458,9 +461,14 @@ export default function AdminQuotes() {
                         <div className="text-gray-500 text-xs mt-0.5">{quote.cleaning_frequency}</div>
                       </td>
                       <td className="px-6 py-4">
-                        <div className="text-gray-700 text-sm font-medium">{quote.bedrooms} Bed, {quote.bathrooms} Bath</div>
-                        {quote.address?.postal_code && (
-                          <div className="text-gray-400 text-xs mt-0.5">{quote.address.property_type} · {quote.address.postal_code}</div>
+                        <div className="text-gray-700 text-sm font-medium">
+                          {quote.bedrooms} Bed, {quote.bathrooms} Bath{propertyType ? ` · ${propertyType}` : ""}
+                        </div>
+                        {formattedAddress && (
+                          <div className="flex items-start text-gray-500 text-xs mt-1 max-w-xs">
+                            <MapPin className="w-3.5 h-3.5 mr-1 mt-0.5 text-gray-400 shrink-0" />
+                            <span>{formattedAddress}</span>
+                          </div>
                         )}
                         {quote.preferred_date && (
                           <div className="text-gray-400 text-xs mt-0.5">Pref: {quote.preferred_date} {quote.preferred_time || ""}</div>

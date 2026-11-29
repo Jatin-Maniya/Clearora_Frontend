@@ -628,7 +628,13 @@ export default function HomePage() {
                       </p>
                     </div>
                     <button
-                      onClick={() => window.dispatchEvent(new Event('clearora_open_quote_modal'))}
+                      onClick={() =>
+                        window.dispatchEvent(
+                          new CustomEvent('clearora_open_quote_modal', {
+                            detail: { serviceType: svc.name },
+                          })
+                        )
+                      }
                       className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-accent-teal hover:text-accent-teal-light transition-colors mt-auto group/link"
                     >
                       <span>Get a Free Quote</span>

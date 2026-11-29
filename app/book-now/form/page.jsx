@@ -7,6 +7,7 @@ import {
   ChevronDown, Star, Plus, Minus, CheckCircle2, Loader2
 } from "lucide-react";
 import { getApiBase, normalizeDbService, getFallbackNormalizedServices } from "@/lib/servicesApi";
+import { buildAddressDetails } from "@/lib/formatAddress";
 
 function BookNowFormContent() {
   const router = useRouter();
@@ -27,7 +28,7 @@ function BookNowFormContent() {
   );
   const [bedrooms, setBedrooms] = useState(searchParams?.get("bedrooms") || "3");
   const [bathrooms, setBathrooms] = useState(searchParams?.get("bathrooms") || "2");
-  const [halfBathrooms, setHalfBathrooms] = useState("Select the number of half bathrooms");
+  const [halfBathrooms, setHalfBathrooms] = useState("0");
   const [frequency, setFrequency] = useState(searchParams?.get("frequency") || "One time");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -161,7 +162,7 @@ function BookNowFormContent() {
       const resolvedServiceType = matchedApiService?.name || serviceType || "Regular Home Cleaning";
 
       const notesParts = [];
-      if (halfBathrooms !== "Select the number of half bathrooms") {
+      if (halfBathrooms && halfBathrooms !== "0") {
         notesParts.push(`Half Bathrooms: ${halfBathrooms}`);
       }
       if (additionalRequirements.trim()) {
@@ -177,9 +178,7 @@ function BookNowFormContent() {
         address: {
           postal_code: postalCode.trim(),
           property_type: propertyType,
-          address_details: addressDetails.trim()
-            ? `${addressDetails.trim()}, ${city}`
-            : `${city} (${postalCode.trim()})`
+          address_details: buildAddressDetails(addressDetails, city, postalCode)
         },
         service_type: resolvedServiceType,
         bedrooms: parseInt(bedrooms.replace('+', '')) || 0,
@@ -346,7 +345,6 @@ function BookNowFormContent() {
                             onChange={(e) => setHalfBathrooms(e.target.value)}
                             className="w-full bg-white border border-neutral-gray/25 rounded-full px-5 py-3 text-sm text-primary-navy focus:outline-none focus:border-accent-teal transition-colors cursor-pointer appearance-none shadow-sm font-semibold"
                           >
-                            <option>Select the number of half bathrooms</option>
                             {["0", "1", "2", "3+"].map(n => <option key={n} value={n}>{n}</option>)}
                           </select>
                           <ChevronDown className="w-4 h-4 text-primary-navy absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -452,7 +450,7 @@ function BookNowFormContent() {
                         type="text"
                         value={addressDetails}
                         onChange={(e) => setAddressDetails(e.target.value)}
-                        placeholder="Street Address / Unit (Optional)"
+                        placeholder="Address (e.g. 221B Baker Street, Flat 2)"
                         className="w-full bg-white border border-neutral-gray/20 rounded-full px-5 py-3.5 text-sm text-primary-navy focus:outline-none focus:border-accent-teal shadow-sm font-semibold placeholder-neutral-gray/50"
                       />
                     </div>

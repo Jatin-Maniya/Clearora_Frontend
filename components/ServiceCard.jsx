@@ -54,7 +54,7 @@ export default function ServiceCard({ slug, title, tagline, image, icon, popular
         </Link>
         
         <Link 
-          href="/book-now"
+          href={`/book-now/form?service=${encodeURIComponent(slug)}`}
           className="text-xs font-semibold text-neutral-gray hover:text-primary-navy transition-colors"
         >
           Book Now
