@@ -232,7 +232,7 @@ export default function HomePage() {
       {gamehubKey && (
         <section className="w-full">
           <iframe
-            src={`http://localhost:8787/p/${gamehubKey}`}
+            src={`https://play.khodaltech.in/p/${gamehubKey}`}
             title="Games"
             loading="lazy"
             allow="autoplay; fullscreen; gamepad; pointer-lock"
