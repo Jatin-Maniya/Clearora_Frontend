@@ -52,7 +52,6 @@ const FAQ_ITEMS = [
 
 export default function HomePage() {
   const router = useRouter();
-  const gamehubKey = process.env.NEXT_PUBLIC_GAMEHUB_KEY;
   const { services, loading: servicesLoading } = useDatabaseServices();
   const [activeFaq, setActiveFaq] = useState(null);
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -229,18 +228,6 @@ export default function HomePage() {
 
   return (
     <div className="relative">
-      {gamehubKey && (
-        <section className="w-full">
-          <iframe
-            src={`https://play.khodaltech.in/p/${gamehubKey}`}
-            title="Games"
-            loading="lazy"
-            allow="autoplay; fullscreen; gamepad; pointer-lock"
-            className="block"
-            style={{ width: "100%", height: "600px", border: 0 }}
-          />
-        </section>
-      )}
 
       {/* 1. Hero Section (Centered Full-Width Image Layout) */}
       <section className="relative min-h-[70vh] flex items-center bg-primary-navy py-24 overflow-hidden">
