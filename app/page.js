@@ -50,34 +50,76 @@ const FAQ_ITEMS = [
   }
 ];
 
+/*
 const GAME_IFRAME_ALLOW =
   "fullscreen; accelerometer; camera; clipboard-read; clipboard-write; screen-wake-lock; speaker-selection; web-share; geolocation; gyroscope; microphone; xr-spatial-tracking; autoplay; encrypted-media; picture-in-picture; payment; publickey-credentials-get; publickey-credentials-create; storage-access; attribution-reporting; browsing-topics";
 
 const FEATURED_GAMES = [
+  // {
+  //   id: "car-destruction-derby-arena",
+  //   title: "Car Destruction Derby Arena",
+  //   src: "https://playgama.com/export/game/car-destruction-derby-arena?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+  // },
+  // {
+  //   id: "bubble-shooter-tap--pop",
+  //   title: "Bubble Shooter Tap & Pop",
+  //   src: "https://playgama.com/export/game/bubble-shooter-tap--pop?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+  // },
+  // {
+  //   id: "bikeburg",
+  //   title: "Bikeburg",
+  //   src: "https://playgama.com/export/game/bikeburg?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+  // },
+  // {
+  //   id: "nuts-puzzle-sort-by-color",
+  //   title: "Nuts Puzzle: Sort by Color",
+  //   src: "https://playgama.com/export/game/nuts-puzzle-sort-by-color?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+  // },
+  // {
+  //   id: "arrow-exit-puzzle",
+  //   title: "Arrow Exit Puzzle",
+  //   src: "https://playgama.com/export/game/arrow-exit-puzzle?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+  // },
+  // {
+  //   id: "piece-of-cake-merge--bake",
+  //   title: "Piece of Cake: Merge & Bake",
+  //   src: "https://playgama.com/export/game/piece-of-cake-merge--bake?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+  // },
+];
+*/
+
+const PLAYKOVO_IFRAME_ALLOW = "fullscreen; autoplay; gamepad; pointer-lock";
+
+const PLAYKOVO_GAMES = [
   {
-    id: "car-destruction-derby-arena",
-    title: "Car Destruction Derby Arena",
-    src: "https://playgama.com/export/game/car-destruction-derby-arena?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+    id: "arrow-lines",
+    name: "Arrow Lines",
+    title: "Arrow Lines on PlayKovo",
+    src: "https://playkovo.com/embed/arrow-lines",
   },
   {
-    id: "bubble-shooter-tap--pop",
-    title: "Bubble Shooter Tap & Pop",
-    src: "https://playgama.com/export/game/bubble-shooter-tap--pop?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+    id: "tugboat-post",
+    name: "Tugboat Post",
+    title: "Tugboat Post on PlayKovo",
+    src: "https://playkovo.com/embed/tugboat-post",
   },
   {
-    id: "bikeburg",
-    title: "Bikeburg",
-    src: "https://playgama.com/export/game/bikeburg?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+    id: "puffin-pier-market",
+    name: "Puffin Pier Market",
+    title: "Puffin Pier Market on PlayKovo",
+    src: "https://playkovo.com/embed/puffin-pier-market",
   },
   {
-    id: "nuts-puzzle-sort-by-color",
-    title: "Nuts Puzzle: Sort by Color",
-    src: "https://playgama.com/export/game/nuts-puzzle-sort-by-color?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+    id: "don-t-erase-me",
+    name: "Don't Erase Me!",
+    title: "Don't Erase Me! on PlayKovo",
+    src: "https://playkovo.com/embed/don-t-erase-me",
   },
   {
-    id: "arrow-exit-puzzle",
-    title: "Arrow Exit Puzzle",
-    src: "https://playgama.com/export/game/arrow-exit-puzzle?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+    id: "pizza-drift",
+    name: "Pizza Drift",
+    title: "Pizza Drift on PlayKovo",
+    src: "https://playkovo.com/embed/pizza-drift",
   },
 ];
 
@@ -260,7 +302,7 @@ export default function HomePage() {
   return (
     <div className="relative">
 
-      {/* Featured Games Section (Top after Navbar) */}
+      {/* Featured Games Section (Top after Navbar) - Temporarily commented out
       <section className="bg-primary-navy py-8 sm:py-10 border-b border-white/10 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
@@ -275,22 +317,15 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {FEATURED_GAMES.map((game, index) => (
+              {FEATURED_GAMES.map((game) => (
                 <div
                   key={game.id}
-                  className={`bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl ${
-                    index === 0 ? "md:col-span-2 max-w-[800px] w-full mx-auto" : "w-full"
-                  }`}
+                  className="bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl w-full"
                 >
                   <div className="flex items-center justify-between gap-2 mb-3 px-1">
                     <h2 className="font-display font-semibold text-sm sm:text-base text-white/95 truncate">
                       {game.title}
                     </h2>
-                    {index === 0 && (
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-accent-teal-light bg-accent-teal/15 border border-accent-teal-light/30 px-2.5 py-0.5 rounded-full flex-shrink-0">
-                        Featured
-                      </span>
-                    )}
                   </div>
 
                   <div className="w-full aspect-video rounded-xl overflow-hidden border border-white/15 bg-black">
@@ -302,6 +337,57 @@ export default function HomePage() {
                       width="800"
                       height="450"
                       className="w-full h-full border-0 block"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      */}
+
+      {/* PlayKovo Featured Games Section (Top after Navbar) */}
+      <section className="bg-primary-navy py-8 sm:py-10 border-b border-white/10 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-6xl mx-auto">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div className="inline-flex items-center space-x-2 bg-white/10 border border-white/15 text-white px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-accent-teal-light animate-pulse" />
+                <span>Featured Games</span>
+              </div>
+              <p className="text-xs sm:text-sm text-white/75">
+                Play directly in your browser
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {PLAYKOVO_GAMES.map((game, index) => (
+                <div
+                  key={game.id}
+                  className={`bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl ${
+                    index === 0 ? "md:col-span-2 max-w-[800px] w-full mx-auto" : "w-full"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-3 px-1">
+                    <h2 className="font-display font-semibold text-sm sm:text-base text-white/95 truncate">
+                      {game.name}
+                    </h2>
+                    {index === 0 && (
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-accent-teal-light bg-accent-teal/15 border border-accent-teal-light/30 px-2.5 py-0.5 rounded-full flex-shrink-0">
+                        Featured
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-white/15 bg-black">
+                    <iframe
+                      src={game.src}
+                      title={game.title}
+                      loading="lazy"
+                      allow={PLAYKOVO_IFRAME_ALLOW}
+                      allowFullScreen
+                      className="absolute inset-0 w-full h-full border-0"
                     />
                   </div>
                 </div>
