@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
 import {
   Sparkles, Check, X, Shield, Calendar, Clock, Smile, ChevronDown,
-  Home, RefreshCw, Layers, Award, Star, ThumbsUp, Send, CheckCircle2, ChevronRight, Briefcase, Key
+  Home, RefreshCw, Layers, Award, Star, ThumbsUp, Send, CheckCircle2, ChevronRight, Briefcase, Key,
+  Maximize2, Minimize2
 } from "lucide-react";
 import Testimonials from "@/components/Testimonials";
 import { useDatabaseServices } from "@/lib/useDatabaseServices";
@@ -88,7 +89,7 @@ const FEATURED_GAMES = [
 ];
 */
 
-const PLAYKOVO_IFRAME_ALLOW = "fullscreen; autoplay; gamepad; pointer-lock";
+const PLAYKOVO_IFRAME_ALLOW = "fullscreen *; autoplay *; gamepad *; pointer-lock *";
 
 const PLAYKOVO_GAMES = [
   {
@@ -161,6 +162,97 @@ export default function HomePage() {
   const [newsletterError, setNewsletterError] = useState("");
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [activeCity, setActiveCity] = useState("British");
+  const gameStageRefs = useRef({});
+  const [fullscreenGameId, setFullscreenGameId] = useState(null);
+  const [isFallbackFullscreen, setIsFallbackFullscreen] = useState(false);
+
+  useEffect(() => {
+    const syncFullscreenState = () => {
+      const fsEl =
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.msFullscreenElement ||
+        null;
+      if (!fsEl) {
+        setFullscreenGameId((prev) => (isFallbackFullscreen ? prev : null));
+        return;
+      }
+      const matchedEntry = Object.entries(gameStageRefs.current).find(
+        ([, node]) => node === fsEl
+      );
+      if (matchedEntry) {
+        setIsFallbackFullscreen(false);
+        setFullscreenGameId(matchedEntry[0]);
+      }
+    };
+
+    document.addEventListener("fullscreenchange", syncFullscreenState);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenState);
+    document.addEventListener("MSFullscreenChange", syncFullscreenState);
+    return () => {
+      document.removeEventListener("fullscreenchange", syncFullscreenState);
+      document.removeEventListener("webkitfullscreenchange", syncFullscreenState);
+      document.removeEventListener("MSFullscreenChange", syncFullscreenState);
+    };
+  }, [isFallbackFullscreen]);
+
+  useEffect(() => {
+    if (!isFallbackFullscreen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsFallbackFullscreen(false);
+        setFullscreenGameId(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isFallbackFullscreen]);
+
+  const exitGameFullscreen = async () => {
+    if (isFallbackFullscreen) {
+      setIsFallbackFullscreen(false);
+      setFullscreenGameId(null);
+      return;
+    }
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        await document.exitFullscreen();
+      } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      } else if (document.msFullscreenElement && document.msExitFullscreen) {
+        document.msExitFullscreen();
+      }
+    } finally {
+      setFullscreenGameId(null);
+    }
+  };
+
+  const enterGameFullscreen = async (gameId) => {
+    const stageEl = gameStageRefs.current[gameId];
+    if (!stageEl) return;
+    const requestFs =
+      stageEl.requestFullscreen ||
+      stageEl.webkitRequestFullscreen ||
+      stageEl.msRequestFullscreen;
+
+    if (requestFs) {
+      try {
+        await requestFs.call(stageEl);
+        setIsFallbackFullscreen(false);
+        setFullscreenGameId(gameId);
+        return;
+      } catch {
+        // Fall back to full-viewport CSS mode when native Fullscreen API is unavailable/blocked
+      }
+    }
+    setIsFallbackFullscreen(true);
+    setFullscreenGameId(gameId);
+  };
   const [estimator, setEstimator] = useState({
     propertyType: "House",
     cleaningType: "",
@@ -378,7 +470,7 @@ export default function HomePage() {
       */}
 
       {/* PlayKovo Featured Games Section (Top after Navbar) */}
-      <section className="bg-primary-navy py-8 sm:py-10 border-b border-white/10 relative z-10">
+      <section className={`bg-primary-navy py-8 sm:py-10 border-b border-white/10 relative ${isFallbackFullscreen ? "z-50" : "z-10"}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -392,29 +484,74 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {PLAYKOVO_GAMES.map((game) => (
-                <div
-                  key={game.id}
-                  className="bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl w-full"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-3 px-1">
-                    <h2 className="font-display font-semibold text-sm sm:text-base text-white/95 truncate">
-                      {game.name}
-                    </h2>
-                  </div>
+              {PLAYKOVO_GAMES.map((game) => {
+                const isGameFullscreen = fullscreenGameId === game.id;
+                const stageClassName = isGameFullscreen
+                  ? isFallbackFullscreen
+                    ? "fixed inset-0 z-50 w-screen h-screen bg-black"
+                    : "relative w-full h-full bg-black"
+                  : "relative w-full aspect-video rounded-xl overflow-hidden border border-white/15 bg-black";
 
-                  <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-white/15 bg-black">
-                    <iframe
-                      src={game.src}
-                      title={game.title}
-                      loading="lazy"
-                      allow={PLAYKOVO_IFRAME_ALLOW}
-                      allowFullScreen
-                      className="absolute inset-0 w-full h-full border-0"
-                    />
+                return (
+                  <div
+                    key={game.id}
+                    className="bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl w-full"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-3 px-1">
+                      <h2 className="font-display font-semibold text-sm sm:text-base text-white/95 truncate">
+                        {game.name}
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          isGameFullscreen ? exitGameFullscreen() : enterGameFullscreen(game.id)
+                        }
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/10 hover:bg-accent-teal text-white/90 hover:text-white border border-white/15 transition-colors cursor-pointer flex-shrink-0"
+                        aria-label={isGameFullscreen ? `Exit ${game.name} fullscreen` : `Play ${game.name} in fullscreen`}
+                      >
+                        {isGameFullscreen ? (
+                          <>
+                            <Minimize2 className="w-3.5 h-3.5" />
+                            <span>Exit</span>
+                          </>
+                        ) : (
+                          <>
+                            <Maximize2 className="w-3.5 h-3.5" />
+                            <span>Fullscreen</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+
+                    <div
+                      ref={(el) => {
+                        gameStageRefs.current[game.id] = el;
+                      }}
+                      className={stageClassName}
+                    >
+                      <iframe
+                        src={game.src}
+                        title={game.title}
+                        loading="lazy"
+                        allow={PLAYKOVO_IFRAME_ALLOW}
+                        allowFullScreen
+                        className="absolute inset-0 w-full h-full border-0"
+                      />
+                      {isGameFullscreen && (
+                        <button
+                          type="button"
+                          onClick={exitGameFullscreen}
+                          className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-primary-navy/85 hover:bg-primary-navy text-white border border-white/25 backdrop-blur-md shadow-lg transition-colors cursor-pointer"
+                          aria-label={`Exit ${game.name} fullscreen`}
+                        >
+                          <Minimize2 className="w-3.5 h-3.5" />
+                          <span>Exit Fullscreen</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
