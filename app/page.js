@@ -121,6 +121,36 @@ const PLAYKOVO_GAMES = [
     title: "Pizza Drift on PlayKovo",
     src: "https://playkovo.com/embed/pizza-drift",
   },
+  {
+    id: "operation-ironhold",
+    name: "Operation Ironhold",
+    title: "Operation Ironhold on PlayKovo",
+    src: "https://playkovo.com/embed/operation-ironhold",
+  },
+  {
+    id: "turbo-kart-rush",
+    name: "Turbo Kart Rush",
+    title: "Turbo Kart Rush on PlayKovo",
+    src: "https://playkovo.com/embed/turbo-kart-rush",
+  },
+  {
+    id: "stack-tower",
+    name: "Stack Tower",
+    title: "Stack Tower on PlayKovo",
+    src: "https://playkovo.com/embed/stack-tower",
+  },
+  {
+    id: "screw-pop",
+    name: "Screw Pop",
+    title: "Screw Pop on PlayKovo",
+    src: "https://playkovo.com/embed/screw-pop",
+  },
+  {
+    id: "sketch-road",
+    name: "Sketch Road",
+    title: "Sketch Road on PlayKovo",
+    src: "https://playkovo.com/embed/sketch-road",
+  },
 ];
 
 export default function HomePage() {
@@ -362,22 +392,15 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {PLAYKOVO_GAMES.map((game, index) => (
+              {PLAYKOVO_GAMES.map((game) => (
                 <div
                   key={game.id}
-                  className={`bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl ${
-                    index === 0 ? "md:col-span-2 max-w-[800px] w-full mx-auto" : "w-full"
-                  }`}
+                  className="bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl w-full"
                 >
                   <div className="flex items-center justify-between gap-2 mb-3 px-1">
                     <h2 className="font-display font-semibold text-sm sm:text-base text-white/95 truncate">
                       {game.name}
                     </h2>
-                    {index === 0 && (
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-accent-teal-light bg-accent-teal/15 border border-accent-teal-light/30 px-2.5 py-0.5 rounded-full flex-shrink-0">
-                        Featured
-                      </span>
-                    )}
                   </div>
 
                   <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-white/15 bg-black">
