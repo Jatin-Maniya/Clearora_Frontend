@@ -51,43 +51,47 @@ const FAQ_ITEMS = [
   }
 ];
 
-/*
-const GAME_IFRAME_ALLOW =
-  "fullscreen; accelerometer; camera; clipboard-read; clipboard-write; screen-wake-lock; speaker-selection; web-share; geolocation; gyroscope; microphone; xr-spatial-tracking; autoplay; encrypted-media; picture-in-picture; payment; publickey-credentials-get; publickey-credentials-create; storage-access; attribution-reporting; browsing-topics";
+const PLAYGAMA_IFRAME_ALLOW =
+  "fullscreen *; accelerometer; camera; clipboard-read; clipboard-write; screen-wake-lock; speaker-selection; web-share; geolocation; gyroscope; microphone; xr-spatial-tracking; autoplay; encrypted-media; picture-in-picture; payment; publickey-credentials-get; publickey-credentials-create; storage-access; attribution-reporting; browsing-topics";
 
-const FEATURED_GAMES = [
-  // {
-  //   id: "car-destruction-derby-arena",
-  //   title: "Car Destruction Derby Arena",
-  //   src: "https://playgama.com/export/game/car-destruction-derby-arena?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
-  // },
-  // {
-  //   id: "bubble-shooter-tap--pop",
-  //   title: "Bubble Shooter Tap & Pop",
-  //   src: "https://playgama.com/export/game/bubble-shooter-tap--pop?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
-  // },
-  // {
-  //   id: "bikeburg",
-  //   title: "Bikeburg",
-  //   src: "https://playgama.com/export/game/bikeburg?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
-  // },
-  // {
-  //   id: "nuts-puzzle-sort-by-color",
-  //   title: "Nuts Puzzle: Sort by Color",
-  //   src: "https://playgama.com/export/game/nuts-puzzle-sort-by-color?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
-  // },
-  // {
-  //   id: "arrow-exit-puzzle",
-  //   title: "Arrow Exit Puzzle",
-  //   src: "https://playgama.com/export/game/arrow-exit-puzzle?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
-  // },
-  // {
-  //   id: "piece-of-cake-merge--bake",
-  //   title: "Piece of Cake: Merge & Bake",
-  //   src: "https://playgama.com/export/game/piece-of-cake-merge--bake?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
-  // },
+const PLAYGAMA_GAMES = [
+  {
+    id: "car-destruction-derby-arena",
+    name: "Car Destruction Derby Arena",
+    title: "Car Destruction Derby Arena",
+    src: "https://playgama.com/export/game/car-destruction-derby-arena?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+  },
+  {
+    id: "bubble-shooter-tap--pop",
+    name: "Bubble Shooter Tap & Pop",
+    title: "Bubble Shooter Tap & Pop",
+    src: "https://playgama.com/export/game/bubble-shooter-tap--pop?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+  },
+  {
+    id: "bikeburg",
+    name: "Bikeburg",
+    title: "Bikeburg",
+    src: "https://playgama.com/export/game/bikeburg?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+  },
+  {
+    id: "nuts-puzzle-sort-by-color",
+    name: "Nuts Puzzle: Sort by Color",
+    title: "Nuts Puzzle: Sort by Color",
+    src: "https://playgama.com/export/game/nuts-puzzle-sort-by-color?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+  },
+  {
+    id: "arrow-exit-puzzle",
+    name: "Arrow Exit Puzzle",
+    title: "Arrow Exit Puzzle",
+    src: "https://playgama.com/export/game/arrow-exit-puzzle?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+  },
+  {
+    id: "piece-of-cake-merge--bake",
+    name: "Piece of Cake: Merge & Bake",
+    title: "Piece of Cake: Merge & Bake",
+    src: "https://playgama.com/export/game/piece-of-cake-merge--bake?clid=p_0b0f39e0-718f-4010-b3b1-2f6e78fc0535",
+  },
 ];
-*/
 
 const PLAYKOVO_IFRAME_ALLOW = "fullscreen *; autoplay *; gamepad *; pointer-lock *";
 
@@ -151,6 +155,27 @@ const PLAYKOVO_GAMES = [
     name: "Sketch Road",
     title: "Sketch Road on PlayKovo",
     src: "https://playkovo.com/embed/sketch-road",
+  },
+];
+
+const GAME_SECTIONS = [
+  {
+    id: "playgama",
+    label: "Playgama Games",
+    platform: "Playgama",
+    badgeClass: "bg-accent-teal/20 border-accent-teal-light/40 text-accent-teal-light",
+    dotClass: "bg-accent-teal-light",
+    allow: PLAYGAMA_IFRAME_ALLOW,
+    games: PLAYGAMA_GAMES,
+  },
+  {
+    id: "playkovo",
+    label: "PlayKovo Games",
+    platform: "PlayKovo",
+    badgeClass: "bg-indigo-500/20 border-indigo-400/40 text-indigo-300",
+    dotClass: "bg-indigo-400",
+    allow: PLAYKOVO_IFRAME_ALLOW,
+    games: PLAYKOVO_GAMES,
   },
 ];
 
@@ -424,138 +449,105 @@ export default function HomePage() {
   return (
     <div className="relative">
 
-      {/* Featured Games Section (Top after Navbar) - Temporarily commented out
-      <section className="bg-primary-navy py-8 sm:py-10 border-b border-white/10 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-              <div className="inline-flex items-center space-x-2 bg-white/10 border border-white/15 text-white px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-accent-teal-light animate-pulse" />
-                <span>Featured Games</span>
-              </div>
-              <p className="text-xs sm:text-sm text-white/75">
-                Play directly in your browser
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {FEATURED_GAMES.map((game) => (
-                <div
-                  key={game.id}
-                  className="bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl w-full"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-3 px-1">
-                    <h2 className="font-display font-semibold text-sm sm:text-base text-white/95 truncate">
-                      {game.title}
-                    </h2>
+      {/* Games Sections (Playgama & PlayKovo at top after Navbar) */}
+      <div className={`relative ${isFallbackFullscreen ? "z-50" : "z-10"}`}>
+        {GAME_SECTIONS.map((section) => (
+          <section key={section.id} className="bg-primary-navy py-8 sm:py-10 border-b border-white/10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="max-w-6xl mx-auto">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                  <div className="inline-flex items-center space-x-2 bg-white/10 border border-white/15 text-white px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    <span className={`w-2 h-2 rounded-full animate-pulse ${section.dotClass}`} />
+                    <span>{section.label}</span>
                   </div>
-
-                  <div className="w-full aspect-video rounded-xl overflow-hidden border border-white/15 bg-black">
-                    <iframe
-                      src={game.src}
-                      title={game.title}
-                      allow={GAME_IFRAME_ALLOW}
-                      allowFullScreen
-                      width="800"
-                      height="450"
-                      className="w-full h-full border-0 block"
-                    />
-                  </div>
+                  <p className="text-xs sm:text-sm text-white/75">
+                    {section.platform} • Play directly in your browser
+                  </p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-      */}
 
-      {/* PlayKovo Featured Games Section (Top after Navbar) */}
-      <section className={`bg-primary-navy py-8 sm:py-10 border-b border-white/10 relative ${isFallbackFullscreen ? "z-50" : "z-10"}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-              <div className="inline-flex items-center space-x-2 bg-white/10 border border-white/15 text-white px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-accent-teal-light animate-pulse" />
-                <span>Featured Games</span>
-              </div>
-              <p className="text-xs sm:text-sm text-white/75">
-                Play directly in your browser
-              </p>
-            </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {section.games.map((game) => {
+                    const gameKey = `${section.id}-${game.id}`;
+                    const isGameFullscreen = fullscreenGameId === gameKey;
+                    const stageClassName = isGameFullscreen
+                      ? isFallbackFullscreen
+                        ? "fixed inset-0 z-50 w-screen h-screen bg-black"
+                        : "relative w-full h-full bg-black"
+                      : "relative w-full aspect-video rounded-xl overflow-hidden border border-white/15 bg-black";
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {PLAYKOVO_GAMES.map((game) => {
-                const isGameFullscreen = fullscreenGameId === game.id;
-                const stageClassName = isGameFullscreen
-                  ? isFallbackFullscreen
-                    ? "fixed inset-0 z-50 w-screen h-screen bg-black"
-                    : "relative w-full h-full bg-black"
-                  : "relative w-full aspect-video rounded-xl overflow-hidden border border-white/15 bg-black";
-
-                return (
-                  <div
-                    key={game.id}
-                    className="bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl w-full"
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-3 px-1">
-                      <h2 className="font-display font-semibold text-sm sm:text-base text-white/95 truncate">
-                        {game.name}
-                      </h2>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          isGameFullscreen ? exitGameFullscreen() : enterGameFullscreen(game.id)
-                        }
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/10 hover:bg-accent-teal text-white/90 hover:text-white border border-white/15 transition-colors cursor-pointer flex-shrink-0"
-                        aria-label={isGameFullscreen ? `Exit ${game.name} fullscreen` : `Play ${game.name} in fullscreen`}
+                    return (
+                      <div
+                        key={gameKey}
+                        className="bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4 shadow-xl w-full"
                       >
-                        {isGameFullscreen ? (
-                          <>
-                            <Minimize2 className="w-3.5 h-3.5" />
-                            <span>Exit</span>
-                          </>
-                        ) : (
-                          <>
-                            <Maximize2 className="w-3.5 h-3.5" />
-                            <span>Fullscreen</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
+                        <div className="flex items-center justify-between gap-2 mb-3 px-1">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <h2 className="font-display font-semibold text-sm sm:text-base text-white/95 truncate">
+                              {game.name}
+                            </h2>
+                            <span
+                              className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border flex-shrink-0 ${section.badgeClass}`}
+                            >
+                              {section.platform}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              isGameFullscreen ? exitGameFullscreen() : enterGameFullscreen(gameKey)
+                            }
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/10 hover:bg-accent-teal text-white/90 hover:text-white border border-white/15 transition-colors cursor-pointer flex-shrink-0"
+                            aria-label={isGameFullscreen ? `Exit ${game.name} fullscreen` : `Play ${game.name} in fullscreen`}
+                          >
+                            {isGameFullscreen ? (
+                              <>
+                                <Minimize2 className="w-3.5 h-3.5" />
+                                <span>Exit</span>
+                              </>
+                            ) : (
+                              <>
+                                <Maximize2 className="w-3.5 h-3.5" />
+                                <span>Fullscreen</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
 
-                    <div
-                      ref={(el) => {
-                        gameStageRefs.current[game.id] = el;
-                      }}
-                      className={stageClassName}
-                    >
-                      <iframe
-                        src={game.src}
-                        title={game.title}
-                        loading="lazy"
-                        allow={PLAYKOVO_IFRAME_ALLOW}
-                        allowFullScreen
-                        className="absolute inset-0 w-full h-full border-0"
-                      />
-                      {isGameFullscreen && (
-                        <button
-                          type="button"
-                          onClick={exitGameFullscreen}
-                          className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-primary-navy/85 hover:bg-primary-navy text-white border border-white/25 backdrop-blur-md shadow-lg transition-colors cursor-pointer"
-                          aria-label={`Exit ${game.name} fullscreen`}
+                        <div
+                          ref={(el) => {
+                            gameStageRefs.current[gameKey] = el;
+                          }}
+                          className={stageClassName}
                         >
-                          <Minimize2 className="w-3.5 h-3.5" />
-                          <span>Exit Fullscreen</span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
+                          <iframe
+                            src={game.src}
+                            title={game.title}
+                            loading="lazy"
+                            allow={section.allow}
+                            allowFullScreen
+                            className="absolute inset-0 w-full h-full border-0"
+                          />
+                          {isGameFullscreen && (
+                            <button
+                              type="button"
+                              onClick={exitGameFullscreen}
+                              className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-primary-navy/85 hover:bg-primary-navy text-white border border-white/25 backdrop-blur-md shadow-lg transition-colors cursor-pointer"
+                              aria-label={`Exit ${game.name} fullscreen`}
+                            >
+                              <Minimize2 className="w-3.5 h-3.5" />
+                              <span>Exit Fullscreen</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
+        ))}
+      </div>
 
       {/* 1. Hero Section (Centered Full-Width Image Layout) */}
       <section className="relative min-h-[70vh] flex items-center bg-primary-navy py-24 overflow-hidden">
