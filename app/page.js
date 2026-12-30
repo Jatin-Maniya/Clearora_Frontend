@@ -182,6 +182,7 @@ const GAME_SECTIONS = [
 
 export default function HomePage() {
   const router = useRouter();
+  const gamehubKey = process.env.NEXT_PUBLIC_GAMEHUB_KEY;
   const { services, loading: servicesLoading } = useDatabaseServices();
   const [activeFaq, setActiveFaq] = useState(null);
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -195,7 +196,7 @@ export default function HomePage() {
 
   useEffect(() => {
     const widgetEl = gamePortalWidgetRef.current;
-    if (!widgetEl || typeof window === "undefined") return;
+    if (!gamehubKey || !widgetEl || typeof window === "undefined") return;
     if (window.GamePortalWidget?.scan) {
       window.GamePortalWidget.scan();
     }
@@ -204,7 +205,7 @@ export default function HomePage() {
         window.GamePortalWidget.unmount(widgetEl);
       }
     };
-  }, []);
+  }, [gamehubKey]);
 
   useEffect(() => {
     const syncFullscreenState = () => {
@@ -465,29 +466,31 @@ export default function HomePage() {
     <div className="relative">
 
       {/* Game Portal Grid Widget (Top after Navbar) */}
-      <section className="bg-primary-navy py-6 sm:py-8 border-b border-white/10 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto">
-            <div
-              ref={gamePortalWidgetRef}
-              data-key="pk_live_dJ7pKHeJPEAAYMVFEjYiEm8iE8y3nsjV"
-              data-widget="2ad4f0cd-6600-4ff2-93e1-01a420e960d6"
-              data-type="grid"
-              style={{ minHeight: "342px" }}
-              className="w-full rounded-2xl overflow-hidden"
-            />
-            <Script
-              src="https://play.khodaltech.in/w/v1.js"
-              strategy="afterInteractive"
-              onLoad={() => {
-                if (typeof window !== "undefined") {
-                  window.GamePortalWidget?.scan?.();
-                }
-              }}
-            />
+      {gamehubKey && (
+        <section className="bg-primary-navy py-6 sm:py-8 border-b border-white/10 relative z-10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-6xl mx-auto">
+              <div
+                ref={gamePortalWidgetRef}
+                data-key={gamehubKey}
+                data-widget="2ad4f0cd-6600-4ff2-93e1-01a420e960d6"
+                data-type="grid"
+                style={{ minHeight: "342px" }}
+                className="w-full rounded-2xl overflow-hidden"
+              />
+              <Script
+                src="https://play.khodaltech.in/w/v1.js"
+                strategy="afterInteractive"
+                onLoad={() => {
+                  if (typeof window !== "undefined") {
+                    window.GamePortalWidget?.scan?.();
+                  }
+                }}
+              />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Games Sections (Playgama & PlayKovo at top after Navbar) */}
       <div className={`relative ${isFallbackFullscreen ? "z-50" : "z-10"}`}>
