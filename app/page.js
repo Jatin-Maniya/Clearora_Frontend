@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
 import {
   Sparkles, Check, X, Shield, Calendar, Clock, Smile, ChevronDown,
-  Home, RefreshCw, Layers, Award, Star, ThumbsUp, Send, CheckCircle2, ChevronRight, Briefcase, Key,
-  Maximize2, Minimize2
+  Home, RefreshCw, Layers, Award, Star, ThumbsUp, Send, CheckCircle2, ChevronRight, Briefcase, Key
+  // , Maximize2, Minimize2
 } from "lucide-react";
 import Testimonials from "@/components/Testimonials";
 import { useDatabaseServices } from "@/lib/useDatabaseServices";
@@ -51,6 +51,7 @@ const FAQ_ITEMS = [
   }
 ];
 
+/* Games config temporarily commented out for future reuse
 const PLAYGAMA_IFRAME_ALLOW =
   "fullscreen *; accelerometer; camera; clipboard-read; clipboard-write; screen-wake-lock; speaker-selection; web-share; geolocation; gyroscope; microphone; xr-spatial-tracking; autoplay; encrypted-media; picture-in-picture; payment; publickey-credentials-get; publickey-credentials-create; storage-access; attribution-reporting; browsing-topics";
 
@@ -178,16 +179,20 @@ const GAME_SECTIONS = [
     games: PLAYKOVO_GAMES,
   },
 ];
+*/
 
 export default function HomePage() {
   const router = useRouter();
+  /* Games state & fullscreen logic temporarily commented out for future reuse
   const gamehubKey = process.env.NEXT_PUBLIC_GAMEHUB_KEY || "pk_live_i6v2ItBpL7BV0EErHqeq5JffsnDQ044P";
+  */
   const { services, loading: servicesLoading } = useDatabaseServices();
   const [activeFaq, setActiveFaq] = useState(null);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterError, setNewsletterError] = useState("");
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [activeCity, setActiveCity] = useState("British");
+  /* Games fullscreen state & handlers temporarily commented out
   const gameStageRefs = useRef({});
   const [fullscreenGameId, setFullscreenGameId] = useState(null);
   const [isFallbackFullscreen, setIsFallbackFullscreen] = useState(false);
@@ -279,6 +284,7 @@ export default function HomePage() {
     setIsFallbackFullscreen(true);
     setFullscreenGameId(gameId);
   };
+  */
   const [estimator, setEstimator] = useState({
     propertyType: "House",
     cleaningType: "",
@@ -450,7 +456,8 @@ export default function HomePage() {
   return (
     <div className="relative">
 
-      {/* Game Portal Iframe (Top after Navbar) */}
+      {/* Games Sections temporarily commented out for future reuse
+      Game Portal Iframe (Top after Navbar)
       <section className="w-full bg-primary-navy border-b border-white/10 relative z-10">
         <iframe
           src={`https://play.khodaltech.in/p/${gamehubKey}`}
@@ -463,7 +470,7 @@ export default function HomePage() {
         />
       </section>
 
-      {/* Games Sections (Playgama & PlayKovo at top after Navbar) */}
+      Games Sections (Playgama & PlayKovo at top after Navbar)
       <div className={`relative ${isFallbackFullscreen ? "z-50" : "z-10"}`}>
         {GAME_SECTIONS.map((section) => (
           <section key={section.id} className="bg-primary-navy py-8 sm:py-10 border-b border-white/10">
@@ -562,6 +569,7 @@ export default function HomePage() {
           </section>
         ))}
       </div>
+      */}
 
       {/* 1. Hero Section (Centered Full-Width Image Layout) */}
       <section className="relative min-h-[70vh] flex items-center bg-primary-navy py-24 overflow-hidden">
