@@ -1,4 +1,5 @@
 import { Inter, Poppins } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import LayoutWrapper from "@/components/LayoutWrapper";
 
@@ -28,6 +29,22 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${inter.variable} ${poppins.variable} h-full antialiased`}
     >
+      <head>
+        <Script
+          id="gtm-script"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-WGQPCH5K"
+          strategy="beforeInteractive"
+        />
+        <script
+          id="gtm-init"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('js', new Date());`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-clearora-bg font-sans text-primary-navy">
         <LayoutWrapper>{children}</LayoutWrapper>
       </body>
